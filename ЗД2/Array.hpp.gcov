@@ -1,0 +1,1014 @@
+        -:    0:Source:data_structures/Array.hpp
+        -:    1:#pragma once
+        -:    2:
+        -:    3:#include <cstddef>
+        -:    4:#include <iostream>
+        -:    5:#include <stdexcept>
+        -:    6:#include <utility>
+        -:    7:#include <vector>
+        -:    8:
+        -:    9:using namespace std;
+        -:   10:
+        -:   11:template <typename T>
+        -:   12:class Array {
+        -:   13:private:
+        -:   14:    T* data_;
+        -:   15:    size_t size_;
+        -:   16:    size_t capacity_;
+        -:   17:
+       2*:   18:    void reserveInternal(size_t newCapacity) {
+       2*:   19:        if (newCapacity <= capacity_) {
+       1*:   20:            return;
+        -:   21:        }
+       1*:   22:        T* newData = new T[newCapacity];
+       1*:   23:        for (size_t i = 0; i < size_; ++i) {
+    #####:   24:            newData[i] = move(data_[i]);
+        -:   25:        }
+       1*:   26:        delete[] data_;
+       1*:   27:        data_ = newData;
+       1*:   28:        capacity_ = newCapacity;
+        -:   29:    }
+------------------
+_ZN5ArrayIN9HashTableIiiE5EntryEE15reserveInternalEy:
+    #####:   18:    void reserveInternal(size_t newCapacity) {
+    #####:   19:        if (newCapacity <= capacity_) {
+    #####:   20:            return;
+        -:   21:        }
+    #####:   22:        T* newData = new T[newCapacity];
+    #####:   23:        for (size_t i = 0; i < size_; ++i) {
+    #####:   24:            newData[i] = move(data_[i]);
+        -:   25:        }
+    #####:   26:        delete[] data_;
+    #####:   27:        data_ = newData;
+    #####:   28:        capacity_ = newCapacity;
+        -:   29:    }
+------------------
+_ZN5ArrayIiE15reserveInternalEy:
+    #####:   18:    void reserveInternal(size_t newCapacity) {
+    #####:   19:        if (newCapacity <= capacity_) {
+    #####:   20:            return;
+        -:   21:        }
+    #####:   22:        T* newData = new T[newCapacity];
+    #####:   23:        for (size_t i = 0; i < size_; ++i) {
+    #####:   24:            newData[i] = move(data_[i]);
+        -:   25:        }
+    #####:   26:        delete[] data_;
+    #####:   27:        data_ = newData;
+    #####:   28:        capacity_ = newCapacity;
+        -:   29:    }
+------------------
+_ZN5ArrayIN9HashTableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE5ValueE5EntryEE15reserveInternalEy:
+    #####:   18:    void reserveInternal(size_t newCapacity) {
+    #####:   19:        if (newCapacity <= capacity_) {
+    #####:   20:            return;
+        -:   21:        }
+    #####:   22:        T* newData = new T[newCapacity];
+    #####:   23:        for (size_t i = 0; i < size_; ++i) {
+    #####:   24:            newData[i] = move(data_[i]);
+        -:   25:        }
+    #####:   26:        delete[] data_;
+    #####:   27:        data_ = newData;
+    #####:   28:        capacity_ = newCapacity;
+        -:   29:    }
+------------------
+_ZN5ArrayI5ValueE15reserveInternalEy:
+    #####:   18:    void reserveInternal(size_t newCapacity) {
+    #####:   19:        if (newCapacity <= capacity_) {
+    #####:   20:            return;
+        -:   21:        }
+    #####:   22:        T* newData = new T[newCapacity];
+    #####:   23:        for (size_t i = 0; i < size_; ++i) {
+    #####:   24:            newData[i] = move(data_[i]);
+        -:   25:        }
+    #####:   26:        delete[] data_;
+    #####:   27:        data_ = newData;
+    #####:   28:        capacity_ = newCapacity;
+        -:   29:    }
+------------------
+_ZN5ArrayIN9HashTableIciE5EntryEE15reserveInternalEy:
+    #####:   18:    void reserveInternal(size_t newCapacity) {
+    #####:   19:        if (newCapacity <= capacity_) {
+    #####:   20:            return;
+        -:   21:        }
+    #####:   22:        T* newData = new T[newCapacity];
+    #####:   23:        for (size_t i = 0; i < size_; ++i) {
+    #####:   24:            newData[i] = move(data_[i]);
+        -:   25:        }
+    #####:   26:        delete[] data_;
+    #####:   27:        data_ = newData;
+    #####:   28:        capacity_ = newCapacity;
+        -:   29:    }
+------------------
+_ZN5ArrayIN9HashTableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiE5EntryEE15reserveInternalEy:
+    #####:   18:    void reserveInternal(size_t newCapacity) {
+    #####:   19:        if (newCapacity <= capacity_) {
+    #####:   20:            return;
+        -:   21:        }
+    #####:   22:        T* newData = new T[newCapacity];
+    #####:   23:        for (size_t i = 0; i < size_; ++i) {
+    #####:   24:            newData[i] = move(data_[i]);
+        -:   25:        }
+    #####:   26:        delete[] data_;
+    #####:   27:        data_ = newData;
+    #####:   28:        capacity_ = newCapacity;
+        -:   29:    }
+------------------
+_ZN5ArrayIN9HashTableIiiE5EntryEE15reserveInternalEy:
+    #####:   18:    void reserveInternal(size_t newCapacity) {
+    #####:   19:        if (newCapacity <= capacity_) {
+    #####:   20:            return;
+        -:   21:        }
+    #####:   22:        T* newData = new T[newCapacity];
+    #####:   23:        for (size_t i = 0; i < size_; ++i) {
+    #####:   24:            newData[i] = move(data_[i]);
+        -:   25:        }
+    #####:   26:        delete[] data_;
+    #####:   27:        data_ = newData;
+    #####:   28:        capacity_ = newCapacity;
+        -:   29:    }
+------------------
+_ZN5ArrayIiE15reserveInternalEy:
+        2:   18:    void reserveInternal(size_t newCapacity) {
+        2:   19:        if (newCapacity <= capacity_) {
+        1:   20:            return;
+        -:   21:        }
+       1*:   22:        T* newData = new T[newCapacity];
+       1*:   23:        for (size_t i = 0; i < size_; ++i) {
+    #####:   24:            newData[i] = move(data_[i]);
+        -:   25:        }
+        1:   26:        delete[] data_;
+        1:   27:        data_ = newData;
+        1:   28:        capacity_ = newCapacity;
+        -:   29:    }
+------------------
+        -:   30:
+        -:   31:public:
+      19*:   32:    explicit Array(size_t initialCapacity = 4)
+      19*:   33:        : data_(nullptr),
+      19*:   34:          size_(0),
+      19*:   35:          capacity_(initialCapacity > 0 ? initialCapacity : 1) {
+     315*:   36:        data_ = new T[capacity_];
+      19*:   37:    }
+------------------
+_ZN5ArrayIN9HashTableIiiE5EntryEEC1Ey:
+    #####:   32:    explicit Array(size_t initialCapacity = 4)
+    #####:   33:        : data_(nullptr),
+    #####:   34:          size_(0),
+    #####:   35:          capacity_(initialCapacity > 0 ? initialCapacity : 1) {
+    #####:   36:        data_ = new T[capacity_];
+    #####:   37:    }
+------------------
+_ZN5ArrayIiEC1Ey:
+    #####:   32:    explicit Array(size_t initialCapacity = 4)
+    #####:   33:        : data_(nullptr),
+    #####:   34:          size_(0),
+    #####:   35:          capacity_(initialCapacity > 0 ? initialCapacity : 1) {
+    #####:   36:        data_ = new T[capacity_];
+    #####:   37:    }
+------------------
+_ZN5ArrayI5ValueEC1Ey:
+        2:   32:    explicit Array(size_t initialCapacity = 4)
+        2:   33:        : data_(nullptr),
+        2:   34:          size_(0),
+       2*:   35:          capacity_(initialCapacity > 0 ? initialCapacity : 1) {
+      10*:   36:        data_ = new T[capacity_];
+        2:   37:    }
+------------------
+_ZN5ArrayIN9HashTableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE5ValueE5EntryEEC1Ey:
+        4:   32:    explicit Array(size_t initialCapacity = 4)
+        4:   33:        : data_(nullptr),
+        4:   34:          size_(0),
+       4*:   35:          capacity_(initialCapacity > 0 ? initialCapacity : 1) {
+      72*:   36:        data_ = new T[capacity_];
+        4:   37:    }
+------------------
+_ZN5ArrayIN9HashTableIciE5EntryEEC1Ey:
+        2:   32:    explicit Array(size_t initialCapacity = 4)
+        2:   33:        : data_(nullptr),
+        2:   34:          size_(0),
+       2*:   35:          capacity_(initialCapacity > 0 ? initialCapacity : 1) {
+      24*:   36:        data_ = new T[capacity_];
+        2:   37:    }
+------------------
+_ZN5ArrayIN9HashTableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiE5EntryEEC1Ey:
+        6:   32:    explicit Array(size_t initialCapacity = 4)
+        6:   33:        : data_(nullptr),
+        6:   34:          size_(0),
+       6*:   35:          capacity_(initialCapacity > 0 ? initialCapacity : 1) {
+     194*:   36:        data_ = new T[capacity_];
+        6:   37:    }
+------------------
+_ZN5ArrayIN9HashTableIiiE5EntryEEC1Ey:
+        2:   32:    explicit Array(size_t initialCapacity = 4)
+        2:   33:        : data_(nullptr),
+        2:   34:          size_(0),
+       2*:   35:          capacity_(initialCapacity > 0 ? initialCapacity : 1) {
+      12*:   36:        data_ = new T[capacity_];
+        2:   37:    }
+------------------
+_ZN5ArrayIiEC1Ey:
+        3:   32:    explicit Array(size_t initialCapacity = 4)
+        3:   33:        : data_(nullptr),
+        3:   34:          size_(0),
+        3:   35:          capacity_(initialCapacity > 0 ? initialCapacity : 1) {
+       3*:   36:        data_ = new T[capacity_];
+        3:   37:    }
+------------------
+        -:   38:
+        2:   39:    Array(const Array& other)
+       2*:   40:        : data_(new T[other.capacity_]),
+        2:   41:          size_(other.size_),
+        2:   42:          capacity_(other.capacity_) {
+       10:   43:        for (size_t i = 0; i < size_; ++i) {
+        8:   44:            data_[i] = other.data_[i];
+        -:   45:        }
+        2:   46:    }
+        -:   47:
+        2:   48:    Array& operator=(const Array& other) {
+        2:   49:        if (this == &other) {
+        1:   50:            return *this;
+        -:   51:        }
+        1:   52:        Array copy(other);
+        1:   53:        swap(data_, copy.data_);
+        1:   54:        swap(size_, copy.size_);
+        1:   55:        swap(capacity_, copy.capacity_);
+        1:   56:        return *this;
+        1:   57:    }
+        -:   58:
+        3:   59:    Array(Array&& other) noexcept
+        3:   60:        : data_(other.data_),
+        3:   61:          size_(other.size_),
+        3:   62:          capacity_(other.capacity_) {
+        3:   63:        other.data_ = nullptr;
+        3:   64:        other.size_ = 0;
+        3:   65:        other.capacity_ = 0;
+        3:   66:    }
+------------------
+_ZN5ArrayIN9HashTableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE5ValueE5EntryEEC1EOSA_:
+        2:   59:    Array(Array&& other) noexcept
+        2:   60:        : data_(other.data_),
+        2:   61:          size_(other.size_),
+        2:   62:          capacity_(other.capacity_) {
+        2:   63:        other.data_ = nullptr;
+        2:   64:        other.size_ = 0;
+        2:   65:        other.capacity_ = 0;
+        2:   66:    }
+------------------
+_ZN5ArrayIiEC1EOS0_:
+        1:   59:    Array(Array&& other) noexcept
+        1:   60:        : data_(other.data_),
+        1:   61:          size_(other.size_),
+        1:   62:          capacity_(other.capacity_) {
+        1:   63:        other.data_ = nullptr;
+        1:   64:        other.size_ = 0;
+        1:   65:        other.capacity_ = 0;
+        1:   66:    }
+------------------
+        -:   67:
+      11*:   68:    Array& operator=(Array&& other) noexcept {
+      11*:   69:        if (this == &other) {
+       1*:   70:            return *this;
+        -:   71:        }
+     135*:   72:        delete[] data_;
+      10*:   73:        data_ = other.data_;
+      10*:   74:        size_ = other.size_;
+      10*:   75:        capacity_ = other.capacity_;
+      10*:   76:        other.data_ = nullptr;
+      10*:   77:        other.size_ = 0;
+      10*:   78:        other.capacity_ = 0;
+      10*:   79:        return *this;
+        -:   80:    }
+------------------
+_ZN5ArrayIN9HashTableIiiE5EntryEEaSEOS3_:
+    #####:   68:    Array& operator=(Array&& other) noexcept {
+    #####:   69:        if (this == &other) {
+    #####:   70:            return *this;
+        -:   71:        }
+    #####:   72:        delete[] data_;
+    #####:   73:        data_ = other.data_;
+    #####:   74:        size_ = other.size_;
+    #####:   75:        capacity_ = other.capacity_;
+    #####:   76:        other.data_ = nullptr;
+    #####:   77:        other.size_ = 0;
+    #####:   78:        other.capacity_ = 0;
+    #####:   79:        return *this;
+        -:   80:    }
+------------------
+_ZN5ArrayIN9HashTableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE5ValueE5EntryEEaSEOSA_:
+        2:   68:    Array& operator=(Array&& other) noexcept {
+        2:   69:        if (this == &other) {
+    #####:   70:            return *this;
+        -:   71:        }
+       36:   72:        delete[] data_;
+        2:   73:        data_ = other.data_;
+        2:   74:        size_ = other.size_;
+        2:   75:        capacity_ = other.capacity_;
+        2:   76:        other.data_ = nullptr;
+        2:   77:        other.size_ = 0;
+        2:   78:        other.capacity_ = 0;
+        2:   79:        return *this;
+        -:   80:    }
+------------------
+_ZN5ArrayIN9HashTableIciE5EntryEEaSEOS3_:
+        1:   68:    Array& operator=(Array&& other) noexcept {
+        1:   69:        if (this == &other) {
+    #####:   70:            return *this;
+        -:   71:        }
+        1:   72:        delete[] data_;
+        1:   73:        data_ = other.data_;
+        1:   74:        size_ = other.size_;
+        1:   75:        capacity_ = other.capacity_;
+        1:   76:        other.data_ = nullptr;
+        1:   77:        other.size_ = 0;
+        1:   78:        other.capacity_ = 0;
+        1:   79:        return *this;
+        -:   80:    }
+------------------
+_ZN5ArrayIN9HashTableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiE5EntryEEaSEOS9_:
+        5:   68:    Array& operator=(Array&& other) noexcept {
+        5:   69:        if (this == &other) {
+    #####:   70:            return *this;
+        -:   71:        }
+       96:   72:        delete[] data_;
+        5:   73:        data_ = other.data_;
+        5:   74:        size_ = other.size_;
+        5:   75:        capacity_ = other.capacity_;
+        5:   76:        other.data_ = nullptr;
+        5:   77:        other.size_ = 0;
+        5:   78:        other.capacity_ = 0;
+        5:   79:        return *this;
+        -:   80:    }
+------------------
+_ZN5ArrayIN9HashTableIiiE5EntryEEaSEOS3_:
+        1:   68:    Array& operator=(Array&& other) noexcept {
+        1:   69:        if (this == &other) {
+    #####:   70:            return *this;
+        -:   71:        }
+        1:   72:        delete[] data_;
+        1:   73:        data_ = other.data_;
+        1:   74:        size_ = other.size_;
+        1:   75:        capacity_ = other.capacity_;
+        1:   76:        other.data_ = nullptr;
+        1:   77:        other.size_ = 0;
+        1:   78:        other.capacity_ = 0;
+        1:   79:        return *this;
+        -:   80:    }
+------------------
+_ZN5ArrayIiEaSEOS0_:
+        2:   68:    Array& operator=(Array&& other) noexcept {
+        2:   69:        if (this == &other) {
+        1:   70:            return *this;
+        -:   71:        }
+        1:   72:        delete[] data_;
+        1:   73:        data_ = other.data_;
+        1:   74:        size_ = other.size_;
+        1:   75:        capacity_ = other.capacity_;
+        1:   76:        other.data_ = nullptr;
+        1:   77:        other.size_ = 0;
+        1:   78:        other.capacity_ = 0;
+        1:   79:        return *this;
+        -:   80:    }
+------------------
+        -:   81:
+      24*:   82:    ~Array() {
+     163*:   83:        delete[] data_;
+      24*:   84:        data_ = nullptr;
+      24*:   85:        size_ = 0;
+      24*:   86:        capacity_ = 0;
+      24*:   87:    }
+------------------
+_ZN5ArrayIN9HashTableIiiE5EntryEED1Ev:
+    #####:   82:    ~Array() {
+    #####:   83:        delete[] data_;
+    #####:   84:        data_ = nullptr;
+    #####:   85:        size_ = 0;
+    #####:   86:        capacity_ = 0;
+    #####:   87:    }
+------------------
+_ZN5ArrayIiED1Ev:
+    #####:   82:    ~Array() {
+    #####:   83:        delete[] data_;
+    #####:   84:        data_ = nullptr;
+    #####:   85:        size_ = 0;
+    #####:   86:        capacity_ = 0;
+    #####:   87:    }
+------------------
+_ZN5ArrayI5ValueED1Ev:
+    #####:   82:    ~Array() {
+    #####:   83:        delete[] data_;
+    #####:   84:        data_ = nullptr;
+    #####:   85:        size_ = 0;
+    #####:   86:        capacity_ = 0;
+    #####:   87:    }
+------------------
+_ZN5ArrayIN9HashTableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE5ValueE5EntryEED1Ev:
+    #####:   82:    ~Array() {
+    #####:   83:        delete[] data_;
+    #####:   84:        data_ = nullptr;
+    #####:   85:        size_ = 0;
+    #####:   86:        capacity_ = 0;
+    #####:   87:    }
+------------------
+_ZN5ArrayIN9HashTableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE5ValueE5EntryEED1Ev:
+        6:   82:    ~Array() {
+       40:   83:        delete[] data_;
+        6:   84:        data_ = nullptr;
+        6:   85:        size_ = 0;
+        6:   86:        capacity_ = 0;
+        6:   87:    }
+------------------
+_ZN5ArrayI5ValueED1Ev:
+        2:   82:    ~Array() {
+       10:   83:        delete[] data_;
+        2:   84:        data_ = nullptr;
+        2:   85:        size_ = 0;
+        2:   86:        capacity_ = 0;
+        2:   87:    }
+------------------
+_ZN5ArrayIN9HashTableIciE5EntryEED1Ev:
+        2:   82:    ~Array() {
+        2:   83:        delete[] data_;
+        2:   84:        data_ = nullptr;
+        2:   85:        size_ = 0;
+        2:   86:        capacity_ = 0;
+        2:   87:    }
+------------------
+_ZN5ArrayIN9HashTableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiE5EntryEED1Ev:
+        6:   82:    ~Array() {
+      103:   83:        delete[] data_;
+        6:   84:        data_ = nullptr;
+        6:   85:        size_ = 0;
+        6:   86:        capacity_ = 0;
+        6:   87:    }
+------------------
+_ZN5ArrayIN9HashTableIiiE5EntryEED1Ev:
+        2:   82:    ~Array() {
+        2:   83:        delete[] data_;
+        2:   84:        data_ = nullptr;
+        2:   85:        size_ = 0;
+        2:   86:        capacity_ = 0;
+        2:   87:    }
+------------------
+_ZN5ArrayIiED1Ev:
+        6:   82:    ~Array() {
+        6:   83:        delete[] data_;
+        6:   84:        data_ = nullptr;
+        6:   85:        size_ = 0;
+        6:   86:        capacity_ = 0;
+        6:   87:    }
+------------------
+        -:   88:
+        2:   89:    void reserve(size_t newCapacity) {
+        2:   90:        reserveInternal(newCapacity);
+        2:   91:    }
+        -:   92:
+     239*:   93:    void pushBack(const T& value) {
+     239*:   94:        if (capacity_ == 0) {
+    #####:   95:            reserveInternal(4);
+     239*:   96:        } else if (size_ == capacity_) {
+    #####:   97:            reserveInternal(capacity_ * 2);
+        -:   98:        }
+     239*:   99:        data_[size_] = value;
+     239*:  100:        ++size_;
+     239*:  101:    }
+------------------
+_ZN5ArrayIN9HashTableIiiE5EntryEE8pushBackERKS2_:
+    #####:   93:    void pushBack(const T& value) {
+    #####:   94:        if (capacity_ == 0) {
+    #####:   95:            reserveInternal(4);
+    #####:   96:        } else if (size_ == capacity_) {
+    #####:   97:            reserveInternal(capacity_ * 2);
+        -:   98:        }
+    #####:   99:        data_[size_] = value;
+    #####:  100:        ++size_;
+    #####:  101:    }
+------------------
+_ZN5ArrayIiE8pushBackERKi:
+    #####:   93:    void pushBack(const T& value) {
+    #####:   94:        if (capacity_ == 0) {
+    #####:   95:            reserveInternal(4);
+    #####:   96:        } else if (size_ == capacity_) {
+    #####:   97:            reserveInternal(capacity_ * 2);
+        -:   98:        }
+    #####:   99:        data_[size_] = value;
+    #####:  100:        ++size_;
+    #####:  101:    }
+------------------
+_ZN5ArrayIN9HashTableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE5ValueE5EntryEE8pushBackERKS9_:
+       34:   93:    void pushBack(const T& value) {
+       34:   94:        if (capacity_ == 0) {
+    #####:   95:            reserveInternal(4);
+       34:   96:        } else if (size_ == capacity_) {
+    #####:   97:            reserveInternal(capacity_ * 2);
+        -:   98:        }
+       34:   99:        data_[size_] = value;
+       34:  100:        ++size_;
+       34:  101:    }
+------------------
+_ZN5ArrayI5ValueE8pushBackERKS0_:
+        2:   93:    void pushBack(const T& value) {
+        2:   94:        if (capacity_ == 0) {
+    #####:   95:            reserveInternal(4);
+        2:   96:        } else if (size_ == capacity_) {
+    #####:   97:            reserveInternal(capacity_ * 2);
+        -:   98:        }
+        2:   99:        data_[size_] = value;
+        2:  100:        ++size_;
+        2:  101:    }
+------------------
+_ZN5ArrayIN9HashTableIciE5EntryEE8pushBackERKS2_:
+       11:   93:    void pushBack(const T& value) {
+       11:   94:        if (capacity_ == 0) {
+    #####:   95:            reserveInternal(4);
+       11:   96:        } else if (size_ == capacity_) {
+    #####:   97:            reserveInternal(capacity_ * 2);
+        -:   98:        }
+       11:   99:        data_[size_] = value;
+       11:  100:        ++size_;
+       11:  101:    }
+------------------
+_ZN5ArrayIN9HashTableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiE5EntryEE8pushBackERKS8_:
+      183:   93:    void pushBack(const T& value) {
+      183:   94:        if (capacity_ == 0) {
+    #####:   95:            reserveInternal(4);
+      183:   96:        } else if (size_ == capacity_) {
+    #####:   97:            reserveInternal(capacity_ * 2);
+        -:   98:        }
+      183:   99:        data_[size_] = value;
+      183:  100:        ++size_;
+      183:  101:    }
+------------------
+_ZN5ArrayIN9HashTableIiiE5EntryEE8pushBackERKS2_:
+        5:   93:    void pushBack(const T& value) {
+        5:   94:        if (capacity_ == 0) {
+    #####:   95:            reserveInternal(4);
+        5:   96:        } else if (size_ == capacity_) {
+    #####:   97:            reserveInternal(capacity_ * 2);
+        -:   98:        }
+        5:   99:        data_[size_] = value;
+        5:  100:        ++size_;
+        5:  101:    }
+------------------
+_ZN5ArrayIiE8pushBackERKi:
+        4:   93:    void pushBack(const T& value) {
+        4:   94:        if (capacity_ == 0) {
+    #####:   95:            reserveInternal(4);
+        4:   96:        } else if (size_ == capacity_) {
+    #####:   97:            reserveInternal(capacity_ * 2);
+        -:   98:        }
+        4:   99:        data_[size_] = value;
+        4:  100:        ++size_;
+        4:  101:    }
+------------------
+        -:  102:
+       3*:  103:    bool insert(size_t index, const T& value) {
+       3*:  104:        if (index > size_) {
+       1*:  105:            return false;
+        -:  106:        }
+       2*:  107:        if (capacity_ == 0) {
+    #####:  108:            reserveInternal(4);
+       2*:  109:        } else if (size_ == capacity_) {
+    #####:  110:            reserveInternal(capacity_ * 2);
+        -:  111:        }
+       5*:  112:        for (size_t i = size_; i > index; --i) {
+       6*:  113:            data_[i] = move(data_[i - 1]);
+        -:  114:        }
+       2*:  115:        data_[index] = value;
+       2*:  116:        ++size_;
+       2*:  117:        return true;
+        -:  118:    }
+------------------
+_ZN5ArrayIiE6insertEyRKi:
+    #####:  103:    bool insert(size_t index, const T& value) {
+    #####:  104:        if (index > size_) {
+    #####:  105:            return false;
+        -:  106:        }
+    #####:  107:        if (capacity_ == 0) {
+    #####:  108:            reserveInternal(4);
+    #####:  109:        } else if (size_ == capacity_) {
+    #####:  110:            reserveInternal(capacity_ * 2);
+        -:  111:        }
+    #####:  112:        for (size_t i = size_; i > index; --i) {
+    #####:  113:            data_[i] = move(data_[i - 1]);
+        -:  114:        }
+    #####:  115:        data_[index] = value;
+    #####:  116:        ++size_;
+    #####:  117:        return true;
+        -:  118:    }
+------------------
+_ZN5ArrayI5ValueE6insertEyRKS0_:
+        1:  103:    bool insert(size_t index, const T& value) {
+        1:  104:        if (index > size_) {
+    #####:  105:            return false;
+        -:  106:        }
+        1:  107:        if (capacity_ == 0) {
+    #####:  108:            reserveInternal(4);
+        1:  109:        } else if (size_ == capacity_) {
+    #####:  110:            reserveInternal(capacity_ * 2);
+        -:  111:        }
+        2:  112:        for (size_t i = size_; i > index; --i) {
+        2:  113:            data_[i] = move(data_[i - 1]);
+        -:  114:        }
+        1:  115:        data_[index] = value;
+        1:  116:        ++size_;
+        1:  117:        return true;
+        -:  118:    }
+------------------
+_ZN5ArrayIiE6insertEyRKi:
+        2:  103:    bool insert(size_t index, const T& value) {
+        2:  104:        if (index > size_) {
+        1:  105:            return false;
+        -:  106:        }
+        1:  107:        if (capacity_ == 0) {
+    #####:  108:            reserveInternal(4);
+        1:  109:        } else if (size_ == capacity_) {
+    #####:  110:            reserveInternal(capacity_ * 2);
+        -:  111:        }
+        3:  112:        for (size_t i = size_; i > index; --i) {
+        4:  113:            data_[i] = move(data_[i - 1]);
+        -:  114:        }
+        1:  115:        data_[index] = value;
+        1:  116:        ++size_;
+        1:  117:        return true;
+        -:  118:    }
+------------------
+        -:  119:
+     253*:  120:    const T& get(size_t index) const {
+     253*:  121:        if (index >= size_) {
+       1*:  122:            throw out_of_range("Array index out of range");
+        -:  123:        }
+     252*:  124:        return data_[index];
+        -:  125:    }
+------------------
+_ZNK5ArrayIN9HashTableIiiE5EntryEE3getEy:
+    #####:  120:    const T& get(size_t index) const {
+    #####:  121:        if (index >= size_) {
+    #####:  122:            throw out_of_range("Array index out of range");
+        -:  123:        }
+    #####:  124:        return data_[index];
+        -:  125:    }
+------------------
+_ZNK5ArrayIiE3getEy:
+    #####:  120:    const T& get(size_t index) const {
+    #####:  121:        if (index >= size_) {
+    #####:  122:            throw out_of_range("Array index out of range");
+        -:  123:        }
+    #####:  124:        return data_[index];
+        -:  125:    }
+------------------
+_ZNK5ArrayIN9HashTableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE5ValueE5EntryEE3getEy:
+    #####:  120:    const T& get(size_t index) const {
+    #####:  121:        if (index >= size_) {
+    #####:  122:            throw out_of_range("Array index out of range");
+        -:  123:        }
+    #####:  124:        return data_[index];
+        -:  125:    }
+------------------
+_ZNK5ArrayIN9HashTableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE5ValueE5EntryEE3getEy:
+       56:  120:    const T& get(size_t index) const {
+       56:  121:        if (index >= size_) {
+    #####:  122:            throw out_of_range("Array index out of range");
+        -:  123:        }
+       56:  124:        return data_[index];
+        -:  125:    }
+------------------
+_ZNK5ArrayIN9HashTableIciE5EntryEE3getEy:
+        1:  120:    const T& get(size_t index) const {
+        1:  121:        if (index >= size_) {
+    #####:  122:            throw out_of_range("Array index out of range");
+        -:  123:        }
+        1:  124:        return data_[index];
+        -:  125:    }
+------------------
+_ZNK5ArrayIN9HashTableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiE5EntryEE3getEy:
+      184:  120:    const T& get(size_t index) const {
+      184:  121:        if (index >= size_) {
+    #####:  122:            throw out_of_range("Array index out of range");
+        -:  123:        }
+      184:  124:        return data_[index];
+        -:  125:    }
+------------------
+_ZNK5ArrayIN9HashTableIiiE5EntryEE3getEy:
+        7:  120:    const T& get(size_t index) const {
+        7:  121:        if (index >= size_) {
+    #####:  122:            throw out_of_range("Array index out of range");
+        -:  123:        }
+        7:  124:        return data_[index];
+        -:  125:    }
+------------------
+_ZNK5ArrayIiE3getEy:
+        5:  120:    const T& get(size_t index) const {
+        5:  121:        if (index >= size_) {
+        1:  122:            throw out_of_range("Array index out of range");
+        -:  123:        }
+        4:  124:        return data_[index];
+        -:  125:    }
+------------------
+        -:  126:
+     459*:  127:    T& at(size_t index) {
+     459*:  128:        if (index >= size_) {
+       1*:  129:            throw out_of_range("Array index out of range");
+        -:  130:        }
+     458*:  131:        return data_[index];
+        -:  132:    }
+------------------
+_ZN5ArrayIN9HashTableIiiE5EntryEE2atEy:
+    #####:  127:    T& at(size_t index) {
+    #####:  128:        if (index >= size_) {
+    #####:  129:            throw out_of_range("Array index out of range");
+        -:  130:        }
+    #####:  131:        return data_[index];
+        -:  132:    }
+------------------
+_ZN5ArrayIN9HashTableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE5ValueE5EntryEE2atEy:
+        7:  127:    T& at(size_t index) {
+        7:  128:        if (index >= size_) {
+    #####:  129:            throw out_of_range("Array index out of range");
+        -:  130:        }
+        7:  131:        return data_[index];
+        -:  132:    }
+------------------
+_ZN5ArrayIN9HashTableIciE5EntryEE2atEy:
+        4:  127:    T& at(size_t index) {
+        4:  128:        if (index >= size_) {
+    #####:  129:            throw out_of_range("Array index out of range");
+        -:  130:        }
+        4:  131:        return data_[index];
+        -:  132:    }
+------------------
+_ZN5ArrayIN9HashTableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiE5EntryEE2atEy:
+      432:  127:    T& at(size_t index) {
+      432:  128:        if (index >= size_) {
+    #####:  129:            throw out_of_range("Array index out of range");
+        -:  130:        }
+      432:  131:        return data_[index];
+        -:  132:    }
+------------------
+_ZN5ArrayIN9HashTableIiiE5EntryEE2atEy:
+       14:  127:    T& at(size_t index) {
+       14:  128:        if (index >= size_) {
+    #####:  129:            throw out_of_range("Array index out of range");
+        -:  130:        }
+       14:  131:        return data_[index];
+        -:  132:    }
+------------------
+_ZN5ArrayIiE2atEy:
+        2:  127:    T& at(size_t index) {
+        2:  128:        if (index >= size_) {
+        1:  129:            throw out_of_range("Array index out of range");
+        -:  130:        }
+        1:  131:        return data_[index];
+        -:  132:    }
+------------------
+        -:  133:
+     249*:  134:    const T& at(size_t index) const {
+     249*:  135:        return get(index);
+        -:  136:    }
+------------------
+_ZNK5ArrayIN9HashTableIiiE5EntryEE2atEy:
+    #####:  134:    const T& at(size_t index) const {
+    #####:  135:        return get(index);
+        -:  136:    }
+------------------
+_ZNK5ArrayIN9HashTableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE5ValueE5EntryEE2atEy:
+    #####:  134:    const T& at(size_t index) const {
+    #####:  135:        return get(index);
+        -:  136:    }
+------------------
+_ZNK5ArrayIN9HashTableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE5ValueE5EntryEE2atEy:
+       56:  134:    const T& at(size_t index) const {
+       56:  135:        return get(index);
+        -:  136:    }
+------------------
+_ZNK5ArrayIN9HashTableIciE5EntryEE2atEy:
+        1:  134:    const T& at(size_t index) const {
+        1:  135:        return get(index);
+        -:  136:    }
+------------------
+_ZNK5ArrayIN9HashTableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiE5EntryEE2atEy:
+      184:  134:    const T& at(size_t index) const {
+      184:  135:        return get(index);
+        -:  136:    }
+------------------
+_ZNK5ArrayIN9HashTableIiiE5EntryEE2atEy:
+        7:  134:    const T& at(size_t index) const {
+        7:  135:        return get(index);
+        -:  136:    }
+------------------
+_ZNK5ArrayIiE2atEy:
+        1:  134:    const T& at(size_t index) const {
+        1:  135:        return get(index);
+        -:  136:    }
+------------------
+        -:  137:
+        4:  138:    bool tryGet(size_t index, T& outValue) const {
+        4:  139:        if (index >= size_) {
+        2:  140:            return false;
+        -:  141:        }
+        2:  142:        outValue = data_[index];
+        2:  143:        return true;
+        -:  144:    }
+------------------
+_ZNK5ArrayI5ValueE6tryGetEyRS0_:
+        2:  138:    bool tryGet(size_t index, T& outValue) const {
+        2:  139:        if (index >= size_) {
+        1:  140:            return false;
+        -:  141:        }
+        1:  142:        outValue = data_[index];
+        1:  143:        return true;
+        -:  144:    }
+------------------
+_ZNK5ArrayIiE6tryGetEyRi:
+        2:  138:    bool tryGet(size_t index, T& outValue) const {
+        2:  139:        if (index >= size_) {
+        1:  140:            return false;
+        -:  141:        }
+        1:  142:        outValue = data_[index];
+        1:  143:        return true;
+        -:  144:    }
+------------------
+        -:  145:
+        2:  146:    bool popBack() {
+        2:  147:        if (size_ == 0) {
+        1:  148:            return false;
+        -:  149:        }
+        1:  150:        --size_;
+        1:  151:        data_[size_] = T{};
+        1:  152:        return true;
+        -:  153:    }
+        -:  154:
+        3:  155:    bool erase(size_t index) {
+        3:  156:        if (index >= size_) {
+       1*:  157:            return false;
+        -:  158:        }
+        5:  159:        for (size_t i = index; i + 1 < size_; ++i) {
+        6:  160:            data_[i] = move(data_[i + 1]);
+        -:  161:        }
+        2:  162:        --size_;
+        2:  163:        data_[size_] = T{};
+        2:  164:        return true;
+        -:  165:    }
+------------------
+_ZN5ArrayI5ValueE5eraseEy:
+        1:  155:    bool erase(size_t index) {
+        1:  156:        if (index >= size_) {
+    #####:  157:            return false;
+        -:  158:        }
+        2:  159:        for (size_t i = index; i + 1 < size_; ++i) {
+        2:  160:            data_[i] = move(data_[i + 1]);
+        -:  161:        }
+        1:  162:        --size_;
+        1:  163:        data_[size_] = T{};
+        1:  164:        return true;
+        -:  165:    }
+------------------
+_ZN5ArrayIiE5eraseEy:
+        2:  155:    bool erase(size_t index) {
+        2:  156:        if (index >= size_) {
+        1:  157:            return false;
+        -:  158:        }
+        3:  159:        for (size_t i = index; i + 1 < size_; ++i) {
+        4:  160:            data_[i] = move(data_[i + 1]);
+        -:  161:        }
+        1:  162:        --size_;
+        1:  163:        data_[size_] = T{};
+        1:  164:        return true;
+        -:  165:    }
+------------------
+        -:  166:
+        3:  167:    bool set(size_t index, const T& value) {
+        3:  168:        if (index >= size_) {
+       1*:  169:            return false;
+        -:  170:        }
+        2:  171:        data_[index] = value;
+        2:  172:        return true;
+        -:  173:    }
+------------------
+_ZN5ArrayI5ValueE3setEyRKS0_:
+        1:  167:    bool set(size_t index, const T& value) {
+        1:  168:        if (index >= size_) {
+    #####:  169:            return false;
+        -:  170:        }
+        1:  171:        data_[index] = value;
+        1:  172:        return true;
+        -:  173:    }
+------------------
+_ZN5ArrayIiE3setEyRKi:
+        2:  167:    bool set(size_t index, const T& value) {
+        2:  168:        if (index >= size_) {
+        1:  169:            return false;
+        -:  170:        }
+        1:  171:        data_[index] = value;
+        1:  172:        return true;
+        -:  173:    }
+------------------
+        -:  174:
+        1:  175:    void clear() {
+        4:  176:        for (size_t i = 0; i < size_; ++i) {
+        3:  177:            data_[i] = T{};
+        -:  178:        }
+        1:  179:        size_ = 0;
+        1:  180:    }
+        -:  181:
+       4*:  182:    size_t length() const noexcept {
+       4*:  183:        return size_;
+        -:  184:    }
+------------------
+_ZNK5ArrayI5ValueE6lengthEv:
+    #####:  182:    size_t length() const noexcept {
+    #####:  183:        return size_;
+        -:  184:    }
+------------------
+_ZNK5ArrayI5ValueE6lengthEv:
+        2:  182:    size_t length() const noexcept {
+        2:  183:        return size_;
+        -:  184:    }
+------------------
+_ZNK5ArrayIiE6lengthEv:
+        2:  182:    size_t length() const noexcept {
+        2:  183:        return size_;
+        -:  184:    }
+------------------
+        -:  185:
+        2:  186:    size_t capacity() const noexcept {
+        2:  187:        return capacity_;
+        -:  188:    }
+        -:  189:
+        3:  190:    bool isEmpty() const noexcept {
+        3:  191:        return size_ == 0;
+        -:  192:    }
+------------------
+_ZNK5ArrayI5ValueE7isEmptyEv:
+        1:  190:    bool isEmpty() const noexcept {
+        1:  191:        return size_ == 0;
+        -:  192:    }
+------------------
+_ZNK5ArrayIiE7isEmptyEv:
+        2:  190:    bool isEmpty() const noexcept {
+        2:  191:        return size_ == 0;
+        -:  192:    }
+------------------
+        -:  193:
+        3:  194:    vector<T> toVector() const {
+        3:  195:        vector<T> result;
+        3:  196:        result.reserve(size_);
+       10:  197:        for (size_t i = 0; i < size_; ++i) {
+        7:  198:            result.push_back(data_[i]);
+        -:  199:        }
+        3:  200:        return result;
+    =====:  201:    }
+------------------
+_ZNK5ArrayI5ValueE8toVectorEv:
+        1:  194:    vector<T> toVector() const {
+        1:  195:        vector<T> result;
+        1:  196:        result.reserve(size_);
+        2:  197:        for (size_t i = 0; i < size_; ++i) {
+        1:  198:            result.push_back(data_[i]);
+        -:  199:        }
+        1:  200:        return result;
+    =====:  201:    }
+------------------
+_ZNK5ArrayIiE8toVectorEv:
+        2:  194:    vector<T> toVector() const {
+        2:  195:        vector<T> result;
+        2:  196:        result.reserve(size_);
+        8:  197:        for (size_t i = 0; i < size_; ++i) {
+        6:  198:            result.push_back(data_[i]);
+        -:  199:        }
+        2:  200:        return result;
+    =====:  201:    }
+------------------
+        -:  202:
+        3:  203:    void print(ostream& os = cout) const {
+       10:  204:        for (size_t i = 0; i < size_; ++i) {
+        7:  205:            if (i > 0) {
+        4:  206:                os << ' ';
+        -:  207:            }
+        7:  208:            os << data_[i];
+        -:  209:        }
+        3:  210:        os << '\n';
+        3:  211:    }
+------------------
+_ZNK5ArrayI5ValueE5printERSo:
+        2:  203:    void print(ostream& os = cout) const {
+        5:  204:        for (size_t i = 0; i < size_; ++i) {
+        3:  205:            if (i > 0) {
+        1:  206:                os << ' ';
+        -:  207:            }
+        3:  208:            os << data_[i];
+        -:  209:        }
+        2:  210:        os << '\n';
+        2:  211:    }
+------------------
+_ZNK5ArrayIiE5printERSo:
+        1:  203:    void print(ostream& os = cout) const {
+        5:  204:        for (size_t i = 0; i < size_; ++i) {
+        4:  205:            if (i > 0) {
+        3:  206:                os << ' ';
+        -:  207:            }
+        4:  208:            os << data_[i];
+        -:  209:        }
+        1:  210:        os << '\n';
+        1:  211:    }
+------------------
+        -:  212:};

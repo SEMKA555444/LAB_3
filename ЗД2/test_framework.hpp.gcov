@@ -1,0 +1,243 @@
+        -:    0:Source:test_framework.hpp
+        -:    1:#pragma once
+        -:    2:
+        -:    3:#include <chrono>
+        -:    4:#include <cmath>
+        -:    5:#include <cstddef>
+        -:    6:#include <exception>
+        -:    7:#include <functional>
+        -:    8:#include <iomanip>
+        -:    9:#include <iostream>
+        -:   10:#include <sstream>
+        -:   11:#include <stdexcept>
+        -:   12:#include <string>
+        -:   13:#include <vector>
+        -:   14:
+        -:   15:using namespace std;
+        -:   16:
+        -:   17:namespace testfw {
+        -:   18:
+        -:   19:struct AssertionFailure : public runtime_error {
+    #####:   20:    explicit AssertionFailure(const string& msg) : runtime_error(msg) {}
+        -:   21:};
+        -:   22:
+        -:   23:struct TestCase {
+        -:   24:    string suite;
+        -:   25:    string name;
+        -:   26:    function<void()> fn;
+        -:   27:};
+        -:   28:
+        -:   29:class TestRegistry {
+        -:   30:private:
+        -:   31:    vector<TestCase> cases_;
+        -:   32:    size_t assertions_ = 0;
+        -:   33:
+       1*:   34:    TestRegistry() = default;
+------------------
+_ZN6testfw12TestRegistryC1Ev:
+        1:   34:    TestRegistry() = default;
+------------------
+_ZN6testfw12TestRegistryC1Ev:
+    #####:   34:    TestRegistry() = default;
+------------------
+        -:   35:
+        -:   36:public:
+     391*:   37:    static TestRegistry& instance() {
+     391*:   38:        static TestRegistry reg;
+     391*:   39:        return reg;
+        -:   40:    }
+------------------
+_ZN6testfw12TestRegistry8instanceEv:
+      391:   37:    static TestRegistry& instance() {
+      391:   38:        static TestRegistry reg;
+      391:   39:        return reg;
+        -:   40:    }
+------------------
+_ZN6testfw12TestRegistry8instanceEv:
+    #####:   37:    static TestRegistry& instance() {
+    #####:   38:        static TestRegistry reg;
+    #####:   39:        return reg;
+        -:   40:    }
+------------------
+        -:   41:
+        7:   42:    void add(string suite, string name, function<void()> fn) {
+      28*:   43:        cases_.push_back(TestCase{move(suite), move(name), move(fn)});
+        7:   44:    }
+        -:   45:
+      383:   46:    void recordAssertion() noexcept {
+      383:   47:        ++assertions_;
+      383:   48:    }
+        -:   49:
+        1:   50:    int runAll() {
+        1:   51:        assertions_ = 0;
+        1:   52:        size_t passed = 0;
+        1:   53:        size_t failed = 0;
+        -:   54:
+        1:   55:        cout << "============================================================\n";
+        1:   56:        cout << " Запуск модульных тестов (C++ Unit Test Suite)\n";
+        1:   57:        cout << "============================================================\n";
+        -:   58:
+        1:   59:        const auto suiteStart = chrono::steady_clock::now();
+        9:   60:        for (const auto& tc : cases_) {
+        -:   61:            try {
+        7:   62:                tc.fn();
+        7:   63:                ++passed;
+        7:   64:                cout << "  [PASS] " << tc.suite << "::" << tc.name << '\n';
+    =====:   65:            } catch (const exception& ex) {
+    =====:   66:                ++failed;
+    =====:   67:                cout << "  [FAIL] " << tc.suite << "::" << tc.name
+    =====:   68:                     << " -> " << ex.what() << '\n';
+    =====:   69:            } catch (...) {
+    =====:   70:                ++failed;
+    =====:   71:                cout << "  [FAIL] " << tc.suite << "::" << tc.name
+    =====:   72:                     << " -> unknown exception\n";
+    =====:   73:            }
+        -:   74:        }
+        1:   75:        const auto suiteEnd = chrono::steady_clock::now();
+        -:   76:        const double totalMs =
+        1:   77:            chrono::duration<double, milli>(suiteEnd - suiteStart).count();
+        -:   78:
+        1:   79:        cout << "------------------------------------------------------------\n";
+        1:   80:        cout << " Итого: " << passed << " пройдено, " << failed << " провалено"
+        1:   81:             << " | Проверок (assertions): " << assertions_
+        1:   82:             << " | Время: " << fixed << setprecision(2) << totalMs << " мс\n";
+        1:   83:        cout << "============================================================\n";
+        1:   84:        return failed == 0 ? 0 : 1;
+        -:   85:    }
+        -:   86:};
+        -:   87:
+        -:   88:struct AutoRegistrar {
+        7:   89:    AutoRegistrar(const char* suite, const char* name, void (*fn)()) {
+       35:   90:        TestRegistry::instance().add(suite, name, fn);
+        7:   91:    }
+        -:   92:};
+        -:   93:
+      326:   94:inline void requireTrue(bool cond, const char* expr, const char* file, int line) {
+      326:   95:    TestRegistry::instance().recordAssertion();
+      326:   96:    if (!cond) {
+    #####:   97:        ostringstream oss;
+    #####:   98:        oss << file << ':' << line << ": REQUIRE(" << expr << ") failed";
+    #####:   99:        throw AssertionFailure(oss.str());
+    =====:  100:    }
+      326:  101:}
+        -:  102:
+        -:  103:template <typename A, typename B>
+       51:  104:inline void requireEq(const A& a, const B& b, const char* exprA, const char* exprB, const char* file, int line) {
+       51:  105:    TestRegistry::instance().recordAssertion();
+       51:  106:    if (!(a == b)) {
+    #####:  107:        ostringstream oss;
+    #####:  108:        oss << file << ':' << line << ": REQUIRE_EQ(" << exprA << ", " << exprB << ") failed";
+    #####:  109:        throw AssertionFailure(oss.str());
+    =====:  110:    }
+       51:  111:}
+------------------
+_ZN6testfw9requireEqISt6vectorIdSaIdEES3_EEvRKT_RKT0_PKcSB_SB_i:
+        4:  104:inline void requireEq(const A& a, const B& b, const char* exprA, const char* exprB, const char* file, int line) {
+        4:  105:    TestRegistry::instance().recordAssertion();
+        4:  106:    if (!(a == b)) {
+    #####:  107:        ostringstream oss;
+    #####:  108:        oss << file << ':' << line << ": REQUIRE_EQ(" << exprA << ", " << exprB << ") failed";
+    #####:  109:        throw AssertionFailure(oss.str());
+    =====:  110:    }
+        4:  111:}
+------------------
+_ZN6testfw9requireEqI13CollisionModeS1_EEvRKT_RKT0_PKcS9_S9_i:
+        1:  104:inline void requireEq(const A& a, const B& b, const char* exprA, const char* exprB, const char* file, int line) {
+        1:  105:    TestRegistry::instance().recordAssertion();
+        1:  106:    if (!(a == b)) {
+    #####:  107:        ostringstream oss;
+    #####:  108:        oss << file << ':' << line << ": REQUIRE_EQ(" << exprA << ", " << exprB << ") failed";
+    #####:  109:        throw AssertionFailure(oss.str());
+    =====:  110:    }
+        1:  111:}
+------------------
+_ZN6testfw9requireEqISt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS7_EES9_EEvRKT_RKT0_PKcSH_SH_i:
+        1:  104:inline void requireEq(const A& a, const B& b, const char* exprA, const char* exprB, const char* file, int line) {
+        1:  105:    TestRegistry::instance().recordAssertion();
+        1:  106:    if (!(a == b)) {
+    #####:  107:        ostringstream oss;
+    #####:  108:        oss << file << ':' << line << ": REQUIRE_EQ(" << exprA << ", " << exprB << ") failed";
+    #####:  109:        throw AssertionFailure(oss.str());
+    =====:  110:    }
+        1:  111:}
+------------------
+_ZN6testfw9requireEqISt6vectorIiSaIiEES3_EEvRKT_RKT0_PKcSB_SB_i:
+        5:  104:inline void requireEq(const A& a, const B& b, const char* exprA, const char* exprB, const char* file, int line) {
+        5:  105:    TestRegistry::instance().recordAssertion();
+        5:  106:    if (!(a == b)) {
+    #####:  107:        ostringstream oss;
+    #####:  108:        oss << file << ':' << line << ": REQUIRE_EQ(" << exprA << ", " << exprB << ") failed";
+    #####:  109:        throw AssertionFailure(oss.str());
+    =====:  110:    }
+        5:  111:}
+------------------
+_ZN6testfw9requireEqINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_EEvRKT_RKT0_PKcSE_SE_i:
+        8:  104:inline void requireEq(const A& a, const B& b, const char* exprA, const char* exprB, const char* file, int line) {
+        8:  105:    TestRegistry::instance().recordAssertion();
+        8:  106:    if (!(a == b)) {
+    #####:  107:        ostringstream oss;
+    #####:  108:        oss << file << ':' << line << ": REQUIRE_EQ(" << exprA << ", " << exprB << ") failed";
+    #####:  109:        throw AssertionFailure(oss.str());
+    =====:  110:    }
+        8:  111:}
+------------------
+_ZN6testfw9requireEqIiiEEvRKT_RKT0_PKcS8_S8_i:
+       17:  104:inline void requireEq(const A& a, const B& b, const char* exprA, const char* exprB, const char* file, int line) {
+       17:  105:    TestRegistry::instance().recordAssertion();
+       17:  106:    if (!(a == b)) {
+    #####:  107:        ostringstream oss;
+    #####:  108:        oss << file << ':' << line << ": REQUIRE_EQ(" << exprA << ", " << exprB << ") failed";
+    #####:  109:        throw AssertionFailure(oss.str());
+    =====:  110:    }
+       17:  111:}
+------------------
+_ZN6testfw9requireEqIyyEEvRKT_RKT0_PKcS8_S8_i:
+       15:  104:inline void requireEq(const A& a, const B& b, const char* exprA, const char* exprB, const char* file, int line) {
+       15:  105:    TestRegistry::instance().recordAssertion();
+       15:  106:    if (!(a == b)) {
+    #####:  107:        ostringstream oss;
+    #####:  108:        oss << file << ':' << line << ": REQUIRE_EQ(" << exprA << ", " << exprB << ") failed";
+    #####:  109:        throw AssertionFailure(oss.str());
+    =====:  110:    }
+       15:  111:}
+------------------
+        -:  112:
+        2:  113:inline void requireNear(double a, double b, double eps, const char* exprA, const char* exprB, const char* file, int line) {
+        2:  114:    TestRegistry::instance().recordAssertion();
+        2:  115:    if (fabs(a - b) > eps) {
+    #####:  116:        ostringstream oss;
+    #####:  117:        oss << file << ':' << line << ": REQUIRE_NEAR(" << exprA << ", " << exprB
+    #####:  118:            << ") failed (" << a << " vs " << b << ')';
+    #####:  119:        throw AssertionFailure(oss.str());
+    =====:  120:    }
+        2:  121:}
+        -:  122:
+        -:  123:} // namespace testfw
+        -:  124:
+        -:  125:#define TESTFW_CONCAT_INNER(a, b) a##b
+        -:  126:#define TESTFW_CONCAT(a, b) TESTFW_CONCAT_INNER(a, b)
+        -:  127:
+        -:  128:#define TEST_CASE(suite, name) \
+        -:  129:    static void TESTFW_CONCAT(test_fn_, __LINE__)(); \
+        -:  130:    static ::testfw::AutoRegistrar TESTFW_CONCAT(test_reg_, __LINE__)( \
+        -:  131:        suite, name, &TESTFW_CONCAT(test_fn_, __LINE__)); \
+        -:  132:    static void TESTFW_CONCAT(test_fn_, __LINE__)()
+        -:  133:
+        -:  134:#define REQUIRE(expr) ::testfw::requireTrue(static_cast<bool>(expr), #expr, __FILE__, __LINE__)
+        -:  135:#define REQUIRE_EQ(a, b) ::testfw::requireEq((a), (b), #a, #b, __FILE__, __LINE__)
+        -:  136:#define REQUIRE_NEAR(a, b, eps) ::testfw::requireNear((a), (b), (eps), #a, #b, __FILE__, __LINE__)
+        -:  137:#define REQUIRE_THROWS(stmt)                                                  \
+        -:  138:    do {                                                                      \
+        -:  139:        ::testfw::TestRegistry::instance().recordAssertion();                 \
+        -:  140:        bool caughtException = false;                                         \
+        -:  141:        try {                                                                 \
+        -:  142:            stmt;                                                             \
+        -:  143:        } catch (...) {                                                       \
+        -:  144:            caughtException = true;                                           \
+        -:  145:        }                                                                     \
+        -:  146:        if (!caughtException) {                                               \
+        -:  147:            ostringstream oss;                                                \
+        -:  148:            oss << __FILE__ << ':' << __LINE__ << ": REQUIRE_THROWS failed";  \
+        -:  149:            throw ::testfw::AssertionFailure(oss.str());                      \
+        -:  150:        }                                                                     \
+        -:  151:    } while (false)

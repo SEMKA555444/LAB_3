@@ -1,0 +1,122 @@
+MPUSH_BACK arr 10
+MPUSH arr 20
+MINSERT arr 1 15
+MGET arr 0
+MSET arr 0 5
+MDEL arr 2
+MLEN arr
+MSIZE arr
+MPRINT arr
+PRINT arr
+
+FPUSH_BACK slist A
+FPUSH slist B
+FPUSH_FRONT slist C
+FINSERT_BEFORE slist A X
+FINSERT_AFTER slist A Y
+FGET slist 0
+FSEARCH slist A
+FLEN slist
+FSIZE slist
+FPRINT slist
+FPRINT_REV slist
+FPRINT_ASC slist
+FPRINT_DESC slist
+FPOP_FRONT slist
+FPOP_BACK slist
+FDEL slist A
+FDEL_VAL slist B
+FDEL_BEFORE slist C
+FDEL_AFTER slist C
+PRINT slist
+
+LPUSH_BACK dlist 1
+LPUSH dlist 2
+LPUSH_FRONT dlist 0
+LINSERT_BEFORE dlist 1 0.5
+LINSERT_AFTER dlist 1 1.5
+LGET dlist 0
+LSEARCH dlist 1
+LLEN dlist
+LSIZE dlist
+LPRINT dlist
+LPRINT_REV dlist
+LPRINT_ASC dlist
+LPRINT_DESC dlist
+LPOP_FRONT dlist
+LPOP_BACK dlist
+LDEL dlist 1
+LDEL_VAL dlist 2
+LDEL_BEFORE dlist 0
+LDEL_AFTER dlist 0
+PRINT dlist
+
+SPUSH stack 1
+SPUSH stack 2
+STOP stack
+SGET stack
+SSIZE stack
+SPRINT stack
+SPOP stack
+SPOP stack
+SPOP stack
+SPRINT stack
+
+QPUSH queue 1
+QPUSH queue 2
+QFRONT queue
+QGET queue
+QSIZE queue
+QPRINT queue
+QPOP queue
+QPOP queue
+QPOP queue
+QPRINT queue
+
+HSET hash key1 val1
+HINSERT hash key2 val2
+HGET hash key1
+HGET hash missing
+HDEL hash key1
+HDEL hash missing
+HCONTAINS hash key2
+HSIZE hash
+HPRINT hash
+PRINT hash
+
+TINSERT tree 50
+TINSERT tree 30
+TINSERT tree 70
+TINSERT tree 20
+TINSERT tree 40
+TINSERT tree 60
+TINSERT tree 80
+TSEARCH tree 40
+ISMEMBER tree 40
+TSEARCH tree 100
+TISCOMPLETE tree
+TCHECK tree
+TSIZE tree
+TGET tree INORDER
+TGET tree PREORDER
+TGET tree POSTORDER
+TGET tree BFS
+TPRINT tree
+TSUCC tree 40
+TPRED tree 40
+TDEL tree 20
+TDEL tree 100
+PRINT tree
+
+PRINT unknown
+
+MPUSH_BACK
+MGET arr abc
+MINSERT arr 99 5
+FGET slist 99
+LGET dlist 99
+SPOP emptystack
+QPOP emptyqueue
+HGET hash missing
+TINSERT tree notanumber
+TDEL tree notanumber

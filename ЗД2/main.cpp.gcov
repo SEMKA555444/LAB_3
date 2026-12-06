@@ -1,0 +1,67 @@
+        -:    0:Source:main.cpp
+        -:    1:#include "benchmarks.hpp"
+        -:    2:#include "test_framework.hpp"
+        -:    3:
+        -:    4:#include <iostream>
+        -:    5:#include <string>
+        -:    6:
+        -:    7:using namespace std;
+        -:    8:
+    #####:    9:static void runMenu() {
+        -:   10:    while (true) {
+    #####:   11:        cout << "\n========================================\n";
+    #####:   12:        cout << " ЛР3. Задание 2: Тесты и Benchmark (C++)\n";
+    #####:   13:        cout << "========================================\n";
+    #####:   14:        cout << " 1 - Запустить юнит-тесты\n";
+    #####:   15:        cout << " 2 - Запустить бенчмарки\n";
+    #####:   16:        cout << " 3 - Запустить тесты и бенчмарки\n";
+    #####:   17:        cout << " 0 - Выход\n";
+    #####:   18:        cout << "Выберите режим: ";
+        -:   19:
+    #####:   20:        string choice;
+    #####:   21:        if (!getline(cin, choice)) {
+    #####:   22:            break;
+        -:   23:        }
+    #####:   24:        if (choice == "1") {
+    #####:   25:            testfw::TestRegistry::instance().runAll();
+    #####:   26:        } else if (choice == "2") {
+    #####:   27:            runBenchmarks();
+    #####:   28:        } else if (choice == "3") {
+    #####:   29:            testfw::TestRegistry::instance().runAll();
+    #####:   30:            runBenchmarks();
+    #####:   31:        } else if (choice == "0") {
+    #####:   32:            break;
+        -:   33:        } else {
+    #####:   34:            cout << "Неверный выбор.\n";
+        -:   35:        }
+    #####:   36:    }
+    #####:   37:}
+        -:   38:
+        1:   39:int main(int argc, char* argv[]) {
+        1:   40:    if (argc > 1) {
+        2:   41:        const string arg = argv[1];
+       1*:   42:        if (arg == "--help" || arg == "-h") {
+        -:   43:            cout << "Использование:\n"
+        -:   44:                 << "  " << argv[0] << "            # Интерактивное меню\n"
+        -:   45:                 << "  " << argv[0] << " --test     # Запуск модульных тестов\n"
+        -:   46:                 << "  " << argv[0] << " --bench    # Запуск бенчмарков\n"
+    #####:   47:                 << "  " << argv[0] << " --all      # Тесты + бенчмарки\n";
+    #####:   48:            return 0;
+        -:   49:        }
+       1*:   50:        if (arg == "--test" || arg == "-t") {
+        1:   51:            return testfw::TestRegistry::instance().runAll();
+        -:   52:        }
+    #####:   53:        if (arg == "--bench" || arg == "-b") {
+    #####:   54:            runBenchmarks();
+    #####:   55:            return 0;
+        -:   56:        }
+    #####:   57:        if (arg == "--all" || arg == "-a") {
+    #####:   58:            const int rc = testfw::TestRegistry::instance().runAll();
+    #####:   59:            runBenchmarks();
+    #####:   60:            return rc;
+        -:   61:        }
+       1*:   62:    }
+        -:   63:
+    #####:   64:    runMenu();
+    #####:   65:    return 0;
+        -:   66:}

@@ -1,0 +1,978 @@
+        -:    0:Source:data_structures/OneLinkedList.hpp
+        -:    1:#pragma once
+        -:    2:
+        -:    3:#include <algorithm>
+        -:    4:#include <cstddef>
+        -:    5:#include <iostream>
+        -:    6:#include <utility>
+        -:    7:#include <vector>
+        -:    8:
+        -:    9:using namespace std;
+        -:   10:
+        -:   11:template <typename T>
+        -:   12:class OneLinkedList {
+        -:   13:private:
+        -:   14:    struct Node {
+        -:   15:        T data;
+        -:   16:        Node* next;
+        -:   17:    };
+        -:   18:
+        -:   19:    Node* head_;
+        -:   20:    Node* tail_;
+        -:   21:    size_t size_;
+        -:   22:
+        2:   23:    void copyFrom(const OneLinkedList& other) {
+        2:   24:        Node* current = other.head_;
+        6:   25:        while (current != nullptr) {
+        4:   26:            pushBack(current->data);
+        4:   27:            current = current->next;
+        -:   28:        }
+        2:   29:    }
+        -:   30:
+        -:   31:public:
+       3*:   32:    OneLinkedList() noexcept : head_(nullptr), tail_(nullptr), size_(0) {}
+------------------
+_ZN13OneLinkedListIiEC1Ev:
+    #####:   32:    OneLinkedList() noexcept : head_(nullptr), tail_(nullptr), size_(0) {}
+------------------
+_ZN13OneLinkedListI5ValueEC1Ev:
+        1:   32:    OneLinkedList() noexcept : head_(nullptr), tail_(nullptr), size_(0) {}
+------------------
+_ZN13OneLinkedListIiEC1Ev:
+        2:   32:    OneLinkedList() noexcept : head_(nullptr), tail_(nullptr), size_(0) {}
+------------------
+        -:   33:
+        2:   34:    OneLinkedList(const OneLinkedList& other)
+        2:   35:        : head_(nullptr), tail_(nullptr), size_(0) {
+        2:   36:        copyFrom(other);
+        2:   37:    }
+        -:   38:
+        2:   39:    OneLinkedList& operator=(const OneLinkedList& other) {
+        2:   40:        if (this == &other) {
+        1:   41:            return *this;
+        -:   42:        }
+        1:   43:        OneLinkedList copy(other);
+        1:   44:        swap(head_, copy.head_);
+        1:   45:        swap(tail_, copy.tail_);
+        1:   46:        swap(size_, copy.size_);
+        1:   47:        return *this;
+        1:   48:    }
+        -:   49:
+        1:   50:    OneLinkedList(OneLinkedList&& other) noexcept
+        1:   51:        : head_(other.head_), tail_(other.tail_), size_(other.size_) {
+        1:   52:        other.head_ = nullptr;
+        1:   53:        other.tail_ = nullptr;
+        1:   54:        other.size_ = 0;
+        1:   55:    }
+        -:   56:
+        2:   57:    OneLinkedList& operator=(OneLinkedList&& other) noexcept {
+        2:   58:        if (this == &other) {
+        1:   59:            return *this;
+        -:   60:        }
+        1:   61:        clear();
+        1:   62:        head_ = other.head_;
+        1:   63:        tail_ = other.tail_;
+        1:   64:        size_ = other.size_;
+        1:   65:        other.head_ = nullptr;
+        1:   66:        other.tail_ = nullptr;
+        1:   67:        other.size_ = 0;
+        1:   68:        return *this;
+        -:   69:    }
+        -:   70:
+       6*:   71:    ~OneLinkedList() {
+       6*:   72:        clear();
+       6*:   73:    }
+------------------
+_ZN13OneLinkedListIiED1Ev:
+    #####:   71:    ~OneLinkedList() {
+    #####:   72:        clear();
+    #####:   73:    }
+------------------
+_ZN13OneLinkedListI5ValueED1Ev:
+    #####:   71:    ~OneLinkedList() {
+    #####:   72:        clear();
+    #####:   73:    }
+------------------
+_ZN13OneLinkedListI5ValueED1Ev:
+        1:   71:    ~OneLinkedList() {
+        1:   72:        clear();
+        1:   73:    }
+------------------
+_ZN13OneLinkedListIiED1Ev:
+        5:   71:    ~OneLinkedList() {
+        5:   72:        clear();
+        5:   73:    }
+------------------
+        -:   74:
+       4*:   75:    void pushFront(const T& value) {
+       4*:   76:        Node* newNode = new Node{value, head_};
+       4*:   77:        head_ = newNode;
+       4*:   78:        if (tail_ == nullptr) {
+    #####:   79:            tail_ = newNode;
+        -:   80:        }
+       4*:   81:        ++size_;
+       4*:   82:    }
+------------------
+_ZN13OneLinkedListIiE9pushFrontERKi:
+    #####:   75:    void pushFront(const T& value) {
+    #####:   76:        Node* newNode = new Node{value, head_};
+    #####:   77:        head_ = newNode;
+    #####:   78:        if (tail_ == nullptr) {
+    #####:   79:            tail_ = newNode;
+        -:   80:        }
+    #####:   81:        ++size_;
+    #####:   82:    }
+------------------
+_ZN13OneLinkedListI5ValueE9pushFrontERKS0_:
+        1:   75:    void pushFront(const T& value) {
+       1*:   76:        Node* newNode = new Node{value, head_};
+        1:   77:        head_ = newNode;
+        1:   78:        if (tail_ == nullptr) {
+    #####:   79:            tail_ = newNode;
+        -:   80:        }
+        1:   81:        ++size_;
+        1:   82:    }
+------------------
+_ZN13OneLinkedListIiE9pushFrontERKi:
+        3:   75:    void pushFront(const T& value) {
+       3*:   76:        Node* newNode = new Node{value, head_};
+        3:   77:        head_ = newNode;
+        3:   78:        if (tail_ == nullptr) {
+    #####:   79:            tail_ = newNode;
+        -:   80:        }
+        3:   81:        ++size_;
+        3:   82:    }
+------------------
+        -:   83:
+       11:   84:    void pushBack(const T& value) {
+      11*:   85:        Node* newNode = new Node{value, nullptr};
+       11:   86:        if (tail_ != nullptr) {
+        6:   87:            tail_->next = newNode;
+        -:   88:        } else {
+        5:   89:            head_ = newNode;
+        -:   90:        }
+       11:   91:        tail_ = newNode;
+       11:   92:        ++size_;
+       11:   93:    }
+------------------
+_ZN13OneLinkedListI5ValueE8pushBackERKS0_:
+        2:   84:    void pushBack(const T& value) {
+       2*:   85:        Node* newNode = new Node{value, nullptr};
+        2:   86:        if (tail_ != nullptr) {
+        1:   87:            tail_->next = newNode;
+        -:   88:        } else {
+        1:   89:            head_ = newNode;
+        -:   90:        }
+        2:   91:        tail_ = newNode;
+        2:   92:        ++size_;
+        2:   93:    }
+------------------
+_ZN13OneLinkedListIiE8pushBackERKi:
+        9:   84:    void pushBack(const T& value) {
+       9*:   85:        Node* newNode = new Node{value, nullptr};
+        9:   86:        if (tail_ != nullptr) {
+        5:   87:            tail_->next = newNode;
+        -:   88:        } else {
+        4:   89:            head_ = newNode;
+        -:   90:        }
+        9:   91:        tail_ = newNode;
+        9:   92:        ++size_;
+        9:   93:    }
+------------------
+        -:   94:
+        3:   95:    bool getAt(size_t index, T& outValue) const {
+        3:   96:        if (index >= size_) {
+       1*:   97:            return false;
+        -:   98:        }
+        2:   99:        const Node* current = head_;
+        6:  100:        for (size_t i = 0; i < index && current != nullptr; ++i) {
+        4:  101:            current = current->next;
+        -:  102:        }
+        2:  103:        if (current == nullptr) {
+    #####:  104:            return false;
+        -:  105:        }
+        2:  106:        outValue = current->data;
+        2:  107:        return true;
+        -:  108:    }
+------------------
+_ZNK13OneLinkedListI5ValueE5getAtEyRS0_:
+        1:   95:    bool getAt(size_t index, T& outValue) const {
+        1:   96:        if (index >= size_) {
+    #####:   97:            return false;
+        -:   98:        }
+        1:   99:        const Node* current = head_;
+        2:  100:        for (size_t i = 0; i < index && current != nullptr; ++i) {
+        1:  101:            current = current->next;
+        -:  102:        }
+        1:  103:        if (current == nullptr) {
+    #####:  104:            return false;
+        -:  105:        }
+        1:  106:        outValue = current->data;
+        1:  107:        return true;
+        -:  108:    }
+------------------
+_ZNK13OneLinkedListIiE5getAtEyRi:
+        2:   95:    bool getAt(size_t index, T& outValue) const {
+        2:   96:        if (index >= size_) {
+        1:   97:            return false;
+        -:   98:        }
+        1:   99:        const Node* current = head_;
+        4:  100:        for (size_t i = 0; i < index && current != nullptr; ++i) {
+        3:  101:            current = current->next;
+        -:  102:        }
+        1:  103:        if (current == nullptr) {
+    #####:  104:            return false;
+        -:  105:        }
+        1:  106:        outValue = current->data;
+        1:  107:        return true;
+        -:  108:    }
+------------------
+        -:  109:
+        5:  110:    bool insertBefore(const T& targetValue, const T& newValue) {
+        5:  111:        if (head_ == nullptr) {
+       1*:  112:            return false;
+        -:  113:        }
+        4:  114:        if (head_->data == targetValue) {
+       1*:  115:            pushFront(newValue);
+       1*:  116:            return true;
+        -:  117:        }
+        3:  118:        Node* current = head_;
+       8*:  119:        while (current->next != nullptr && !(current->next->data == targetValue)) {
+       5*:  120:            current = current->next;
+        -:  121:        }
+        3:  122:        if (current->next == nullptr) {
+       1*:  123:            return false;
+        -:  124:        }
+       2*:  125:        Node* newNode = new Node{newValue, current->next};
+        2:  126:        current->next = newNode;
+        2:  127:        ++size_;
+        2:  128:        return true;
+        -:  129:    }
+------------------
+_ZN13OneLinkedListI5ValueE12insertBeforeERKS0_S3_:
+        1:  110:    bool insertBefore(const T& targetValue, const T& newValue) {
+        1:  111:        if (head_ == nullptr) {
+    #####:  112:            return false;
+        -:  113:        }
+        1:  114:        if (head_->data == targetValue) {
+    #####:  115:            pushFront(newValue);
+    #####:  116:            return true;
+        -:  117:        }
+        1:  118:        Node* current = head_;
+       1*:  119:        while (current->next != nullptr && !(current->next->data == targetValue)) {
+    #####:  120:            current = current->next;
+        -:  121:        }
+        1:  122:        if (current->next == nullptr) {
+    #####:  123:            return false;
+        -:  124:        }
+       1*:  125:        Node* newNode = new Node{newValue, current->next};
+        1:  126:        current->next = newNode;
+        1:  127:        ++size_;
+        1:  128:        return true;
+        -:  129:    }
+------------------
+_ZN13OneLinkedListIiE12insertBeforeERKiS2_:
+        4:  110:    bool insertBefore(const T& targetValue, const T& newValue) {
+        4:  111:        if (head_ == nullptr) {
+        1:  112:            return false;
+        -:  113:        }
+        3:  114:        if (head_->data == targetValue) {
+        1:  115:            pushFront(newValue);
+        1:  116:            return true;
+        -:  117:        }
+        2:  118:        Node* current = head_;
+        7:  119:        while (current->next != nullptr && !(current->next->data == targetValue)) {
+        5:  120:            current = current->next;
+        -:  121:        }
+        2:  122:        if (current->next == nullptr) {
+        1:  123:            return false;
+        -:  124:        }
+       1*:  125:        Node* newNode = new Node{newValue, current->next};
+        1:  126:        current->next = newNode;
+        1:  127:        ++size_;
+        1:  128:        return true;
+        -:  129:    }
+------------------
+        -:  130:
+        5:  131:    bool insertAfter(const T& targetValue, const T& newValue) {
+        5:  132:        Node* current = head_;
+       21:  133:        while (current != nullptr && !(current->data == targetValue)) {
+       16:  134:            current = current->next;
+        -:  135:        }
+        5:  136:        if (current == nullptr) {
+       2*:  137:            return false;
+        -:  138:        }
+        3:  139:        if (current == tail_) {
+        2:  140:            pushBack(newValue);
+        2:  141:            return true;
+        -:  142:        }
+       1*:  143:        Node* newNode = new Node{newValue, current->next};
+       1*:  144:        current->next = newNode;
+       1*:  145:        ++size_;
+       1*:  146:        return true;
+        -:  147:    }
+------------------
+_ZN13OneLinkedListI5ValueE11insertAfterERKS0_S3_:
+        1:  131:    bool insertAfter(const T& targetValue, const T& newValue) {
+        1:  132:        Node* current = head_;
+        3:  133:        while (current != nullptr && !(current->data == targetValue)) {
+        2:  134:            current = current->next;
+        -:  135:        }
+        1:  136:        if (current == nullptr) {
+    #####:  137:            return false;
+        -:  138:        }
+        1:  139:        if (current == tail_) {
+        1:  140:            pushBack(newValue);
+        1:  141:            return true;
+        -:  142:        }
+    #####:  143:        Node* newNode = new Node{newValue, current->next};
+    #####:  144:        current->next = newNode;
+    #####:  145:        ++size_;
+    #####:  146:        return true;
+        -:  147:    }
+------------------
+_ZN13OneLinkedListIiE11insertAfterERKiS2_:
+        4:  131:    bool insertAfter(const T& targetValue, const T& newValue) {
+        4:  132:        Node* current = head_;
+       18:  133:        while (current != nullptr && !(current->data == targetValue)) {
+       14:  134:            current = current->next;
+        -:  135:        }
+        4:  136:        if (current == nullptr) {
+        2:  137:            return false;
+        -:  138:        }
+        2:  139:        if (current == tail_) {
+        1:  140:            pushBack(newValue);
+        1:  141:            return true;
+        -:  142:        }
+       1*:  143:        Node* newNode = new Node{newValue, current->next};
+        1:  144:        current->next = newNode;
+        1:  145:        ++size_;
+        1:  146:        return true;
+        -:  147:    }
+------------------
+        -:  148:
+       6*:  149:    bool popFront() {
+       6*:  150:        if (head_ == nullptr) {
+       1*:  151:            return false;
+        -:  152:        }
+       5*:  153:        Node* temp = head_;
+       5*:  154:        head_ = head_->next;
+       5*:  155:        delete temp;
+       5*:  156:        --size_;
+       5*:  157:        if (head_ == nullptr) {
+       1*:  158:            tail_ = nullptr;
+        -:  159:        }
+       5*:  160:        return true;
+        -:  161:    }
+------------------
+_ZN13OneLinkedListIiE8popFrontEv:
+    #####:  149:    bool popFront() {
+    #####:  150:        if (head_ == nullptr) {
+    #####:  151:            return false;
+        -:  152:        }
+    #####:  153:        Node* temp = head_;
+    #####:  154:        head_ = head_->next;
+    #####:  155:        delete temp;
+    #####:  156:        --size_;
+    #####:  157:        if (head_ == nullptr) {
+    #####:  158:            tail_ = nullptr;
+        -:  159:        }
+    #####:  160:        return true;
+        -:  161:    }
+------------------
+_ZN13OneLinkedListI5ValueE8popFrontEv:
+        2:  149:    bool popFront() {
+        2:  150:        if (head_ == nullptr) {
+    #####:  151:            return false;
+        -:  152:        }
+        2:  153:        Node* temp = head_;
+        2:  154:        head_ = head_->next;
+        2:  155:        delete temp;
+        2:  156:        --size_;
+        2:  157:        if (head_ == nullptr) {
+        1:  158:            tail_ = nullptr;
+        -:  159:        }
+        2:  160:        return true;
+        -:  161:    }
+------------------
+_ZN13OneLinkedListIiE8popFrontEv:
+        4:  149:    bool popFront() {
+        4:  150:        if (head_ == nullptr) {
+        1:  151:            return false;
+        -:  152:        }
+        3:  153:        Node* temp = head_;
+        3:  154:        head_ = head_->next;
+        3:  155:        delete temp;
+        3:  156:        --size_;
+        3:  157:        if (head_ == nullptr) {
+    #####:  158:            tail_ = nullptr;
+        -:  159:        }
+        3:  160:        return true;
+        -:  161:    }
+------------------
+        -:  162:
+        5:  163:    bool popBack() {
+        5:  164:        if (head_ == nullptr) {
+        2:  165:            return false;
+        -:  166:        }
+        3:  167:        if (head_ == tail_) {
+       1*:  168:            delete head_;
+       1*:  169:            head_ = nullptr;
+       1*:  170:            tail_ = nullptr;
+       1*:  171:            size_ = 0;
+       1*:  172:            return true;
+        -:  173:        }
+        2:  174:        Node* current = head_;
+        6:  175:        while (current->next != tail_) {
+        4:  176:            current = current->next;
+        -:  177:        }
+        2:  178:        delete tail_;
+        2:  179:        current->next = nullptr;
+        2:  180:        tail_ = current;
+        2:  181:        --size_;
+        2:  182:        return true;
+        -:  183:    }
+------------------
+_ZN13OneLinkedListI5ValueE7popBackEv:
+        2:  163:    bool popBack() {
+        2:  164:        if (head_ == nullptr) {
+        1:  165:            return false;
+        -:  166:        }
+        1:  167:        if (head_ == tail_) {
+    #####:  168:            delete head_;
+    #####:  169:            head_ = nullptr;
+    #####:  170:            tail_ = nullptr;
+    #####:  171:            size_ = 0;
+    #####:  172:            return true;
+        -:  173:        }
+        1:  174:        Node* current = head_;
+        2:  175:        while (current->next != tail_) {
+        1:  176:            current = current->next;
+        -:  177:        }
+        1:  178:        delete tail_;
+        1:  179:        current->next = nullptr;
+        1:  180:        tail_ = current;
+        1:  181:        --size_;
+        1:  182:        return true;
+        -:  183:    }
+------------------
+_ZN13OneLinkedListIiE7popBackEv:
+        3:  163:    bool popBack() {
+        3:  164:        if (head_ == nullptr) {
+        1:  165:            return false;
+        -:  166:        }
+        2:  167:        if (head_ == tail_) {
+        1:  168:            delete head_;
+        1:  169:            head_ = nullptr;
+        1:  170:            tail_ = nullptr;
+        1:  171:            size_ = 0;
+        1:  172:            return true;
+        -:  173:        }
+        1:  174:        Node* current = head_;
+        4:  175:        while (current->next != tail_) {
+        3:  176:            current = current->next;
+        -:  177:        }
+        1:  178:        delete tail_;
+        1:  179:        current->next = nullptr;
+        1:  180:        tail_ = current;
+        1:  181:        --size_;
+        1:  182:        return true;
+        -:  183:    }
+------------------
+        -:  184:
+        6:  185:    bool removeBefore(const T& targetValue) {
+       6*:  186:        if (head_ == nullptr || head_->next == nullptr || head_->data == targetValue) {
+       2*:  187:            return false;
+        -:  188:        }
+        4:  189:        if (head_->next->data == targetValue) {
+       1*:  190:            return popFront();
+        -:  191:        }
+        3:  192:        Node* prev = head_;
+       7*:  193:        while (prev->next->next != nullptr && !(prev->next->next->data == targetValue)) {
+       4*:  194:            prev = prev->next;
+        -:  195:        }
+        3:  196:        if (prev->next->next == nullptr) {
+       1*:  197:            return false;
+        -:  198:        }
+        2:  199:        Node* toDelete = prev->next;
+        2:  200:        prev->next = toDelete->next;
+        2:  201:        delete toDelete;
+        2:  202:        --size_;
+        2:  203:        return true;
+        -:  204:    }
+------------------
+_ZN13OneLinkedListI5ValueE12removeBeforeERKS0_:
+        1:  185:    bool removeBefore(const T& targetValue) {
+       1*:  186:        if (head_ == nullptr || head_->next == nullptr || head_->data == targetValue) {
+    #####:  187:            return false;
+        -:  188:        }
+        1:  189:        if (head_->next->data == targetValue) {
+    #####:  190:            return popFront();
+        -:  191:        }
+        1:  192:        Node* prev = head_;
+       1*:  193:        while (prev->next->next != nullptr && !(prev->next->next->data == targetValue)) {
+    #####:  194:            prev = prev->next;
+        -:  195:        }
+        1:  196:        if (prev->next->next == nullptr) {
+    #####:  197:            return false;
+        -:  198:        }
+        1:  199:        Node* toDelete = prev->next;
+        1:  200:        prev->next = toDelete->next;
+        1:  201:        delete toDelete;
+        1:  202:        --size_;
+        1:  203:        return true;
+        -:  204:    }
+------------------
+_ZN13OneLinkedListIiE12removeBeforeERKi:
+        5:  185:    bool removeBefore(const T& targetValue) {
+        5:  186:        if (head_ == nullptr || head_->next == nullptr || head_->data == targetValue) {
+        2:  187:            return false;
+        -:  188:        }
+        3:  189:        if (head_->next->data == targetValue) {
+        1:  190:            return popFront();
+        -:  191:        }
+        2:  192:        Node* prev = head_;
+        6:  193:        while (prev->next->next != nullptr && !(prev->next->next->data == targetValue)) {
+        4:  194:            prev = prev->next;
+        -:  195:        }
+        2:  196:        if (prev->next->next == nullptr) {
+        1:  197:            return false;
+        -:  198:        }
+        1:  199:        Node* toDelete = prev->next;
+        1:  200:        prev->next = toDelete->next;
+        1:  201:        delete toDelete;
+        1:  202:        --size_;
+        1:  203:        return true;
+        -:  204:    }
+------------------
+        -:  205:
+        6:  206:    bool removeAfter(const T& targetValue) {
+        6:  207:        Node* current = head_;
+       16:  208:        while (current != nullptr && !(current->data == targetValue)) {
+       10:  209:            current = current->next;
+        -:  210:        }
+        6:  211:        if (current == nullptr || current->next == nullptr) {
+       3*:  212:            return false;
+        -:  213:        }
+        3:  214:        if (current->next == tail_) {
+        2:  215:            return popBack();
+        -:  216:        }
+       1*:  217:        Node* toDelete = current->next;
+       1*:  218:        current->next = toDelete->next;
+       1*:  219:        delete toDelete;
+       1*:  220:        --size_;
+       1*:  221:        return true;
+        -:  222:    }
+------------------
+_ZN13OneLinkedListI5ValueE11removeAfterERKS0_:
+        1:  206:    bool removeAfter(const T& targetValue) {
+        1:  207:        Node* current = head_;
+        2:  208:        while (current != nullptr && !(current->data == targetValue)) {
+        1:  209:            current = current->next;
+        -:  210:        }
+        1:  211:        if (current == nullptr || current->next == nullptr) {
+    #####:  212:            return false;
+        -:  213:        }
+        1:  214:        if (current->next == tail_) {
+        1:  215:            return popBack();
+        -:  216:        }
+    #####:  217:        Node* toDelete = current->next;
+    #####:  218:        current->next = toDelete->next;
+    #####:  219:        delete toDelete;
+    #####:  220:        --size_;
+    #####:  221:        return true;
+        -:  222:    }
+------------------
+_ZN13OneLinkedListIiE11removeAfterERKi:
+        5:  206:    bool removeAfter(const T& targetValue) {
+        5:  207:        Node* current = head_;
+       14:  208:        while (current != nullptr && !(current->data == targetValue)) {
+        9:  209:            current = current->next;
+        -:  210:        }
+        5:  211:        if (current == nullptr || current->next == nullptr) {
+        3:  212:            return false;
+        -:  213:        }
+        2:  214:        if (current->next == tail_) {
+        1:  215:            return popBack();
+        -:  216:        }
+        1:  217:        Node* toDelete = current->next;
+        1:  218:        current->next = toDelete->next;
+        1:  219:        delete toDelete;
+        1:  220:        --size_;
+        1:  221:        return true;
+        -:  222:    }
+------------------
+        -:  223:
+        3:  224:    size_t removeByValue(const T& value) {
+        3:  225:        size_t removed = 0;
+        3:  226:        Node* current = head_;
+        3:  227:        Node* previous = nullptr;
+       12:  228:        while (current != nullptr) {
+        9:  229:            if (current->data == value) {
+        4:  230:                if (previous == nullptr) {
+        2:  231:                    popFront();
+        2:  232:                    current = head_;
+        -:  233:                } else {
+       2*:  234:                    previous->next = current->next;
+       2*:  235:                    if (current == tail_) {
+       1*:  236:                        tail_ = previous;
+        -:  237:                    }
+       2*:  238:                    delete current;
+       2*:  239:                    --size_;
+       2*:  240:                    current = previous->next;
+        -:  241:                }
+        4:  242:                ++removed;
+        -:  243:            } else {
+        5:  244:                previous = current;
+        5:  245:                current = current->next;
+        -:  246:            }
+        -:  247:        }
+        3:  248:        return removed;
+        -:  249:    }
+------------------
+_ZN13OneLinkedListI5ValueE13removeByValueERKS0_:
+        1:  224:    size_t removeByValue(const T& value) {
+        1:  225:        size_t removed = 0;
+        1:  226:        Node* current = head_;
+        1:  227:        Node* previous = nullptr;
+        3:  228:        while (current != nullptr) {
+        2:  229:            if (current->data == value) {
+        1:  230:                if (previous == nullptr) {
+        1:  231:                    popFront();
+        1:  232:                    current = head_;
+        -:  233:                } else {
+    #####:  234:                    previous->next = current->next;
+    #####:  235:                    if (current == tail_) {
+    #####:  236:                        tail_ = previous;
+        -:  237:                    }
+    #####:  238:                    delete current;
+    #####:  239:                    --size_;
+    #####:  240:                    current = previous->next;
+        -:  241:                }
+        1:  242:                ++removed;
+        -:  243:            } else {
+        1:  244:                previous = current;
+        1:  245:                current = current->next;
+        -:  246:            }
+        -:  247:        }
+        1:  248:        return removed;
+        -:  249:    }
+------------------
+_ZN13OneLinkedListIiE13removeByValueERKi:
+        2:  224:    size_t removeByValue(const T& value) {
+        2:  225:        size_t removed = 0;
+        2:  226:        Node* current = head_;
+        2:  227:        Node* previous = nullptr;
+        9:  228:        while (current != nullptr) {
+        7:  229:            if (current->data == value) {
+        3:  230:                if (previous == nullptr) {
+        1:  231:                    popFront();
+        1:  232:                    current = head_;
+        -:  233:                } else {
+        2:  234:                    previous->next = current->next;
+        2:  235:                    if (current == tail_) {
+        1:  236:                        tail_ = previous;
+        -:  237:                    }
+        2:  238:                    delete current;
+        2:  239:                    --size_;
+        2:  240:                    current = previous->next;
+        -:  241:                }
+        3:  242:                ++removed;
+        -:  243:            } else {
+        4:  244:                previous = current;
+        4:  245:                current = current->next;
+        -:  246:            }
+        -:  247:        }
+        2:  248:        return removed;
+        -:  249:    }
+------------------
+        -:  250:
+        3:  251:    int searchByValue(const T& value) const {
+        3:  252:        const Node* current = head_;
+        3:  253:        int index = 0;
+        8:  254:        while (current != nullptr) {
+        7:  255:            if (current->data == value) {
+        2:  256:                return index;
+        -:  257:            }
+        5:  258:            current = current->next;
+        5:  259:            ++index;
+        -:  260:        }
+       1*:  261:        return -1;
+        -:  262:    }
+------------------
+_ZNK13OneLinkedListI5ValueE13searchByValueERKS0_:
+        1:  251:    int searchByValue(const T& value) const {
+        1:  252:        const Node* current = head_;
+        1:  253:        int index = 0;
+        2:  254:        while (current != nullptr) {
+        2:  255:            if (current->data == value) {
+        1:  256:                return index;
+        -:  257:            }
+        1:  258:            current = current->next;
+        1:  259:            ++index;
+        -:  260:        }
+    #####:  261:        return -1;
+        -:  262:    }
+------------------
+_ZNK13OneLinkedListIiE13searchByValueERKi:
+        2:  251:    int searchByValue(const T& value) const {
+        2:  252:        const Node* current = head_;
+        2:  253:        int index = 0;
+        6:  254:        while (current != nullptr) {
+        5:  255:            if (current->data == value) {
+        1:  256:                return index;
+        -:  257:            }
+        4:  258:            current = current->next;
+        4:  259:            ++index;
+        -:  260:        }
+        1:  261:        return -1;
+        -:  262:    }
+------------------
+        -:  263:
+        3:  264:    size_t length() const noexcept {
+        3:  265:        return size_;
+        -:  266:    }
+------------------
+_ZNK13OneLinkedListI5ValueE6lengthEv:
+        1:  264:    size_t length() const noexcept {
+        1:  265:        return size_;
+        -:  266:    }
+------------------
+_ZNK13OneLinkedListIiE6lengthEv:
+        2:  264:    size_t length() const noexcept {
+        2:  265:        return size_;
+        -:  266:    }
+------------------
+        -:  267:
+       4*:  268:    bool isEmpty() const noexcept {
+       4*:  269:        return size_ == 0;
+        -:  270:    }
+------------------
+_ZNK13OneLinkedListIiE7isEmptyEv:
+    #####:  268:    bool isEmpty() const noexcept {
+    #####:  269:        return size_ == 0;
+        -:  270:    }
+------------------
+_ZNK13OneLinkedListI5ValueE7isEmptyEv:
+        1:  268:    bool isEmpty() const noexcept {
+        1:  269:        return size_ == 0;
+        -:  270:    }
+------------------
+_ZNK13OneLinkedListIiE7isEmptyEv:
+        3:  268:    bool isEmpty() const noexcept {
+        3:  269:        return size_ == 0;
+        -:  270:    }
+------------------
+        -:  271:
+       8*:  272:    void clear() noexcept {
+       8*:  273:        Node* current = head_;
+      13*:  274:        while (current != nullptr) {
+       5*:  275:            Node* nextNode = current->next;
+       5*:  276:            delete current;
+       5*:  277:            current = nextNode;
+        -:  278:        }
+       8*:  279:        head_ = nullptr;
+       8*:  280:        tail_ = nullptr;
+       8*:  281:        size_ = 0;
+       8*:  282:    }
+------------------
+_ZN13OneLinkedListIiE5clearEv:
+    #####:  272:    void clear() noexcept {
+    #####:  273:        Node* current = head_;
+    #####:  274:        while (current != nullptr) {
+    #####:  275:            Node* nextNode = current->next;
+    #####:  276:            delete current;
+    #####:  277:            current = nextNode;
+        -:  278:        }
+    #####:  279:        head_ = nullptr;
+    #####:  280:        tail_ = nullptr;
+    #####:  281:        size_ = 0;
+    #####:  282:    }
+------------------
+_ZN13OneLinkedListI5ValueE5clearEv:
+    #####:  272:    void clear() noexcept {
+    #####:  273:        Node* current = head_;
+    #####:  274:        while (current != nullptr) {
+    #####:  275:            Node* nextNode = current->next;
+    #####:  276:            delete current;
+    #####:  277:            current = nextNode;
+        -:  278:        }
+    #####:  279:        head_ = nullptr;
+    #####:  280:        tail_ = nullptr;
+    #####:  281:        size_ = 0;
+    #####:  282:    }
+------------------
+_ZN13OneLinkedListI5ValueE5clearEv:
+        1:  272:    void clear() noexcept {
+        1:  273:        Node* current = head_;
+        1:  274:        while (current != nullptr) {
+    #####:  275:            Node* nextNode = current->next;
+    #####:  276:            delete current;
+    #####:  277:            current = nextNode;
+        -:  278:        }
+        1:  279:        head_ = nullptr;
+        1:  280:        tail_ = nullptr;
+        1:  281:        size_ = 0;
+        1:  282:    }
+------------------
+_ZN13OneLinkedListIiE5clearEv:
+        7:  272:    void clear() noexcept {
+        7:  273:        Node* current = head_;
+       12:  274:        while (current != nullptr) {
+        5:  275:            Node* nextNode = current->next;
+        5:  276:            delete current;
+        5:  277:            current = nextNode;
+        -:  278:        }
+        7:  279:        head_ = nullptr;
+        7:  280:        tail_ = nullptr;
+        7:  281:        size_ = 0;
+        7:  282:    }
+------------------
+        -:  283:
+        7:  284:    vector<T> toVector() const {
+        7:  285:        vector<T> result;
+        7:  286:        result.reserve(size_);
+        7:  287:        const Node* current = head_;
+       32:  288:        while (current != nullptr) {
+       25:  289:            result.push_back(current->data);
+       25:  290:            current = current->next;
+        -:  291:        }
+        7:  292:        return result;
+    =====:  293:    }
+------------------
+_ZNK13OneLinkedListI5ValueE8toVectorEv:
+        3:  284:    vector<T> toVector() const {
+        3:  285:        vector<T> result;
+        3:  286:        result.reserve(size_);
+        3:  287:        const Node* current = head_;
+       15:  288:        while (current != nullptr) {
+       12:  289:            result.push_back(current->data);
+       12:  290:            current = current->next;
+        -:  291:        }
+        3:  292:        return result;
+    =====:  293:    }
+------------------
+_ZNK13OneLinkedListIiE8toVectorEv:
+        4:  284:    vector<T> toVector() const {
+        4:  285:        vector<T> result;
+        4:  286:        result.reserve(size_);
+        4:  287:        const Node* current = head_;
+       17:  288:        while (current != nullptr) {
+       13:  289:            result.push_back(current->data);
+       13:  290:            current = current->next;
+        -:  291:        }
+        4:  292:        return result;
+    =====:  293:    }
+------------------
+        -:  294:
+        3:  295:    void print(ostream& os = cout) const {
+        3:  296:        const Node* current = head_;
+        3:  297:        size_t idx = 0;
+        9:  298:        while (current != nullptr) {
+        6:  299:            os << idx << " : " << current->data << '\n';
+        6:  300:            current = current->next;
+        6:  301:            ++idx;
+        -:  302:        }
+        3:  303:    }
+------------------
+_ZNK13OneLinkedListI5ValueE5printERSo:
+        2:  295:    void print(ostream& os = cout) const {
+        2:  296:        const Node* current = head_;
+        2:  297:        size_t idx = 0;
+        6:  298:        while (current != nullptr) {
+        4:  299:            os << idx << " : " << current->data << '\n';
+        4:  300:            current = current->next;
+        4:  301:            ++idx;
+        -:  302:        }
+        2:  303:    }
+------------------
+_ZNK13OneLinkedListIiE5printERSo:
+        1:  295:    void print(ostream& os = cout) const {
+        1:  296:        const Node* current = head_;
+        1:  297:        size_t idx = 0;
+        3:  298:        while (current != nullptr) {
+        2:  299:            os << idx << " : " << current->data << '\n';
+        2:  300:            current = current->next;
+        2:  301:            ++idx;
+        -:  302:        }
+        1:  303:    }
+------------------
+        -:  304:
+        2:  305:    void printReverse(ostream& os = cout) const {
+        2:  306:        vector<T> items = toVector();
+        8:  307:        for (size_t i = items.size(); i > 0; --i) {
+        6:  308:            os << (i - 1) << " : " << items[i - 1] << '\n';
+        -:  309:        }
+        2:  310:    }
+------------------
+_ZNK13OneLinkedListI5ValueE12printReverseERSo:
+        1:  305:    void printReverse(ostream& os = cout) const {
+        1:  306:        vector<T> items = toVector();
+        5:  307:        for (size_t i = items.size(); i > 0; --i) {
+        4:  308:            os << (i - 1) << " : " << items[i - 1] << '\n';
+        -:  309:        }
+        1:  310:    }
+------------------
+_ZNK13OneLinkedListIiE12printReverseERSo:
+        1:  305:    void printReverse(ostream& os = cout) const {
+        1:  306:        vector<T> items = toVector();
+        3:  307:        for (size_t i = items.size(); i > 0; --i) {
+        2:  308:            os << (i - 1) << " : " << items[i - 1] << '\n';
+        -:  309:        }
+        1:  310:    }
+------------------
+        -:  311:
+        2:  312:    void printAscending(ostream& os = cout) const {
+        2:  313:        vector<T> items = toVector();
+        2:  314:        sort(items.begin(), items.end());
+        8:  315:        for (size_t i = 0; i < items.size(); ++i) {
+        6:  316:            os << i << " : " << items[i] << '\n';
+        -:  317:        }
+        2:  318:    }
+------------------
+_ZNK13OneLinkedListI5ValueE14printAscendingERSo:
+        1:  312:    void printAscending(ostream& os = cout) const {
+        1:  313:        vector<T> items = toVector();
+        1:  314:        sort(items.begin(), items.end());
+        5:  315:        for (size_t i = 0; i < items.size(); ++i) {
+        4:  316:            os << i << " : " << items[i] << '\n';
+        -:  317:        }
+        1:  318:    }
+------------------
+_ZNK13OneLinkedListIiE14printAscendingERSo:
+        1:  312:    void printAscending(ostream& os = cout) const {
+        1:  313:        vector<T> items = toVector();
+        1:  314:        sort(items.begin(), items.end());
+        3:  315:        for (size_t i = 0; i < items.size(); ++i) {
+        2:  316:            os << i << " : " << items[i] << '\n';
+        -:  317:        }
+        1:  318:    }
+------------------
+        -:  319:
+        2:  320:    void printDescending(ostream& os = cout) const {
+        2:  321:        vector<T> items = toVector();
+        6:  322:        sort(items.begin(), items.end(), [](const T& a, const T& b) { return b < a; });
+        8:  323:        for (size_t i = 0; i < items.size(); ++i) {
+        6:  324:            os << i << " : " << items[i] << '\n';
+        -:  325:        }
+        2:  326:    }
+------------------
+_ZNK13OneLinkedListI5ValueE15printDescendingERSo:
+        1:  320:    void printDescending(ostream& os = cout) const {
+        1:  321:        vector<T> items = toVector();
+        1:  322:        sort(items.begin(), items.end(), [](const T& a, const T& b) { return b < a; });
+        5:  323:        for (size_t i = 0; i < items.size(); ++i) {
+        4:  324:            os << i << " : " << items[i] << '\n';
+        -:  325:        }
+        1:  326:    }
+------------------
+_ZNK13OneLinkedListIiE15printDescendingERSo:
+        1:  320:    void printDescending(ostream& os = cout) const {
+        1:  321:        vector<T> items = toVector();
+        1:  322:        sort(items.begin(), items.end(), [](const T& a, const T& b) { return b < a; });
+        3:  323:        for (size_t i = 0; i < items.size(); ++i) {
+        2:  324:            os << i << " : " << items[i] << '\n';
+        -:  325:        }
+        1:  326:    }
+------------------
+        -:  327:};

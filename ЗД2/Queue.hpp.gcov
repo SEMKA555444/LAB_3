@@ -1,0 +1,449 @@
+        -:    0:Source:data_structures/Queue.hpp
+        -:    1:#pragma once
+        -:    2:
+        -:    3:#include <cstddef>
+        -:    4:#include <iostream>
+        -:    5:#include <stdexcept>
+        -:    6:#include <utility>
+        -:    7:#include <vector>
+        -:    8:
+        -:    9:using namespace std;
+        -:   10:
+        -:   11:template <typename T>
+        -:   12:class Queue {
+        -:   13:private:
+        -:   14:    struct Node {
+        -:   15:        T data;
+        -:   16:        Node* next;
+        -:   17:    };
+        -:   18:
+        -:   19:    Node* head_;
+        -:   20:    Node* tail_;
+        -:   21:    size_t size_;
+        -:   22:
+        2:   23:    void copyFrom(const Queue& other) {
+        2:   24:        const Node* current = other.head_;
+        8:   25:        while (current != nullptr) {
+        6:   26:            push(current->data);
+        6:   27:            current = current->next;
+        -:   28:        }
+        2:   29:    }
+        -:   30:
+        -:   31:public:
+       4*:   32:    Queue() noexcept : head_(nullptr), tail_(nullptr), size_(0) {}
+------------------
+_ZN5QueueIiEC1Ev:
+    #####:   32:    Queue() noexcept : head_(nullptr), tail_(nullptr), size_(0) {}
+------------------
+_ZN5QueueI5ValueEC1Ev:
+        2:   32:    Queue() noexcept : head_(nullptr), tail_(nullptr), size_(0) {}
+------------------
+_ZN5QueueINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEC1Ev:
+        2:   32:    Queue() noexcept : head_(nullptr), tail_(nullptr), size_(0) {}
+------------------
+        -:   33:
+        2:   34:    Queue(const Queue& other) : head_(nullptr), tail_(nullptr), size_(0) {
+        2:   35:        copyFrom(other);
+        2:   36:    }
+        -:   37:
+        2:   38:    Queue& operator=(const Queue& other) {
+        2:   39:        if (this == &other) {
+        1:   40:            return *this;
+        -:   41:        }
+        1:   42:        Queue copy(other);
+        1:   43:        swap(head_, copy.head_);
+        1:   44:        swap(tail_, copy.tail_);
+        1:   45:        swap(size_, copy.size_);
+        1:   46:        return *this;
+        1:   47:    }
+        -:   48:
+        1:   49:    Queue(Queue&& other) noexcept
+        1:   50:        : head_(other.head_), tail_(other.tail_), size_(other.size_) {
+        1:   51:        other.head_ = nullptr;
+        1:   52:        other.tail_ = nullptr;
+        1:   53:        other.size_ = 0;
+        1:   54:    }
+        -:   55:
+        2:   56:    Queue& operator=(Queue&& other) noexcept {
+        2:   57:        if (this == &other) {
+        1:   58:            return *this;
+        -:   59:        }
+        1:   60:        clear();
+        1:   61:        head_ = other.head_;
+        1:   62:        tail_ = other.tail_;
+        1:   63:        size_ = other.size_;
+        1:   64:        other.head_ = nullptr;
+        1:   65:        other.tail_ = nullptr;
+        1:   66:        other.size_ = 0;
+        1:   67:        return *this;
+        -:   68:    }
+        -:   69:
+       7*:   70:    ~Queue() {
+       7*:   71:        clear();
+       7*:   72:    }
+------------------
+_ZN5QueueIiED1Ev:
+    #####:   70:    ~Queue() {
+    #####:   71:        clear();
+    #####:   72:    }
+------------------
+_ZN5QueueI5ValueED1Ev:
+    #####:   70:    ~Queue() {
+    #####:   71:        clear();
+    #####:   72:    }
+------------------
+_ZN5QueueI5ValueED1Ev:
+        2:   70:    ~Queue() {
+        2:   71:        clear();
+        2:   72:    }
+------------------
+_ZN5QueueINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEED1Ev:
+        5:   70:    ~Queue() {
+        5:   71:        clear();
+        5:   72:    }
+------------------
+        -:   73:
+      12*:   74:    void push(const T& value) {
+      12*:   75:        Node* newNode = new Node{value, nullptr};
+      12*:   76:        if (head_ == nullptr) {
+       5*:   77:            head_ = newNode;
+       5*:   78:            tail_ = newNode;
+        -:   79:        } else {
+       7*:   80:            tail_->next = newNode;
+       7*:   81:            tail_ = newNode;
+        -:   82:        }
+      12*:   83:        ++size_;
+      12*:   84:    }
+------------------
+_ZN5QueueIiE4pushERKi:
+    #####:   74:    void push(const T& value) {
+    #####:   75:        Node* newNode = new Node{value, nullptr};
+    #####:   76:        if (head_ == nullptr) {
+    #####:   77:            head_ = newNode;
+    #####:   78:            tail_ = newNode;
+        -:   79:        } else {
+    #####:   80:            tail_->next = newNode;
+    #####:   81:            tail_ = newNode;
+        -:   82:        }
+    #####:   83:        ++size_;
+    #####:   84:    }
+------------------
+_ZN5QueueI5ValueE4pushERKS0_:
+        3:   74:    void push(const T& value) {
+       3*:   75:        Node* newNode = new Node{value, nullptr};
+        3:   76:        if (head_ == nullptr) {
+        2:   77:            head_ = newNode;
+        2:   78:            tail_ = newNode;
+        -:   79:        } else {
+        1:   80:            tail_->next = newNode;
+        1:   81:            tail_ = newNode;
+        -:   82:        }
+        3:   83:        ++size_;
+        3:   84:    }
+------------------
+_ZN5QueueINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE4pushERKS5_:
+        9:   74:    void push(const T& value) {
+       9*:   75:        Node* newNode = new Node{value, nullptr};
+        9:   76:        if (head_ == nullptr) {
+        3:   77:            head_ = newNode;
+        3:   78:            tail_ = newNode;
+        -:   79:        } else {
+        6:   80:            tail_->next = newNode;
+        6:   81:            tail_ = newNode;
+        -:   82:        }
+        9:   83:        ++size_;
+        9:   84:    }
+------------------
+        -:   85:
+       3*:   86:    bool pop() {
+       3*:   87:        if (head_ == nullptr) {
+       1*:   88:            return false;
+        -:   89:        }
+       2*:   90:        Node* temp = head_;
+       2*:   91:        head_ = head_->next;
+       2*:   92:        --size_;
+       2*:   93:        if (head_ == nullptr) {
+    #####:   94:            tail_ = nullptr;
+        -:   95:        }
+       2*:   96:        delete temp;
+       2*:   97:        return true;
+        -:   98:    }
+------------------
+_ZN5QueueIiE3popEv:
+    #####:   86:    bool pop() {
+    #####:   87:        if (head_ == nullptr) {
+    #####:   88:            return false;
+        -:   89:        }
+    #####:   90:        Node* temp = head_;
+    #####:   91:        head_ = head_->next;
+    #####:   92:        --size_;
+    #####:   93:        if (head_ == nullptr) {
+    #####:   94:            tail_ = nullptr;
+        -:   95:        }
+    #####:   96:        delete temp;
+    #####:   97:        return true;
+        -:   98:    }
+------------------
+_ZN5QueueI5ValueE3popEv:
+        1:   86:    bool pop() {
+        1:   87:        if (head_ == nullptr) {
+    #####:   88:            return false;
+        -:   89:        }
+        1:   90:        Node* temp = head_;
+        1:   91:        head_ = head_->next;
+        1:   92:        --size_;
+        1:   93:        if (head_ == nullptr) {
+    #####:   94:            tail_ = nullptr;
+        -:   95:        }
+        1:   96:        delete temp;
+        1:   97:        return true;
+        -:   98:    }
+------------------
+_ZN5QueueINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3popEv:
+        2:   86:    bool pop() {
+        2:   87:        if (head_ == nullptr) {
+        1:   88:            return false;
+        -:   89:        }
+        1:   90:        Node* temp = head_;
+        1:   91:        head_ = head_->next;
+        1:   92:        --size_;
+        1:   93:        if (head_ == nullptr) {
+    #####:   94:            tail_ = nullptr;
+        -:   95:        }
+        1:   96:        delete temp;
+        1:   97:        return true;
+        -:   98:    }
+------------------
+        -:   99:
+        3:  100:    bool pop(T& outValue) {
+        3:  101:        if (head_ == nullptr) {
+       1*:  102:            return false;
+        -:  103:        }
+        2:  104:        outValue = head_->data;
+        2:  105:        return pop();
+        -:  106:    }
+------------------
+_ZN5QueueI5ValueE3popERS0_:
+        1:  100:    bool pop(T& outValue) {
+        1:  101:        if (head_ == nullptr) {
+    #####:  102:            return false;
+        -:  103:        }
+        1:  104:        outValue = head_->data;
+        1:  105:        return pop();
+        -:  106:    }
+------------------
+_ZN5QueueINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3popERS5_:
+        2:  100:    bool pop(T& outValue) {
+        2:  101:        if (head_ == nullptr) {
+        1:  102:            return false;
+        -:  103:        }
+        1:  104:        outValue = head_->data;
+        1:  105:        return pop();
+        -:  106:    }
+------------------
+        -:  107:
+        3:  108:    bool front(T& outValue) const {
+        3:  109:        if (head_ == nullptr) {
+       1*:  110:            return false;
+        -:  111:        }
+        2:  112:        outValue = head_->data;
+        2:  113:        return true;
+        -:  114:    }
+------------------
+_ZNK5QueueI5ValueE5frontERS0_:
+        1:  108:    bool front(T& outValue) const {
+        1:  109:        if (head_ == nullptr) {
+    #####:  110:            return false;
+        -:  111:        }
+        1:  112:        outValue = head_->data;
+        1:  113:        return true;
+        -:  114:    }
+------------------
+_ZNK5QueueINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE5frontERS5_:
+        2:  108:    bool front(T& outValue) const {
+        2:  109:        if (head_ == nullptr) {
+        1:  110:            return false;
+        -:  111:        }
+        1:  112:        outValue = head_->data;
+        1:  113:        return true;
+        -:  114:    }
+------------------
+        -:  115:
+        2:  116:    const T& peek() const {
+        2:  117:        if (head_ == nullptr) {
+        1:  118:            throw runtime_error("Queue is empty");
+        -:  119:        }
+        1:  120:        return head_->data;
+        -:  121:    }
+        -:  122:
+       3*:  123:    bool isEmpty() const noexcept {
+       3*:  124:        return size_ == 0;
+        -:  125:    }
+------------------
+_ZNK5QueueIiE7isEmptyEv:
+    #####:  123:    bool isEmpty() const noexcept {
+    #####:  124:        return size_ == 0;
+        -:  125:    }
+------------------
+_ZNK5QueueI5ValueE7isEmptyEv:
+        1:  123:    bool isEmpty() const noexcept {
+        1:  124:        return size_ == 0;
+        -:  125:    }
+------------------
+_ZNK5QueueINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE7isEmptyEv:
+        2:  123:    bool isEmpty() const noexcept {
+        2:  124:        return size_ == 0;
+        -:  125:    }
+------------------
+        -:  126:
+        2:  127:    size_t size() const noexcept {
+        2:  128:        return size_;
+        -:  129:    }
+------------------
+_ZNK5QueueI5ValueE4sizeEv:
+        1:  127:    size_t size() const noexcept {
+        1:  128:        return size_;
+        -:  129:    }
+------------------
+_ZNK5QueueINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE4sizeEv:
+        1:  127:    size_t size() const noexcept {
+        1:  128:        return size_;
+        -:  129:    }
+------------------
+        -:  130:
+       9*:  131:    void clear() noexcept {
+      19*:  132:        while (head_ != nullptr) {
+      10*:  133:            Node* temp = head_;
+      10*:  134:            head_ = head_->next;
+      10*:  135:            delete temp;
+        -:  136:        }
+       9*:  137:        tail_ = nullptr;
+       9*:  138:        size_ = 0;
+       9*:  139:    }
+------------------
+_ZN5QueueIiE5clearEv:
+    #####:  131:    void clear() noexcept {
+    #####:  132:        while (head_ != nullptr) {
+    #####:  133:            Node* temp = head_;
+    #####:  134:            head_ = head_->next;
+    #####:  135:            delete temp;
+        -:  136:        }
+    #####:  137:        tail_ = nullptr;
+    #####:  138:        size_ = 0;
+    #####:  139:    }
+------------------
+_ZN5QueueI5ValueE5clearEv:
+    #####:  131:    void clear() noexcept {
+    #####:  132:        while (head_ != nullptr) {
+    #####:  133:            Node* temp = head_;
+    #####:  134:            head_ = head_->next;
+    #####:  135:            delete temp;
+        -:  136:        }
+    #####:  137:        tail_ = nullptr;
+    #####:  138:        size_ = 0;
+    #####:  139:    }
+------------------
+_ZN5QueueI5ValueE5clearEv:
+        2:  131:    void clear() noexcept {
+        4:  132:        while (head_ != nullptr) {
+        2:  133:            Node* temp = head_;
+        2:  134:            head_ = head_->next;
+        2:  135:            delete temp;
+        -:  136:        }
+        2:  137:        tail_ = nullptr;
+        2:  138:        size_ = 0;
+        2:  139:    }
+------------------
+_ZN5QueueINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE5clearEv:
+        7:  131:    void clear() noexcept {
+       15:  132:        while (head_ != nullptr) {
+        8:  133:            Node* temp = head_;
+        8:  134:            head_ = head_->next;
+        8:  135:            delete temp;
+        -:  136:        }
+        7:  137:        tail_ = nullptr;
+        7:  138:        size_ = 0;
+        7:  139:    }
+------------------
+        -:  140:
+        2:  141:    vector<T> toVector() const {
+        2:  142:        vector<T> items;
+        2:  143:        items.reserve(size_);
+        2:  144:        const Node* current = head_;
+        6:  145:        while (current != nullptr) {
+        4:  146:            items.push_back(current->data);
+        4:  147:            current = current->next;
+        -:  148:        }
+        2:  149:        return items;
+    =====:  150:    }
+------------------
+_ZNK5QueueI5ValueE8toVectorEv:
+        1:  141:    vector<T> toVector() const {
+        1:  142:        vector<T> items;
+        1:  143:        items.reserve(size_);
+        1:  144:        const Node* current = head_;
+        2:  145:        while (current != nullptr) {
+        1:  146:            items.push_back(current->data);
+        1:  147:            current = current->next;
+        -:  148:        }
+        1:  149:        return items;
+    =====:  150:    }
+------------------
+_ZNK5QueueINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE8toVectorEv:
+        1:  141:    vector<T> toVector() const {
+        1:  142:        vector<T> items;
+        1:  143:        items.reserve(size_);
+        1:  144:        const Node* current = head_;
+        4:  145:        while (current != nullptr) {
+        3:  146:            items.push_back(current->data);
+        3:  147:            current = current->next;
+        -:  148:        }
+        1:  149:        return items;
+    =====:  150:    }
+------------------
+        -:  151:
+        4:  152:    void print(ostream& os = cout) const {
+        4:  153:        if (head_ == nullptr) {
+       1*:  154:            os << "Queue is empty\n";
+       1*:  155:            return;
+        -:  156:        }
+        3:  157:        const Node* current = head_;
+        3:  158:        size_t idx = 0;
+        9:  159:        while (current != nullptr) {
+        6:  160:            os << idx << " : " << current->data << '\n';
+        6:  161:            current = current->next;
+        6:  162:            ++idx;
+        -:  163:        }
+        -:  164:    }
+------------------
+_ZNK5QueueI5ValueE5printERSo:
+        2:  152:    void print(ostream& os = cout) const {
+        2:  153:        if (head_ == nullptr) {
+    #####:  154:            os << "Queue is empty\n";
+    #####:  155:            return;
+        -:  156:        }
+        2:  157:        const Node* current = head_;
+        2:  158:        size_t idx = 0;
+        5:  159:        while (current != nullptr) {
+        3:  160:            os << idx << " : " << current->data << '\n';
+        3:  161:            current = current->next;
+        3:  162:            ++idx;
+        -:  163:        }
+        -:  164:    }
+------------------
+_ZNK5QueueINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE5printERSo:
+        2:  152:    void print(ostream& os = cout) const {
+        2:  153:        if (head_ == nullptr) {
+        1:  154:            os << "Queue is empty\n";
+        1:  155:            return;
+        -:  156:        }
+        1:  157:        const Node* current = head_;
+        1:  158:        size_t idx = 0;
+        4:  159:        while (current != nullptr) {
+        3:  160:            os << idx << " : " << current->data << '\n';
+        3:  161:            current = current->next;
+        3:  162:            ++idx;
+        -:  163:        }
+        -:  164:    }
+------------------
+        -:  165:};

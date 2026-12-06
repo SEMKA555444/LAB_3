@@ -1,0 +1,331 @@
+        -:    0:Source:benchmarks.cpp
+        -:    1:#include "benchmarks.hpp"
+        -:    2:#include "data_structures/Array.hpp"
+        -:    3:#include "data_structures/CompleteBinaryTree.hpp"
+        -:    4:#include "data_structures/DoublyLinkedList.hpp"
+        -:    5:#include "data_structures/HashTable.hpp"
+        -:    6:#include "data_structures/OneLinkedList.hpp"
+        -:    7:#include "data_structures/Queue.hpp"
+        -:    8:#include "data_structures/Stack.hpp"
+        -:    9:
+        -:   10:#include <chrono>
+        -:   11:#include <cstddef>
+        -:   12:#include <iomanip>
+        -:   13:#include <iostream>
+        -:   14:#include <string>
+        -:   15:#include <vector>
+        -:   16:
+        -:   17:using namespace std;
+        -:   18:
+        -:   19:template <typename Fn>
+    #####:   20:static double measureMs(Fn fn) {
+    #####:   21:    const auto t0 = chrono::steady_clock::now();
+    #####:   22:    fn();
+    #####:   23:    const auto t1 = chrono::steady_clock::now();
+    #####:   24:    return chrono::duration<double, milli>(t1 - t0).count();
+        -:   25:}
+------------------
+_Z9measureMsIZ13runBenchmarksvEUlvE14_EdT_:
+    #####:   20:static double measureMs(Fn fn) {
+    #####:   21:    const auto t0 = chrono::steady_clock::now();
+    #####:   22:    fn();
+    #####:   23:    const auto t1 = chrono::steady_clock::now();
+    #####:   24:    return chrono::duration<double, milli>(t1 - t0).count();
+        -:   25:}
+------------------
+_Z9measureMsIZ13runBenchmarksvEUlvE13_EdT_:
+    #####:   20:static double measureMs(Fn fn) {
+    #####:   21:    const auto t0 = chrono::steady_clock::now();
+    #####:   22:    fn();
+    #####:   23:    const auto t1 = chrono::steady_clock::now();
+    #####:   24:    return chrono::duration<double, milli>(t1 - t0).count();
+        -:   25:}
+------------------
+_Z9measureMsIZ13runBenchmarksvEUlvE12_EdT_:
+    #####:   20:static double measureMs(Fn fn) {
+    #####:   21:    const auto t0 = chrono::steady_clock::now();
+    #####:   22:    fn();
+    #####:   23:    const auto t1 = chrono::steady_clock::now();
+    #####:   24:    return chrono::duration<double, milli>(t1 - t0).count();
+        -:   25:}
+------------------
+_Z9measureMsIZ13runBenchmarksvEUlvE11_EdT_:
+    #####:   20:static double measureMs(Fn fn) {
+    #####:   21:    const auto t0 = chrono::steady_clock::now();
+    #####:   22:    fn();
+    #####:   23:    const auto t1 = chrono::steady_clock::now();
+    #####:   24:    return chrono::duration<double, milli>(t1 - t0).count();
+        -:   25:}
+------------------
+_Z9measureMsIZ13runBenchmarksvEUlvE10_EdT_:
+    #####:   20:static double measureMs(Fn fn) {
+    #####:   21:    const auto t0 = chrono::steady_clock::now();
+    #####:   22:    fn();
+    #####:   23:    const auto t1 = chrono::steady_clock::now();
+    #####:   24:    return chrono::duration<double, milli>(t1 - t0).count();
+        -:   25:}
+------------------
+_Z9measureMsIZ13runBenchmarksvEUlvE9_EdT_:
+    #####:   20:static double measureMs(Fn fn) {
+    #####:   21:    const auto t0 = chrono::steady_clock::now();
+    #####:   22:    fn();
+    #####:   23:    const auto t1 = chrono::steady_clock::now();
+    #####:   24:    return chrono::duration<double, milli>(t1 - t0).count();
+        -:   25:}
+------------------
+_Z9measureMsIZ13runBenchmarksvEUlvE8_EdT_:
+    #####:   20:static double measureMs(Fn fn) {
+    #####:   21:    const auto t0 = chrono::steady_clock::now();
+    #####:   22:    fn();
+    #####:   23:    const auto t1 = chrono::steady_clock::now();
+    #####:   24:    return chrono::duration<double, milli>(t1 - t0).count();
+        -:   25:}
+------------------
+_Z9measureMsIZ13runBenchmarksvEUlvE7_EdT_:
+    #####:   20:static double measureMs(Fn fn) {
+    #####:   21:    const auto t0 = chrono::steady_clock::now();
+    #####:   22:    fn();
+    #####:   23:    const auto t1 = chrono::steady_clock::now();
+    #####:   24:    return chrono::duration<double, milli>(t1 - t0).count();
+        -:   25:}
+------------------
+_Z9measureMsIZ13runBenchmarksvEUlvE6_EdT_:
+    #####:   20:static double measureMs(Fn fn) {
+    #####:   21:    const auto t0 = chrono::steady_clock::now();
+    #####:   22:    fn();
+    #####:   23:    const auto t1 = chrono::steady_clock::now();
+    #####:   24:    return chrono::duration<double, milli>(t1 - t0).count();
+        -:   25:}
+------------------
+_Z9measureMsIZ13runBenchmarksvEUlvE5_EdT_:
+    #####:   20:static double measureMs(Fn fn) {
+    #####:   21:    const auto t0 = chrono::steady_clock::now();
+    #####:   22:    fn();
+    #####:   23:    const auto t1 = chrono::steady_clock::now();
+    #####:   24:    return chrono::duration<double, milli>(t1 - t0).count();
+        -:   25:}
+------------------
+_Z9measureMsIZ13runBenchmarksvEUlvE4_EdT_:
+    #####:   20:static double measureMs(Fn fn) {
+    #####:   21:    const auto t0 = chrono::steady_clock::now();
+    #####:   22:    fn();
+    #####:   23:    const auto t1 = chrono::steady_clock::now();
+    #####:   24:    return chrono::duration<double, milli>(t1 - t0).count();
+        -:   25:}
+------------------
+_Z9measureMsIZ13runBenchmarksvEUlvE3_EdT_:
+    #####:   20:static double measureMs(Fn fn) {
+    #####:   21:    const auto t0 = chrono::steady_clock::now();
+    #####:   22:    fn();
+    #####:   23:    const auto t1 = chrono::steady_clock::now();
+    #####:   24:    return chrono::duration<double, milli>(t1 - t0).count();
+        -:   25:}
+------------------
+_Z9measureMsIZ13runBenchmarksvEUlvE2_EdT_:
+    #####:   20:static double measureMs(Fn fn) {
+    #####:   21:    const auto t0 = chrono::steady_clock::now();
+    #####:   22:    fn();
+    #####:   23:    const auto t1 = chrono::steady_clock::now();
+    #####:   24:    return chrono::duration<double, milli>(t1 - t0).count();
+        -:   25:}
+------------------
+_Z9measureMsIZ13runBenchmarksvEUlvE1_EdT_:
+    #####:   20:static double measureMs(Fn fn) {
+    #####:   21:    const auto t0 = chrono::steady_clock::now();
+    #####:   22:    fn();
+    #####:   23:    const auto t1 = chrono::steady_clock::now();
+    #####:   24:    return chrono::duration<double, milli>(t1 - t0).count();
+        -:   25:}
+------------------
+_Z9measureMsIZ13runBenchmarksvEUlvE0_EdT_:
+    #####:   20:static double measureMs(Fn fn) {
+    #####:   21:    const auto t0 = chrono::steady_clock::now();
+    #####:   22:    fn();
+    #####:   23:    const auto t1 = chrono::steady_clock::now();
+    #####:   24:    return chrono::duration<double, milli>(t1 - t0).count();
+        -:   25:}
+------------------
+_Z9measureMsIZ13runBenchmarksvEUlvE_EdT_:
+    #####:   20:static double measureMs(Fn fn) {
+    #####:   21:    const auto t0 = chrono::steady_clock::now();
+    #####:   22:    fn();
+    #####:   23:    const auto t1 = chrono::steady_clock::now();
+    #####:   24:    return chrono::duration<double, milli>(t1 - t0).count();
+        -:   25:}
+------------------
+        -:   26:
+    #####:   27:static void printBenchRow(const string& name, size_t ops, double ms) {
+    #####:   28:    const double nsPerOp = (ops > 0) ? (ms * 1e6 / static_cast<double>(ops)) : 0.0;
+    #####:   29:    cout << left << setw(38) << name
+    #####:   30:         << right << setw(12) << ops
+    #####:   31:         << setw(14) << fixed << setprecision(3) << ms
+    #####:   32:         << setw(16) << fixed << setprecision(1) << nsPerOp << '\n';
+    #####:   33:}
+        -:   34:
+    #####:   35:void runBenchmarks() {
+    #####:   36:    cout << "================================================================================\n";
+    #####:   37:    cout << " ЛР3. Задание 2 — Benchmark производительности структур данных (C++)\n";
+    #####:   38:    cout << "================================================================================\n";
+    #####:   39:    cout << left << setw(38) << "Operation"
+    #####:   40:         << right << setw(12) << "Ops"
+        -:   41:         << setw(14) << "Time (ms)"
+    #####:   42:         << setw(16) << "ns / op" << '\n';
+    #####:   43:    cout << string(80, '-') << '\n';
+        -:   44:
+    #####:   45:    constexpr size_t N_FAST = 20000;
+    #####:   46:    constexpr size_t N_LIST = 3000;
+    #####:   47:    constexpr size_t N_TREE = 1500;
+        -:   48:
+        -:   49:    // 1. Array
+        -:   50:    {
+    #####:   51:        Array<int> arr;
+    #####:   52:        const double msPush = measureMs([&]() {
+    #####:   53:            for (size_t i = 0; i < N_FAST; ++i) {
+    #####:   54:                arr.pushBack(static_cast<int>(i));
+        -:   55:            }
+    #####:   56:        });
+    #####:   57:        printBenchRow("Array::pushBack", N_FAST, msPush);
+        -:   58:
+    #####:   59:        volatile long long sink = 0;
+    #####:   60:        const double msGet = measureMs([&]() {
+    #####:   61:            long long acc = 0;
+    #####:   62:            for (size_t i = 0; i < N_FAST; ++i) {
+    #####:   63:                acc += arr.get((i * 7919) % N_FAST);
+        -:   64:            }
+    #####:   65:            sink = acc;
+    #####:   66:        });
+    #####:   67:        (void)sink;
+    #####:   68:        printBenchRow("Array::get (random)", N_FAST, msGet);
+        -:   69:
+    #####:   70:        Array<int> frontArr;
+    #####:   71:        const double msIns = measureMs([&]() {
+    #####:   72:            for (size_t i = 0; i < N_LIST; ++i) {
+    #####:   73:                frontArr.insert(0, static_cast<int>(i));
+        -:   74:            }
+    #####:   75:        });
+    #####:   76:        printBenchRow("Array::insert(0)", N_LIST, msIns);
+    #####:   77:    }
+        -:   78:
+        -:   79:    // 2. OneLinkedList
+        -:   80:    {
+    #####:   81:        OneLinkedList<int> list;
+    #####:   82:        const double msPushFront = measureMs([&]() {
+    #####:   83:            for (size_t i = 0; i < N_FAST; ++i) {
+    #####:   84:                list.pushFront(static_cast<int>(i));
+        -:   85:            }
+    #####:   86:        });
+    #####:   87:        printBenchRow("OneLinkedList::pushFront", N_FAST, msPushFront);
+        -:   88:
+    #####:   89:        const double msPopFront = measureMs([&]() {
+    #####:   90:            while (!list.isEmpty()) {
+    #####:   91:                list.popFront();
+        -:   92:            }
+    #####:   93:        });
+    #####:   94:        printBenchRow("OneLinkedList::popFront", N_FAST, msPopFront);
+    #####:   95:    }
+        -:   96:
+        -:   97:    // 3. DoublyLinkedList
+        -:   98:    {
+    #####:   99:        DoublyLinkedList<int> list;
+    #####:  100:        const double msPushBack = measureMs([&]() {
+    #####:  101:            for (size_t i = 0; i < N_FAST; ++i) {
+    #####:  102:                list.pushBack(static_cast<int>(i));
+        -:  103:            }
+    #####:  104:        });
+    #####:  105:        printBenchRow("DoublyLinkedList::pushBack", N_FAST, msPushBack);
+        -:  106:
+    #####:  107:        const double msPopBack = measureMs([&]() {
+    #####:  108:            while (!list.isEmpty()) {
+    #####:  109:                list.popBack();
+        -:  110:            }
+    #####:  111:        });
+    #####:  112:        printBenchRow("DoublyLinkedList::popBack", N_FAST, msPopBack);
+    #####:  113:    }
+        -:  114:
+        -:  115:    // 4. Stack & Queue
+        -:  116:    {
+    #####:  117:        Stack<int> st;
+    #####:  118:        const double msSt = measureMs([&]() {
+    #####:  119:            for (size_t i = 0; i < N_FAST; ++i) {
+    #####:  120:                st.push(static_cast<int>(i));
+        -:  121:            }
+    #####:  122:            while (!st.isEmpty()) {
+    #####:  123:                st.pop();
+        -:  124:            }
+    #####:  125:        });
+    #####:  126:        printBenchRow("Stack::push + pop", N_FAST * 2, msSt);
+        -:  127:
+    #####:  128:        Queue<int> q;
+    #####:  129:        const double msQ = measureMs([&]() {
+    #####:  130:            for (size_t i = 0; i < N_FAST; ++i) {
+    #####:  131:                q.push(static_cast<int>(i));
+        -:  132:            }
+    #####:  133:            while (!q.isEmpty()) {
+    #####:  134:                q.pop();
+        -:  135:            }
+    #####:  136:        });
+    #####:  137:        printBenchRow("Queue::push + pop", N_FAST * 2, msQ);
+    #####:  138:    }
+        -:  139:
+        -:  140:    // 5. HashTable (LP vs DH)
+        -:  141:    {
+    #####:  142:        constexpr size_t HT_CAP = 10007;
+    #####:  143:        constexpr size_t HT_N = 8000;
+    #####:  144:        HashTable<int, int> lp(HT_CAP, CollisionMode::LinearProbing, false);
+    #####:  145:        HashTable<int, int> dh(HT_CAP, CollisionMode::DoubleHashing, false);
+        -:  146:
+    #####:  147:        const double msLpIns = measureMs([&]() {
+    #####:  148:            for (size_t i = 0; i < HT_N; ++i) {
+    #####:  149:                lp.insert(static_cast<int>(i * 37 + 11), static_cast<int>(i));
+        -:  150:            }
+    #####:  151:        });
+    #####:  152:        const double msDhIns = measureMs([&]() {
+    #####:  153:            for (size_t i = 0; i < HT_N; ++i) {
+    #####:  154:                dh.insert(static_cast<int>(i * 37 + 11), static_cast<int>(i));
+        -:  155:            }
+    #####:  156:        });
+    #####:  157:        printBenchRow("HashTable(LP)::insert (alpha~0.8)", HT_N, msLpIns);
+    #####:  158:        printBenchRow("HashTable(DH)::insert (alpha~0.8)", HT_N, msDhIns);
+        -:  159:
+    #####:  160:        int tmp = 0;
+    #####:  161:        const double msLpFind = measureMs([&]() {
+    #####:  162:            for (size_t i = 0; i < HT_N; ++i) {
+    #####:  163:                lp.find(static_cast<int>(i * 37 + 11), tmp);
+        -:  164:            }
+    #####:  165:        });
+    #####:  166:        const double msDhFind = measureMs([&]() {
+    #####:  167:            for (size_t i = 0; i < HT_N; ++i) {
+    #####:  168:                dh.find(static_cast<int>(i * 37 + 11), tmp);
+        -:  169:            }
+    #####:  170:        });
+    #####:  171:        printBenchRow("HashTable(LP)::find (alpha~0.8)", HT_N, msLpFind);
+    #####:  172:        printBenchRow("HashTable(DH)::find (alpha~0.8)", HT_N, msDhFind);
+    #####:  173:    }
+        -:  174:
+        -:  175:    // 6. CompleteBinaryTree
+        -:  176:    {
+    #####:  177:        CompleteBinaryTree tree;
+    #####:  178:        const double msIns = measureMs([&]() {
+    #####:  179:            for (size_t i = 0; i < N_TREE; ++i) {
+    #####:  180:                tree.insert(static_cast<double>(i));
+        -:  181:            }
+    #####:  182:        });
+    #####:  183:        printBenchRow("CompleteBinaryTree::insert", N_TREE, msIns);
+        -:  184:
+    #####:  185:        const double msSearch = measureMs([&]() {
+    #####:  186:            for (size_t i = 0; i < N_TREE; ++i) {
+    #####:  187:                tree.search(static_cast<double>(i));
+        -:  188:            }
+    #####:  189:        });
+    #####:  190:        printBenchRow("CompleteBinaryTree::search", N_TREE, msSearch);
+        -:  191:
+    #####:  192:        const double msCheck = measureMs([&]() {
+    #####:  193:            for (size_t i = 0; i < 200; ++i) {
+    #####:  194:                tree.isComplete();
+        -:  195:            }
+    #####:  196:        });
+    #####:  197:        printBenchRow("CompleteBinaryTree::isComplete", 200, msCheck);
+    #####:  198:    }
+        -:  199:
+    #####:  200:    cout << "==================================================================================\n";
+    #####:  201:}

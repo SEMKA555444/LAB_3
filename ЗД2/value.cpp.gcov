@@ -1,0 +1,211 @@
+        -:    0:Source:value.cpp
+        -:    1:#include "value.hpp"
+        -:    2:
+        -:    3:#include <cctype>
+        -:    4:#include <cmath>
+        -:    5:#include <sstream>
+        -:    6:#include <utility>
+        -:    7:
+        -:    8:using namespace std;
+        -:    9:
+      124:   10:Value::Value() noexcept : isNumber_(false), number_(0.0), text_() {}
+        -:   11:
+       33:   12:Value::Value(double number) noexcept
+       33:   13:    : isNumber_(true), number_(number), text_() {}
+        -:   14:
+        4:   15:Value::Value(string text)
+        8:   16:    : isNumber_(false), number_(0.0), text_(move(text)) {}
+        -:   17:
+       49:   18:bool Value::parseDoubleStrict(const string& token, double& outVal) {
+       49:   19:    if (token.empty()) {
+        1:   20:        return false;
+        -:   21:    }
+       48:   22:    const char first = token[0];
+        5:   23:    const bool looksNumeric = isdigit(static_cast<unsigned char>(first)) != 0 ||
+       53:   24:                              first == '-' || first == '+' || first == '.';
+       95:   25:    const bool hasHex = token.find('x') != string::npos ||
+       47:   26:                        token.find('X') != string::npos;
+       48:   27:    if (!looksNumeric || hasHex) {
+        6:   28:        return false;
+        -:   29:    }
+        -:   30:    try {
+       42:   31:        size_t pos = 0;
+       42:   32:        const double num = stod(token, &pos);
+      42*:   33:        if (pos == token.size() && isfinite(num)) {
+       42:   34:            outVal = num;
+       42:   35:            return true;
+        -:   36:        }
+    =====:   37:    } catch (...) {
+    =====:   38:    }
+    #####:   39:    return false;
+        -:   40:}
+        -:   41:
+       10:   42:bool Value::parseIndexStrict(const string& token, size_t& outIdx) {
+       10:   43:    if (token.empty() || token[0] == '-') {
+        1:   44:        return false;
+        -:   45:    }
+        -:   46:    try {
+        9:   47:        size_t pos = 0;
+        9:   48:        const unsigned long long val = stoull(token, &pos);
+        8:   49:        if (pos == token.size()) {
+        8:   50:            outIdx = static_cast<size_t>(val);
+        8:   51:            return true;
+        -:   52:        }
+        1:   53:    } catch (...) {
+        1:   54:    }
+        1:   55:    return false;
+        -:   56:}
+        -:   57:
+       37:   58:Value Value::parse(const string& token) {
+       37:   59:    double num = 0.0;
+       37:   60:    if (parseDoubleStrict(token, num)) {
+       33:   61:        return Value(num);
+        -:   62:    }
+        4:   63:    return Value(token);
+        -:   64:}
+        -:   65:
+        8:   66:string Value::formatToken(const string& s) {
+        8:   67:    bool needQuotes = s.empty();
+       35:   68:    for (char c : s) {
+       20:   69:        if (isspace(static_cast<unsigned char>(c)) != 0 ||
+       19:   70:            c == '"' || c == '\'' || c == '\\') {
+        1:   71:            needQuotes = true;
+        1:   72:            break;
+        -:   73:        }
+        -:   74:    }
+        8:   75:    if (!needQuotes) {
+        7:   76:        return s;
+        -:   77:    }
+        2:   78:    string res = "\"";
+       13:   79:    for (char c : s) {
+       11:   80:        if (c == '"' || c == '\\') {
+    #####:   81:            res += '\\';
+        -:   82:        }
+       11:   83:        res += c;
+        -:   84:    }
+        1:   85:    res += '"';
+        1:   86:    return res;
+        1:   87:}
+        -:   88:
+       92:   89:vector<string> Value::tokenize(const string& line) {
+       92:   90:    vector<string> tokens;
+       92:   91:    string current;
+       92:   92:    bool inToken = false;
+       92:   93:    bool inQuotes = false;
+       92:   94:    char quoteChar = '\0';
+        -:   95:
+     1195:   96:    for (size_t i = 0; i < line.size(); ++i) {
+     1103:   97:        const char c = line[i];
+     1103:   98:        if (inQuotes) {
+       11:   99:            if (c == '\\' && i + 1 < line.size()) {
+        1:  100:                current += line[++i];
+       10:  101:            } else if (c == quoteChar) {
+        2:  102:                inQuotes = false;
+        -:  103:            } else {
+        8:  104:                current += c;
+        -:  105:            }
+     1092:  106:        } else if (isspace(static_cast<unsigned char>(c)) != 0) {
+      157:  107:            if (inToken) {
+      157:  108:                tokens.push_back(current);
+      157:  109:                current.clear();
+      157:  110:                inToken = false;
+        -:  111:            }
+      935:  112:        } else if (c == '"' || c == '\'') {
+        2:  113:            inQuotes = true;
+        2:  114:            quoteChar = c;
+        2:  115:            inToken = true;
+        -:  116:        } else {
+      933:  117:            current += c;
+      933:  118:            inToken = true;
+        -:  119:        }
+        -:  120:    }
+        -:  121:
+       92:  122:    if (inToken) {
+       92:  123:        tokens.push_back(current);
+        -:  124:    }
+       92:  125:    return tokens;
+       92:  126:}
+        -:  127:
+       95:  128:string Value::toUpper(const string& s) {
+       95:  129:    string res = s;
+      800:  130:    for (char& c : res) {
+      610:  131:        c = static_cast<char>(toupper(static_cast<unsigned char>(c)));
+        -:  132:    }
+       95:  133:    return res;
+        -:  134:}
+        -:  135:
+       74:  136:bool Value::isNumber() const noexcept {
+       74:  137:    return isNumber_;
+        -:  138:}
+        -:  139:
+       68:  140:double Value::asNumber() const noexcept {
+       68:  141:    return number_;
+        -:  142:}
+        -:  143:
+        4:  144:const string& Value::asText() const noexcept {
+        4:  145:    return text_;
+        -:  146:}
+        -:  147:
+        4:  148:string Value::formatForFile() const {
+        4:  149:    if (isNumber_) {
+        3:  150:        ostringstream oss;
+        3:  151:        oss << number_;
+        3:  152:        return oss.str();
+        3:  153:    }
+        1:  154:    return formatToken(text_);
+        -:  155:}
+        -:  156:
+       30:  157:bool Value::operator==(const Value& other) const noexcept {
+       30:  158:    if (isNumber_ != other.isNumber_) {
+        1:  159:        return false;
+        -:  160:    }
+       29:  161:    if (isNumber_) {
+       29:  162:        return fabs(number_ - other.number_) < kEps;
+        -:  163:    }
+    #####:  164:    return text_ == other.text_;
+        -:  165:}
+        -:  166:
+        1:  167:bool Value::operator!=(const Value& other) const noexcept {
+        1:  168:    return !(*this == other);
+        -:  169:}
+        -:  170:
+       22:  171:bool Value::operator<(const Value& other) const noexcept {
+       22:  172:    if (isNumber_ && other.isNumber_) {
+       18:  173:        return number_ < other.number_;
+        -:  174:    }
+        4:  175:    if (!isNumber_ && !other.isNumber_) {
+        2:  176:        return text_ < other.text_;
+        -:  177:    }
+        2:  178:    return isNumber_;
+        -:  179:}
+        -:  180:
+        1:  181:bool Value::operator<=(const Value& other) const noexcept {
+        1:  182:    return !(other < *this);
+        -:  183:}
+        -:  184:
+        1:  185:bool Value::operator>(const Value& other) const noexcept {
+        1:  186:    return other < *this;
+        -:  187:}
+        -:  188:
+        1:  189:bool Value::operator>=(const Value& other) const noexcept {
+        1:  190:    return !(*this < other);
+        -:  191:}
+        -:  192:
+       71:  193:ostream& operator<<(ostream& os, const Value& v) {
+       71:  194:    if (v.isNumber()) {
+       67:  195:        os << v.asNumber();
+        -:  196:    } else {
+        4:  197:        os << v.asText();
+        -:  198:    }
+       71:  199:    return os;
+        -:  200:}
+        -:  201:
+        -:  202:namespace std {
+        1:  203:size_t hash<Value>::operator()(const Value& v) const noexcept {
+        1:  204:    if (v.isNumber()) {
+        1:  205:        const double rounded = round(v.asNumber() * 1e6) / 1e6;
+        1:  206:        return hash<double>{}(rounded);
+        -:  207:    }
+    #####:  208:    return hash<string>{}(v.asText());
+        -:  209:}
+        -:  210:} // namespace std

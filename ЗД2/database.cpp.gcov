@@ -1,0 +1,941 @@
+        -:    0:Source:database.cpp
+        -:    1:#include "database.hpp"
+        -:    2:
+        -:    3:#include <fstream>
+        -:    4:#include <iostream>
+        -:    5:#include <sstream>
+        -:    6:
+        -:    7:using namespace std;
+        -:    8:
+        1:    9:void Database::clearAll() noexcept {
+        1:   10:    arrays_.clear();
+        1:   11:    singleLists_.clear();
+        1:   12:    doubleLists_.clear();
+        1:   13:    stacks_.clear();
+        1:   14:    queues_.clear();
+        1:   15:    hashTables_.clear();
+        1:   16:    trees_.clear();
+        1:   17:}
+        -:   18:
+        3:   19:Array<Value>& Database::getOrCreateArray(const string& name) {
+        3:   20:    return arrays_[name];
+        -:   21:}
+        -:   22:
+        4:   23:OneLinkedList<Value>& Database::getOrCreateSingleList(const string& name) {
+        4:   24:    return singleLists_[name];
+        -:   25:}
+        -:   26:
+        4:   27:DoublyLinkedList<Value>& Database::getOrCreateDoubleList(const string& name) {
+        4:   28:    return doubleLists_[name];
+        -:   29:}
+        -:   30:
+        3:   31:Stack<Value>& Database::getOrCreateStack(const string& name) {
+        3:   32:    return stacks_[name];
+        -:   33:}
+        -:   34:
+        3:   35:Queue<Value>& Database::getOrCreateQueue(const string& name) {
+        3:   36:    return queues_[name];
+        -:   37:}
+        -:   38:
+        3:   39:HashTable<string, Value>& Database::getOrCreateHashTable(const string& name, CollisionMode mode) {
+        3:   40:    auto it = hashTables_.find(name);
+        3:   41:    if (it == hashTables_.end()) {
+        2:   42:        auto inserted = hashTables_.emplace(name, HashTable<string, Value>(17, mode));
+        2:   43:        return inserted.first->second;
+        -:   44:    }
+        1:   45:    return it->second;
+        -:   46:}
+        -:   47:
+        4:   48:CompleteBinaryTree& Database::getOrCreateTree(const string& name) {
+        4:   49:    return trees_[name];
+        -:   50:}
+        -:   51:
+        1:   52:const map<string, Array<Value>>& Database::arrays() const noexcept { return arrays_; }
+    #####:   53:const map<string, OneLinkedList<Value>>& Database::singleLists() const noexcept { return singleLists_; }
+    #####:   54:const map<string, DoublyLinkedList<Value>>& Database::doubleLists() const noexcept { return doubleLists_; }
+    #####:   55:const map<string, Stack<Value>>& Database::stacks() const noexcept { return stacks_; }
+    #####:   56:const map<string, Queue<Value>>& Database::queues() const noexcept { return queues_; }
+        1:   57:const map<string, HashTable<string, Value>>& Database::hashTables() const noexcept { return hashTables_; }
+        1:   58:const map<string, CompleteBinaryTree>& Database::trees() const noexcept { return trees_; }
+        -:   59:
+        2:   60:bool Database::loadFile(const string& filename) {
+        2:   61:    ifstream in(filename);
+        2:   62:    if (!in.is_open()) {
+        1:   63:        return false;
+        -:   64:    }
+        -:   65:
+        1:   66:    clearAll();
+        1:   67:    string line;
+        7:   68:    while (getline(in, line)) {
+        6:   69:        if (line.empty() || line[0] == '#') {
+        1:   70:            continue;
+        -:   71:        }
+        5:   72:        vector<string> tokens = Value::tokenize(line);
+       5*:   73:        if (tokens.size() < 2) {
+    #####:   74:            continue;
+        -:   75:        }
+        -:   76:
+        5:   77:        const string kind = Value::toUpper(tokens[0]);
+        5:   78:        const string& name = tokens[1];
+        -:   79:
+        5:   80:        if (kind == "M" || kind == "ARRAY") {
+        1:   81:            Array<Value>& arr = getOrCreateArray(name);
+        2:   82:            for (size_t i = 2; i < tokens.size(); ++i) {
+        1:   83:                arr.pushBack(Value::parse(tokens[i]));
+        -:   84:            }
+       4*:   85:        } else if (kind == "F" || kind == "SLIST") {
+    #####:   86:            OneLinkedList<Value>& list = getOrCreateSingleList(name);
+    #####:   87:            for (size_t i = 2; i < tokens.size(); ++i) {
+    #####:   88:                list.pushBack(Value::parse(tokens[i]));
+        -:   89:            }
+       4*:   90:        } else if (kind == "L" || kind == "DLIST") {
+    #####:   91:            DoublyLinkedList<Value>& list = getOrCreateDoubleList(name);
+    #####:   92:            for (size_t i = 2; i < tokens.size(); ++i) {
+    #####:   93:                list.pushBack(Value::parse(tokens[i]));
+        -:   94:            }
+        4:   95:        } else if (kind == "S" || kind == "STACK") {
+        1:   96:            Stack<Value>& st = getOrCreateStack(name);
+        2:   97:            for (size_t i = 2; i < tokens.size(); ++i) {
+        1:   98:                st.push(Value::parse(tokens[i]));
+        -:   99:            }
+        3:  100:        } else if (kind == "Q" || kind == "QUEUE") {
+        1:  101:            Queue<Value>& q = getOrCreateQueue(name);
+        2:  102:            for (size_t i = 2; i < tokens.size(); ++i) {
+        1:  103:                q.push(Value::parse(tokens[i]));
+        -:  104:            }
+        2:  105:        } else if (kind == "H" || kind == "HASH") {
+        1:  106:            CollisionMode mode = CollisionMode::DoubleHashing;
+        1:  107:            size_t startIdx = 2;
+       1*:  108:            if (tokens.size() >= 3 && (tokens[2] == "LP" || tokens[2] == "DH")) {
+       1*:  109:                mode = (tokens[2] == "LP") ? CollisionMode::LinearProbing : CollisionMode::DoubleHashing;
+        1:  110:                startIdx = 3;
+        -:  111:            }
+        1:  112:            HashTable<string, Value>& ht = getOrCreateHashTable(name, mode);
+        2:  113:            for (size_t i = startIdx; i + 1 < tokens.size(); i += 2) {
+        1:  114:                ht.insert(tokens[i], Value::parse(tokens[i + 1]));
+        -:  115:            }
+       1*:  116:        } else if (kind == "T" || kind == "TREE") {
+        1:  117:            CompleteBinaryTree& tree = getOrCreateTree(name);
+        3:  118:            for (size_t i = 2; i < tokens.size(); ++i) {
+        2:  119:                double num = 0.0;
+        2:  120:                if (Value::parseDoubleStrict(tokens[i], num)) {
+        2:  121:                    tree.insert(num);
+        -:  122:                }
+        -:  123:            }
+        -:  124:        }
+        5:  125:    }
+        1:  126:    return true;
+        2:  127:}
+        -:  128:
+        1:  129:bool Database::saveFile(const string& filename) const {
+        1:  130:    ofstream out(filename);
+        1:  131:    if (!out.is_open()) {
+    #####:  132:        cerr << "Error: cannot open file for writing: " << filename << '\n';
+    #####:  133:        return false;
+        -:  134:    }
+        -:  135:
+        1:  136:    out << "# DBMS Data File (LR3 OOP)\n";
+        -:  137:
+        2:  138:    for (const auto& kv : arrays_) {
+       1*:  139:        if (kv.second.isEmpty()) continue;
+        1:  140:        out << "M " << Value::formatToken(kv.first);
+        3:  141:        for (const Value& v : kv.second.toVector()) {
+        1:  142:            out << ' ' << v.formatForFile();
+        -:  143:        }
+        1:  144:        out << '\n';
+        -:  145:    }
+        -:  146:
+        2:  147:    for (const auto& kv : singleLists_) {
+        1:  148:        if (kv.second.isEmpty()) continue;
+    #####:  149:        out << "F " << Value::formatToken(kv.first);
+    #####:  150:        for (const Value& v : kv.second.toVector()) {
+    #####:  151:            out << ' ' << v.formatForFile();
+        -:  152:        }
+    #####:  153:        out << '\n';
+        -:  154:    }
+        -:  155:
+        2:  156:    for (const auto& kv : doubleLists_) {
+        1:  157:        if (kv.second.isEmpty()) continue;
+    #####:  158:        out << "L " << Value::formatToken(kv.first);
+    #####:  159:        for (const Value& v : kv.second.toVector()) {
+    #####:  160:            out << ' ' << v.formatForFile();
+        -:  161:        }
+    #####:  162:        out << '\n';
+        -:  163:    }
+        -:  164:
+        2:  165:    for (const auto& kv : stacks_) {
+       1*:  166:        if (kv.second.isEmpty()) continue;
+        1:  167:        out << "S " << Value::formatToken(kv.first);
+        3:  168:        for (const Value& v : kv.second.toVectorBottomToTop()) {
+        1:  169:            out << ' ' << v.formatForFile();
+        -:  170:        }
+        1:  171:        out << '\n';
+        -:  172:    }
+        -:  173:
+        2:  174:    for (const auto& kv : queues_) {
+       1*:  175:        if (kv.second.isEmpty()) continue;
+        1:  176:        out << "Q " << Value::formatToken(kv.first);
+        3:  177:        for (const Value& v : kv.second.toVector()) {
+        1:  178:            out << ' ' << v.formatForFile();
+        -:  179:        }
+        1:  180:        out << '\n';
+        -:  181:    }
+        -:  182:
+        2:  183:    for (const auto& kv : hashTables_) {
+       1*:  184:        if (kv.second.isEmpty()) continue;
+        1:  185:        out << "H " << Value::formatToken(kv.first)
+       1*:  186:            << (kv.second.collisionMode() == CollisionMode::LinearProbing ? " LP" : " DH");
+        3:  187:        for (const auto& entry : kv.second.entries()) {
+        1:  188:            out << ' ' << Value::formatToken(entry.first) << ' ' << entry.second.formatForFile();
+        -:  189:        }
+        1:  190:        out << '\n';
+        -:  191:    }
+        -:  192:
+        2:  193:    for (const auto& kv : trees_) {
+       1*:  194:        if (kv.second.isEmpty()) continue;
+        1:  195:        out << "T " << Value::formatToken(kv.first);
+        4:  196:        for (double num : kv.second.toBfsVector()) {
+        2:  197:            out << ' ' << num;
+        -:  198:        }
+        1:  199:        out << '\n';
+        -:  200:    }
+        -:  201:
+        1:  202:    return true;
+        1:  203:}
+        -:  204:
+        8:  205:bool Database::execPrintCmd(const vector<string>& tokens) const {
+        8:  206:    if (tokens.size() < 2) {
+    #####:  207:        cerr << "Usage: PRINT <name>\n";
+    #####:  208:        return false;
+        -:  209:    }
+        8:  210:    const string& name = tokens[1];
+        8:  211:    if (trees_.find(name) != trees_.end()) {
+        1:  212:        cout << "Tree [" << name << "]:\n";
+        1:  213:        trees_.at(name).printTree();
+        1:  214:        return true;
+        -:  215:    }
+        7:  216:    if (arrays_.find(name) != arrays_.end()) {
+        1:  217:        cout << "Array [" << name << "]: ";
+        1:  218:        arrays_.at(name).print();
+        1:  219:        return true;
+        -:  220:    }
+        6:  221:    if (singleLists_.find(name) != singleLists_.end()) {
+        1:  222:        cout << "SinglyLinkedList [" << name << "]:\n";
+        1:  223:        singleLists_.at(name).print();
+        1:  224:        return true;
+        -:  225:    }
+        5:  226:    if (doubleLists_.find(name) != doubleLists_.end()) {
+        1:  227:        cout << "DoublyLinkedList [" << name << "]:\n";
+        1:  228:        doubleLists_.at(name).print();
+        1:  229:        return true;
+        -:  230:    }
+        4:  231:    if (stacks_.find(name) != stacks_.end()) {
+        1:  232:        cout << "Stack [" << name << "]:\n";
+        1:  233:        stacks_.at(name).print();
+        1:  234:        return true;
+        -:  235:    }
+        3:  236:    if (queues_.find(name) != queues_.end()) {
+        1:  237:        cout << "Queue [" << name << "]:\n";
+        1:  238:        queues_.at(name).print();
+        1:  239:        return true;
+        -:  240:    }
+        2:  241:    if (hashTables_.find(name) != hashTables_.end()) {
+        1:  242:        cout << "HashTable [" << name << "]:\n";
+        1:  243:        hashTables_.at(name).print();
+        1:  244:        return true;
+        -:  245:    }
+        1:  246:    cout << "Structure '" << name << "' not found\n";
+        1:  247:    return false;
+        -:  248:}
+        -:  249:
+        9:  250:bool Database::execArrayCmd(const string& cmd, const vector<string>& tokens, bool& modified) {
+        9:  251:    if (cmd == "MPUSH_BACK" || cmd == "MPUSH") {
+        1:  252:        if (tokens.size() < 3) {
+    #####:  253:            cerr << "Usage: MPUSH_BACK <name> <value>\n";
+    #####:  254:            return false;
+        -:  255:        }
+        1:  256:        Value val = Value::parse(tokens[2]);
+        1:  257:        getOrCreateArray(tokens[1]).pushBack(val);
+        1:  258:        modified = true;
+        1:  259:        cout << "-> " << val << '\n';
+        1:  260:        return true;
+        1:  261:    }
+        8:  262:    if (cmd == "MINSERT") {
+        1:  263:        if (tokens.size() < 4) {
+    #####:  264:            cerr << "Usage: MINSERT <name> <index> <value>\n";
+    #####:  265:            return false;
+        -:  266:        }
+        1:  267:        size_t idx = 0;
+        1:  268:        if (!Value::parseIndexStrict(tokens[2], idx)) {
+    #####:  269:            cerr << "Invalid index: " << tokens[2] << '\n';
+    #####:  270:            return false;
+        -:  271:        }
+        1:  272:        Value val = Value::parse(tokens[3]);
+        1:  273:        Array<Value>& arr = getOrCreateArray(tokens[1]);
+        1:  274:        if (!arr.insert(idx, val)) {
+    #####:  275:            cerr << "Index out of range\n";
+    #####:  276:            return false;
+        -:  277:        }
+        1:  278:        modified = true;
+        1:  279:        cout << "-> " << val << '\n';
+        1:  280:        return true;
+        1:  281:    }
+        7:  282:    if (cmd == "MGET") {
+        3:  283:        if (tokens.size() < 3) {
+    #####:  284:            cerr << "Usage: MGET <name> <index>\n";
+    #####:  285:            return false;
+        -:  286:        }
+        3:  287:        size_t idx = 0;
+        3:  288:        if (!Value::parseIndexStrict(tokens[2], idx)) {
+    #####:  289:            cerr << "Invalid index: " << tokens[2] << '\n';
+    #####:  290:            return false;
+        -:  291:        }
+        3:  292:        auto it = arrays_.find(tokens[1]);
+        3:  293:        if (it == arrays_.end()) {
+        1:  294:            cerr << "Array not found\n";
+        1:  295:            return false;
+        -:  296:        }
+        2:  297:        Value out;
+        2:  298:        if (!it->second.tryGet(idx, out)) {
+        1:  299:            cerr << "Index out of range\n";
+        1:  300:            return false;
+        -:  301:        }
+        1:  302:        cout << "-> " << out << '\n';
+        1:  303:        return true;
+        2:  304:    }
+        4:  305:    if (cmd == "MDEL") {
+        1:  306:        if (tokens.size() < 3) {
+    #####:  307:            cerr << "Usage: MDEL <name> <index>\n";
+    #####:  308:            return false;
+        -:  309:        }
+        1:  310:        size_t idx = 0;
+        1:  311:        if (!Value::parseIndexStrict(tokens[2], idx)) {
+    #####:  312:            cerr << "Invalid index: " << tokens[2] << '\n';
+    #####:  313:            return false;
+        -:  314:        }
+        1:  315:        auto it = arrays_.find(tokens[1]);
+        1:  316:        if (it == arrays_.end()) {
+    #####:  317:            cerr << "Array not found\n";
+    #####:  318:            return false;
+        -:  319:        }
+        1:  320:        if (!it->second.erase(idx)) {
+    #####:  321:            cerr << "Index out of range\n";
+    #####:  322:            return false;
+        -:  323:        }
+        1:  324:        modified = true;
+        1:  325:        cout << "-> OK\n";
+        1:  326:        return true;
+        -:  327:    }
+        3:  328:    if (cmd == "MSET") {
+        1:  329:        if (tokens.size() < 4) {
+    #####:  330:            cerr << "Usage: MSET <name> <index> <value>\n";
+    #####:  331:            return false;
+        -:  332:        }
+        1:  333:        size_t idx = 0;
+        1:  334:        if (!Value::parseIndexStrict(tokens[2], idx)) {
+    #####:  335:            cerr << "Invalid index: " << tokens[2] << '\n';
+    #####:  336:            return false;
+        -:  337:        }
+        1:  338:        auto it = arrays_.find(tokens[1]);
+        1:  339:        if (it == arrays_.end()) {
+    #####:  340:            cerr << "Array not found\n";
+    #####:  341:            return false;
+        -:  342:        }
+        1:  343:        Value val = Value::parse(tokens[3]);
+        1:  344:        if (!it->second.set(idx, val)) {
+    #####:  345:            cerr << "Index out of range\n";
+    #####:  346:            return false;
+        -:  347:        }
+        1:  348:        modified = true;
+        1:  349:        cout << "-> " << val << '\n';
+        1:  350:        return true;
+        1:  351:    }
+        2:  352:    if (cmd == "MLEN" || cmd == "MSIZE") {
+        1:  353:        if (tokens.size() < 2) {
+    #####:  354:            cerr << "Usage: MLEN <name>\n";
+    #####:  355:            return false;
+        -:  356:        }
+        1:  357:        auto it = arrays_.find(tokens[1]);
+       1*:  358:        const size_t len = (it != arrays_.end()) ? it->second.length() : 0;
+        1:  359:        cout << "-> " << len << '\n';
+        1:  360:        return true;
+        -:  361:    }
+        1:  362:    if (cmd == "MPRINT") {
+        1:  363:        if (tokens.size() < 2) {
+    #####:  364:            cerr << "Usage: MPRINT <name>\n";
+    #####:  365:            return false;
+        -:  366:        }
+        1:  367:        auto it = arrays_.find(tokens[1]);
+        1:  368:        if (it != arrays_.end()) {
+        1:  369:            it->second.print();
+        -:  370:        }
+        1:  371:        return true;
+        -:  372:    }
+    #####:  373:    return false;
+        -:  374:}
+        -:  375:
+       16:  376:bool Database::execSingleListCmd(const string& cmd, const vector<string>& tokens, bool& modified) {
+       16:  377:    if (cmd == "FPUSH_BACK" || cmd == "FPUSH") {
+       1*:  378:        if (tokens.size() < 3) return false;
+        1:  379:        Value val = Value::parse(tokens[2]);
+        1:  380:        getOrCreateSingleList(tokens[1]).pushBack(val);
+        1:  381:        modified = true;
+        1:  382:        cout << "-> " << val << '\n';
+        1:  383:        return true;
+        1:  384:    }
+       15:  385:    if (cmd == "FPUSH_FRONT") {
+       1*:  386:        if (tokens.size() < 3) return false;
+        1:  387:        Value val = Value::parse(tokens[2]);
+        1:  388:        getOrCreateSingleList(tokens[1]).pushFront(val);
+        1:  389:        modified = true;
+        1:  390:        cout << "-> " << val << '\n';
+        1:  391:        return true;
+        1:  392:    }
+       14:  393:    if (cmd == "FINSERT_BEFORE") {
+       1*:  394:        if (tokens.size() < 4) return false;
+        1:  395:        Value targetVal = Value::parse(tokens[2]);
+        1:  396:        Value val = Value::parse(tokens[3]);
+        1:  397:        const bool ok = getOrCreateSingleList(tokens[1]).insertBefore(targetVal, val);
+        1:  398:        if (ok) modified = true;
+        1:  399:        cout << "-> " << val << '\n';
+        1:  400:        return true;
+        1:  401:    }
+       13:  402:    if (cmd == "FINSERT_AFTER") {
+       1*:  403:        if (tokens.size() < 4) return false;
+        1:  404:        Value targetVal = Value::parse(tokens[2]);
+        1:  405:        Value val = Value::parse(tokens[3]);
+        1:  406:        const bool ok = getOrCreateSingleList(tokens[1]).insertAfter(targetVal, val);
+        1:  407:        if (ok) modified = true;
+        1:  408:        cout << "-> " << val << '\n';
+        1:  409:        return true;
+        1:  410:    }
+       12:  411:    if (cmd == "FPOP_FRONT") {
+       1*:  412:        if (tokens.size() < 2) return false;
+        1:  413:        auto it = singleLists_.find(tokens[1]);
+       1*:  414:        if (it == singleLists_.end()) return false;
+        1:  415:        it->second.popFront();
+        1:  416:        modified = true;
+        1:  417:        cout << "-> OK\n";
+        1:  418:        return true;
+        -:  419:    }
+       11:  420:    if (cmd == "FPOP_BACK") {
+       1*:  421:        if (tokens.size() < 2) return false;
+        1:  422:        auto it = singleLists_.find(tokens[1]);
+       1*:  423:        if (it == singleLists_.end()) return false;
+        1:  424:        it->second.popBack();
+        1:  425:        modified = true;
+        1:  426:        cout << "-> OK\n";
+        1:  427:        return true;
+        -:  428:    }
+       10:  429:    if (cmd == "FDEL" || cmd == "FDEL_VAL") {
+       1*:  430:        if (tokens.size() < 3) return false;
+        1:  431:        auto it = singleLists_.find(tokens[1]);
+       1*:  432:        if (it == singleLists_.end()) return false;
+        1:  433:        it->second.removeByValue(Value::parse(tokens[2]));
+        1:  434:        modified = true;
+        1:  435:        cout << "-> OK\n";
+        1:  436:        return true;
+        -:  437:    }
+        9:  438:    if (cmd == "FDEL_BEFORE") {
+       1*:  439:        if (tokens.size() < 3) return false;
+        1:  440:        auto it = singleLists_.find(tokens[1]);
+       1*:  441:        if (it == singleLists_.end()) return false;
+        1:  442:        it->second.removeBefore(Value::parse(tokens[2]));
+        1:  443:        modified = true;
+        1:  444:        cout << "-> OK\n";
+        1:  445:        return true;
+        -:  446:    }
+        8:  447:    if (cmd == "FDEL_AFTER") {
+       1*:  448:        if (tokens.size() < 3) return false;
+        1:  449:        auto it = singleLists_.find(tokens[1]);
+       1*:  450:        if (it == singleLists_.end()) return false;
+        1:  451:        it->second.removeAfter(Value::parse(tokens[2]));
+        1:  452:        modified = true;
+        1:  453:        cout << "-> OK\n";
+        1:  454:        return true;
+        -:  455:    }
+        7:  456:    if (cmd == "FGET") {
+       1*:  457:        if (tokens.size() < 3) return false;
+        1:  458:        size_t idx = 0;
+        1:  459:        if (!Value::parseIndexStrict(tokens[2], idx)) {
+    #####:  460:            cerr << "Invalid index: " << tokens[2] << '\n';
+    #####:  461:            return false;
+        -:  462:        }
+        1:  463:        auto it = singleLists_.find(tokens[1]);
+        1:  464:        Value out;
+       1*:  465:        if (it != singleLists_.end() && it->second.getAt(idx, out)) {
+        1:  466:            cout << "-> " << out << '\n';
+        1:  467:            return true;
+        -:  468:        }
+    #####:  469:        cerr << "Element not found\n";
+    #####:  470:        return false;
+        1:  471:    }
+        6:  472:    if (cmd == "FSEARCH") {
+       1*:  473:        if (tokens.size() < 3) return false;
+        1:  474:        auto it = singleLists_.find(tokens[1]);
+       1*:  475:        if (it == singleLists_.end()) return false;
+        1:  476:        Value val = Value::parse(tokens[2]);
+        1:  477:        const int idx = it->second.searchByValue(val);
+        1:  478:        if (idx >= 0) {
+        1:  479:            cout << "Value " << val << " found at index: " << idx << '\n';
+        -:  480:        } else {
+    #####:  481:            cout << "Value " << val << " not found in the list.\n";
+        -:  482:        }
+        1:  483:        return true;
+        1:  484:    }
+        5:  485:    if (cmd == "FLEN" || cmd == "FSIZE") {
+       1*:  486:        if (tokens.size() < 2) return false;
+        1:  487:        auto it = singleLists_.find(tokens[1]);
+       1*:  488:        cout << "-> " << (it != singleLists_.end() ? it->second.length() : 0) << '\n';
+        1:  489:        return true;
+        -:  490:    }
+       4*:  491:    if (cmd == "FPRINT" || cmd == "FPRINT_REV" || cmd == "FPRINT_ASC" || cmd == "FPRINT_DESC") {
+       4*:  492:        if (tokens.size() < 2) return false;
+        4:  493:        auto it = singleLists_.find(tokens[1]);
+        4:  494:        if (it != singleLists_.end()) {
+        4:  495:            if (cmd == "FPRINT") it->second.print();
+        3:  496:            else if (cmd == "FPRINT_REV") it->second.printReverse();
+        2:  497:            else if (cmd == "FPRINT_ASC") it->second.printAscending();
+        1:  498:            else it->second.printDescending();
+        -:  499:        }
+        4:  500:        return true;
+        -:  501:    }
+    #####:  502:    return false;
+        -:  503:}
+        -:  504:
+       16:  505:bool Database::execDoubleListCmd(const string& cmd, const vector<string>& tokens, bool& modified) {
+       16:  506:    if (cmd == "LPUSH_BACK" || cmd == "LPUSH") {
+       1*:  507:        if (tokens.size() < 3) return false;
+        1:  508:        Value val = Value::parse(tokens[2]);
+        1:  509:        getOrCreateDoubleList(tokens[1]).pushBack(val);
+        1:  510:        modified = true;
+        1:  511:        cout << "-> " << val << '\n';
+        1:  512:        return true;
+        1:  513:    }
+       15:  514:    if (cmd == "LPUSH_FRONT") {
+       1*:  515:        if (tokens.size() < 3) return false;
+        1:  516:        Value val = Value::parse(tokens[2]);
+        1:  517:        getOrCreateDoubleList(tokens[1]).pushFront(val);
+        1:  518:        modified = true;
+        1:  519:        cout << "-> " << val << '\n';
+        1:  520:        return true;
+        1:  521:    }
+       14:  522:    if (cmd == "LINSERT_BEFORE") {
+       1*:  523:        if (tokens.size() < 4) return false;
+        1:  524:        Value targetVal = Value::parse(tokens[2]);
+        1:  525:        Value val = Value::parse(tokens[3]);
+        1:  526:        if (getOrCreateDoubleList(tokens[1]).insertBefore(targetVal, val)) {
+        1:  527:            modified = true;
+        -:  528:        }
+        1:  529:        cout << "-> " << val << '\n';
+        1:  530:        return true;
+        1:  531:    }
+       13:  532:    if (cmd == "LINSERT_AFTER") {
+       1*:  533:        if (tokens.size() < 4) return false;
+        1:  534:        Value targetVal = Value::parse(tokens[2]);
+        1:  535:        Value val = Value::parse(tokens[3]);
+        1:  536:        if (getOrCreateDoubleList(tokens[1]).insertAfter(targetVal, val)) {
+        1:  537:            modified = true;
+        -:  538:        }
+        1:  539:        cout << "-> " << val << '\n';
+        1:  540:        return true;
+        1:  541:    }
+       12:  542:    if (cmd == "LPOP_FRONT") {
+       1*:  543:        if (tokens.size() < 2) return false;
+        1:  544:        auto it = doubleLists_.find(tokens[1]);
+       1*:  545:        if (it == doubleLists_.end()) return false;
+        1:  546:        it->second.popFront();
+        1:  547:        modified = true;
+        1:  548:        cout << "-> OK\n";
+        1:  549:        return true;
+        -:  550:    }
+       11:  551:    if (cmd == "LPOP_BACK") {
+       1*:  552:        if (tokens.size() < 2) return false;
+        1:  553:        auto it = doubleLists_.find(tokens[1]);
+       1*:  554:        if (it == doubleLists_.end()) return false;
+        1:  555:        it->second.popBack();
+        1:  556:        modified = true;
+        1:  557:        cout << "-> OK\n";
+        1:  558:        return true;
+        -:  559:    }
+       10:  560:    if (cmd == "LDEL" || cmd == "LDEL_VAL") {
+       1*:  561:        if (tokens.size() < 3) return false;
+        1:  562:        auto it = doubleLists_.find(tokens[1]);
+       1*:  563:        if (it == doubleLists_.end()) return false;
+        1:  564:        it->second.removeByValue(Value::parse(tokens[2]));
+        1:  565:        modified = true;
+        1:  566:        cout << "-> OK\n";
+        1:  567:        return true;
+        -:  568:    }
+        9:  569:    if (cmd == "LDEL_BEFORE") {
+       1*:  570:        if (tokens.size() < 3) return false;
+        1:  571:        auto it = doubleLists_.find(tokens[1]);
+       1*:  572:        if (it == doubleLists_.end()) return false;
+        1:  573:        it->second.removeBefore(Value::parse(tokens[2]));
+        1:  574:        modified = true;
+        1:  575:        cout << "-> OK\n";
+        1:  576:        return true;
+        -:  577:    }
+        8:  578:    if (cmd == "LDEL_AFTER") {
+       1*:  579:        if (tokens.size() < 3) return false;
+        1:  580:        auto it = doubleLists_.find(tokens[1]);
+       1*:  581:        if (it == doubleLists_.end()) return false;
+        1:  582:        it->second.removeAfter(Value::parse(tokens[2]));
+        1:  583:        modified = true;
+        1:  584:        cout << "-> OK\n";
+        1:  585:        return true;
+        -:  586:    }
+        7:  587:    if (cmd == "LGET") {
+       1*:  588:        if (tokens.size() < 3) return false;
+        1:  589:        size_t idx = 0;
+        1:  590:        if (!Value::parseIndexStrict(tokens[2], idx)) {
+    #####:  591:            cerr << "Invalid index: " << tokens[2] << '\n';
+    #####:  592:            return false;
+        -:  593:        }
+        1:  594:        auto it = doubleLists_.find(tokens[1]);
+        1:  595:        Value out;
+       1*:  596:        if (it != doubleLists_.end() && it->second.getAt(idx, out)) {
+        1:  597:            cout << "-> " << out << '\n';
+        1:  598:            return true;
+        -:  599:        }
+    #####:  600:        cerr << "Element not found\n";
+    #####:  601:        return false;
+        1:  602:    }
+        6:  603:    if (cmd == "LSEARCH") {
+       1*:  604:        if (tokens.size() < 3) return false;
+        1:  605:        auto it = doubleLists_.find(tokens[1]);
+       1*:  606:        if (it == doubleLists_.end()) return false;
+        1:  607:        Value val = Value::parse(tokens[2]);
+        1:  608:        const int idx = it->second.searchByValue(val);
+        1:  609:        if (idx >= 0) {
+        1:  610:            cout << "Value " << val << " found at index: " << idx << '\n';
+        -:  611:        } else {
+    #####:  612:            cout << "Value " << val << " not found in the list.\n";
+        -:  613:        }
+        1:  614:        return true;
+        1:  615:    }
+        5:  616:    if (cmd == "LLEN" || cmd == "LSIZE") {
+       1*:  617:        if (tokens.size() < 2) return false;
+        1:  618:        auto it = doubleLists_.find(tokens[1]);
+       1*:  619:        cout << "-> " << (it != doubleLists_.end() ? it->second.length() : 0) << '\n';
+        1:  620:        return true;
+        -:  621:    }
+       4*:  622:    if (cmd == "LPRINT" || cmd == "LPRINT_REV" || cmd == "LPRINT_ASC" || cmd == "LPRINT_DESC") {
+       4*:  623:        if (tokens.size() < 2) return false;
+        4:  624:        auto it = doubleLists_.find(tokens[1]);
+        4:  625:        if (it != doubleLists_.end()) {
+        4:  626:            if (cmd == "LPRINT") it->second.print();
+        3:  627:            else if (cmd == "LPRINT_REV") it->second.printReverse();
+        2:  628:            else if (cmd == "LPRINT_ASC") it->second.printAscending();
+        1:  629:            else it->second.printDescending();
+        -:  630:        }
+        4:  631:        return true;
+        -:  632:    }
+    #####:  633:    return false;
+        -:  634:}
+        -:  635:
+        6:  636:bool Database::execStackCmd(const string& cmd, const vector<string>& tokens, bool& modified) {
+        6:  637:    if (cmd == "SPUSH") {
+       2*:  638:        if (tokens.size() < 3) return false;
+        2:  639:        Value val = Value::parse(tokens[2]);
+        2:  640:        getOrCreateStack(tokens[1]).push(val);
+        2:  641:        modified = true;
+        2:  642:        cout << "-> " << val << '\n';
+        2:  643:        return true;
+        2:  644:    }
+        4:  645:    if (cmd == "SPOP") {
+       1*:  646:        if (tokens.size() < 2) return false;
+        1:  647:        auto it = stacks_.find(tokens[1]);
+        1:  648:        Value popped;
+       1*:  649:        if (it == stacks_.end() || !it->second.pop(popped)) {
+    #####:  650:            cout << "Stack is empty\n";
+    #####:  651:            return false;
+        -:  652:        }
+        1:  653:        modified = true;
+        1:  654:        cout << "-> " << popped << '\n';
+        1:  655:        return true;
+        1:  656:    }
+        3:  657:    if (cmd == "STOP" || cmd == "SGET") {
+       1*:  658:        if (tokens.size() < 2) return false;
+        1:  659:        auto it = stacks_.find(tokens[1]);
+        1:  660:        Value topVal;
+       1*:  661:        if (it == stacks_.end() || !it->second.top(topVal)) {
+    #####:  662:            cout << "Stack is empty\n";
+    #####:  663:            return false;
+        -:  664:        }
+        1:  665:        cout << "-> " << topVal << '\n';
+        1:  666:        return true;
+        1:  667:    }
+        2:  668:    if (cmd == "SSIZE") {
+       1*:  669:        if (tokens.size() < 2) return false;
+        1:  670:        auto it = stacks_.find(tokens[1]);
+       1*:  671:        cout << "-> " << (it != stacks_.end() ? it->second.size() : 0) << '\n';
+        1:  672:        return true;
+        -:  673:    }
+        1:  674:    if (cmd == "SPRINT") {
+       1*:  675:        if (tokens.size() < 2) return false;
+        1:  676:        auto it = stacks_.find(tokens[1]);
+        1:  677:        if (it == stacks_.end()) {
+    #####:  678:            cout << "Stack is empty\n";
+    #####:  679:            return true;
+        -:  680:        }
+        1:  681:        it->second.print();
+        1:  682:        return true;
+        -:  683:    }
+    #####:  684:    return false;
+        -:  685:}
+        -:  686:
+        6:  687:bool Database::execQueueCmd(const string& cmd, const vector<string>& tokens, bool& modified) {
+        6:  688:    if (cmd == "QPUSH") {
+       2*:  689:        if (tokens.size() < 3) return false;
+        2:  690:        Value val = Value::parse(tokens[2]);
+        2:  691:        getOrCreateQueue(tokens[1]).push(val);
+        2:  692:        modified = true;
+        2:  693:        cout << "-> " << val << '\n';
+        2:  694:        return true;
+        2:  695:    }
+        4:  696:    if (cmd == "QPOP") {
+       1*:  697:        if (tokens.size() < 2) return false;
+        1:  698:        auto it = queues_.find(tokens[1]);
+        1:  699:        Value popped;
+       1*:  700:        if (it == queues_.end() || !it->second.pop(popped)) {
+    #####:  701:            cout << "Queue is empty\n";
+    #####:  702:            return false;
+        -:  703:        }
+        1:  704:        modified = true;
+        1:  705:        cout << "-> " << popped << '\n';
+        1:  706:        return true;
+        1:  707:    }
+        3:  708:    if (cmd == "QFRONT" || cmd == "QGET") {
+       1*:  709:        if (tokens.size() < 2) return false;
+        1:  710:        auto it = queues_.find(tokens[1]);
+        1:  711:        Value frontVal;
+       1*:  712:        if (it == queues_.end() || !it->second.front(frontVal)) {
+    #####:  713:            cout << "Queue is empty\n";
+    #####:  714:            return false;
+        -:  715:        }
+        1:  716:        cout << "-> " << frontVal << '\n';
+        1:  717:        return true;
+        1:  718:    }
+        2:  719:    if (cmd == "QSIZE") {
+       1*:  720:        if (tokens.size() < 2) return false;
+        1:  721:        auto it = queues_.find(tokens[1]);
+       1*:  722:        cout << "-> " << (it != queues_.end() ? it->second.size() : 0) << '\n';
+        1:  723:        return true;
+        -:  724:    }
+        1:  725:    if (cmd == "QPRINT") {
+       1*:  726:        if (tokens.size() < 2) return false;
+        1:  727:        auto it = queues_.find(tokens[1]);
+        1:  728:        if (it == queues_.end()) {
+    #####:  729:            cout << "Queue is empty\n";
+    #####:  730:            return true;
+        -:  731:        }
+        1:  732:        it->second.print();
+        1:  733:        return true;
+        -:  734:    }
+    #####:  735:    return false;
+        -:  736:}
+        -:  737:
+        8:  738:bool Database::execHashCmd(const string& cmd, const vector<string>& tokens, bool& modified) {
+        8:  739:    if (cmd == "HSET" || cmd == "HINSERT") {
+        2:  740:        if (tokens.size() < 4) {
+    #####:  741:            cerr << "Usage: HSET <name> <key> <value>\n";
+    #####:  742:            return false;
+        -:  743:        }
+        2:  744:        Value val = Value::parse(tokens[3]);
+        2:  745:        getOrCreateHashTable(tokens[1]).insert(tokens[2], val);
+        2:  746:        modified = true;
+        2:  747:        cout << "-> " << val << '\n';
+        2:  748:        return true;
+        2:  749:    }
+        6:  750:    if (cmd == "HGET") {
+        2:  751:        if (tokens.size() < 3) {
+    #####:  752:            cerr << "Usage: HGET <name> <key>\n";
+    #####:  753:            return false;
+        -:  754:        }
+        2:  755:        auto it = hashTables_.find(tokens[1]);
+        2:  756:        Value out;
+        2:  757:        if (it != hashTables_.end() && it->second.find(tokens[2], out)) {
+        1:  758:            cout << "-> " << out << '\n';
+        1:  759:            return true;
+        -:  760:        }
+        1:  761:        cout << "-> NOT_FOUND\n";
+        1:  762:        return false;
+        2:  763:    }
+        4:  764:    if (cmd == "HDEL") {
+        1:  765:        if (tokens.size() < 3) {
+    #####:  766:            cerr << "Usage: HDEL <name> <key>\n";
+    #####:  767:            return false;
+        -:  768:        }
+        1:  769:        auto it = hashTables_.find(tokens[1]);
+       1*:  770:        if (it != hashTables_.end() && it->second.remove(tokens[2])) {
+        1:  771:            modified = true;
+        1:  772:            cout << "-> OK\n";
+        1:  773:            return true;
+        -:  774:        }
+    #####:  775:        cout << "-> NOT_FOUND\n";
+    #####:  776:        return false;
+        -:  777:    }
+        3:  778:    if (cmd == "HCONTAINS") {
+       1*:  779:        if (tokens.size() < 3) return false;
+        1:  780:        auto it = hashTables_.find(tokens[1]);
+       1*:  781:        const bool found = (it != hashTables_.end()) && it->second.contains(tokens[2]);
+       1*:  782:        cout << (found ? "-> TRUE" : "-> FALSE") << '\n';
+        1:  783:        return true;
+        -:  784:    }
+        2:  785:    if (cmd == "HSIZE") {
+       1*:  786:        if (tokens.size() < 2) return false;
+        1:  787:        auto it = hashTables_.find(tokens[1]);
+       1*:  788:        cout << "-> " << (it != hashTables_.end() ? it->second.size() : 0) << '\n';
+        1:  789:        return true;
+        -:  790:    }
+        1:  791:    if (cmd == "HPRINT") {
+       1*:  792:        if (tokens.size() < 2) return false;
+        1:  793:        auto it = hashTables_.find(tokens[1]);
+        1:  794:        if (it != hashTables_.end()) {
+        1:  795:            it->second.print();
+        -:  796:        } else {
+    #####:  797:            cout << "{}\n";
+        -:  798:        }
+        1:  799:        return true;
+        -:  800:    }
+    #####:  801:    return false;
+        -:  802:}
+        -:  803:
+       16:  804:bool Database::execTreeCmd(const string& cmd, const vector<string>& tokens, bool& modified) {
+       16:  805:    if (cmd == "TINSERT") {
+       4*:  806:        if (tokens.size() < 3) return false;
+        4:  807:        double val = 0.0;
+        4:  808:        if (!Value::parseDoubleStrict(tokens[2], val)) {
+        1:  809:            cerr << "Error: tree supports only numbers\n";
+        1:  810:            return false;
+        -:  811:        }
+        3:  812:        getOrCreateTree(tokens[1]).insert(val);
+        3:  813:        modified = true;
+        3:  814:        cout << "-> " << val << '\n';
+        3:  815:        return true;
+        -:  816:    }
+       12:  817:    if (cmd == "TSEARCH" || cmd == "ISMEMBER") {
+       1*:  818:        if (tokens.size() < 3) return false;
+        1:  819:        double val = 0.0;
+        1:  820:        if (!Value::parseDoubleStrict(tokens[2], val)) {
+    #####:  821:            cout << "-> FALSE\n";
+    #####:  822:            return true;
+        -:  823:        }
+        1:  824:        auto it = trees_.find(tokens[1]);
+       1*:  825:        const bool found = (it != trees_.end()) && it->second.search(val);
+       1*:  826:        cout << (found ? "-> TRUE" : "-> FALSE") << '\n';
+        1:  827:        return true;
+        -:  828:    }
+       11:  829:    if (cmd == "TISCOMPLETE" || cmd == "TCHECK") {
+       1*:  830:        if (tokens.size() < 2) return false;
+        1:  831:        auto it = trees_.find(tokens[1]);
+       1*:  832:        const bool ok = (it == trees_.end()) || it->second.isComplete();
+       1*:  833:        cout << (ok ? "-> TRUE" : "-> FALSE") << '\n';
+        1:  834:        return true;
+        -:  835:    }
+       10:  836:    if (cmd == "TDEL") {
+       2*:  837:        if (tokens.size() < 2) return false;
+        2:  838:        auto it = trees_.find(tokens[1]);
+        2:  839:        if (it == trees_.end()) {
+    #####:  840:            cout << "Tree not found\n";
+    #####:  841:            return false;
+        -:  842:        }
+        2:  843:        if (tokens.size() == 2) {
+       1*:  844:            cout << (it->second.isComplete() ? "-> TRUE" : "-> FALSE") << '\n';
+        1:  845:            return true;
+        -:  846:        }
+        1:  847:        double val = 0.0;
+        1:  848:        if (!Value::parseDoubleStrict(tokens[2], val)) {
+    #####:  849:            cerr << "Error: tree supports only numbers\n";
+    #####:  850:            return false;
+        -:  851:        }
+        1:  852:        if (it->second.remove(val)) {
+        1:  853:            modified = true;
+        1:  854:            cout << "-> OK\n";
+        1:  855:            return true;
+        -:  856:        }
+    #####:  857:        cout << "-> NOT_FOUND\n";
+    #####:  858:        return false;
+        -:  859:    }
+        8:  860:    if (cmd == "TGET") {
+       4*:  861:        if (tokens.size() < 2) return false;
+        4:  862:        auto it = trees_.find(tokens[1]);
+        4:  863:        if (it == trees_.end()) {
+    #####:  864:            cout << "(empty tree)\n";
+    #####:  865:            return true;
+        -:  866:        }
+       4*:  867:        const string order = (tokens.size() >= 3) ? Value::toUpper(tokens[2]) : "INORDER";
+        4:  868:        if (order == "PREORDER" || order == "PRE") it->second.printPreOrder();
+        3:  869:        else if (order == "POSTORDER" || order == "POST") it->second.printPostOrder();
+        2:  870:        else if (order == "BFS" || order == "LEVEL") it->second.printBFS();
+        1:  871:        else it->second.printInOrder();
+        4:  872:        return true;
+        4:  873:    }
+        4:  874:    if (cmd == "TPRINT") {
+       1*:  875:        if (tokens.size() < 2) return false;
+        1:  876:        auto it = trees_.find(tokens[1]);
+        1:  877:        if (it != trees_.end()) it->second.printTree();
+    #####:  878:        else cout << "(empty tree)\n";
+        1:  879:        return true;
+        -:  880:    }
+        3:  881:    if (cmd == "TSIZE") {
+       1*:  882:        if (tokens.size() < 2) return false;
+        1:  883:        auto it = trees_.find(tokens[1]);
+       1*:  884:        cout << "-> " << (it != trees_.end() ? it->second.size() : 0) << '\n';
+        1:  885:        return true;
+        -:  886:    }
+       2*:  887:    if (cmd == "TSUCC" || cmd == "TPRED") {
+       2*:  888:        if (tokens.size() < 3) return false;
+        2:  889:        double val = 0.0;
+        2:  890:        if (!Value::parseDoubleStrict(tokens[2], val)) {
+    #####:  891:            cerr << "Error: tree supports only numbers\n";
+    #####:  892:            return false;
+        -:  893:        }
+        2:  894:        auto it = trees_.find(tokens[1]);
+        2:  895:        double outVal = 0.0;
+        2:  896:        if (it != trees_.end()) {
+        2:  897:            const bool ok = (cmd == "TSUCC")
+        2:  898:                                ? it->second.findSuccessor(val, outVal)
+        2:  899:                                : it->second.findPredecessor(val, outVal);
+        2:  900:            if (ok) {
+        2:  901:                cout << "-> " << outVal << '\n';
+        2:  902:                return true;
+        -:  903:            }
+        -:  904:        }
+    #####:  905:        cout << (cmd == "TSUCC" ? "No successor found\n" : "No predecessor found\n");
+    #####:  906:        return false;
+        -:  907:    }
+    #####:  908:    return false;
+        -:  909:}
+        -:  910:
+       86:  911:bool Database::executeQuery(const string& queryStr, bool& modified) {
+       86:  912:    vector<string> tokens = Value::tokenize(queryStr);
+       86:  913:    if (tokens.empty()) {
+    #####:  914:        return true;
+        -:  915:    }
+        -:  916:
+       86:  917:    const string cmd = Value::toUpper(tokens[0]);
+       86:  918:    if (cmd == "PRINT") {
+        8:  919:        return execPrintCmd(tokens);
+        -:  920:    }
+       78:  921:    if (!cmd.empty()) {
+       78:  922:        switch (cmd[0]) {
+        9:  923:            case 'M': return execArrayCmd(cmd, tokens, modified);
+       16:  924:            case 'F': return execSingleListCmd(cmd, tokens, modified);
+       16:  925:            case 'L': return execDoubleListCmd(cmd, tokens, modified);
+        6:  926:            case 'S': return execStackCmd(cmd, tokens, modified);
+        6:  927:            case 'Q': return execQueueCmd(cmd, tokens, modified);
+        8:  928:            case 'H': return execHashCmd(cmd, tokens, modified);
+       15:  929:            case 'T': return execTreeCmd(cmd, tokens, modified);
+        2:  930:            default:
+        2:  931:                if (cmd == "ISMEMBER") {
+        1:  932:                    return execTreeCmd(cmd, tokens, modified);
+        -:  933:                }
+        1:  934:                break;
+        -:  935:        }
+        -:  936:    }
+        -:  937:
+        1:  938:    cerr << "Unknown command: " << tokens[0] << '\n';
+        1:  939:    return false;
+       86:  940:}

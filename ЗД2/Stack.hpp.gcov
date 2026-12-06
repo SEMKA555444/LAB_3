@@ -1,0 +1,405 @@
+        -:    0:Source:data_structures/Stack.hpp
+        -:    1:#pragma once
+        -:    2:
+        -:    3:#include <algorithm>
+        -:    4:#include <cstddef>
+        -:    5:#include <iostream>
+        -:    6:#include <stdexcept>
+        -:    7:#include <utility>
+        -:    8:#include <vector>
+        -:    9:
+        -:   10:using namespace std;
+        -:   11:
+        -:   12:template <typename T>
+        -:   13:class Stack {
+        -:   14:private:
+        -:   15:    struct Node {
+        -:   16:        T data;
+        -:   17:        Node* next;
+        -:   18:    };
+        -:   19:
+        -:   20:    Node* top_;
+        -:   21:    size_t size_;
+        -:   22:
+        2:   23:    void copyFrom(const Stack& other) {
+        2:   24:        vector<T> items = other.toVectorBottomToTop();
+       10:   25:        for (const T& item : items) {
+        6:   26:            push(item);
+        -:   27:        }
+        2:   28:    }
+        -:   29:
+        -:   30:public:
+       4*:   31:    Stack() noexcept : top_(nullptr), size_(0) {}
+------------------
+_ZN5StackIiEC1Ev:
+    #####:   31:    Stack() noexcept : top_(nullptr), size_(0) {}
+------------------
+_ZN5StackI5ValueEC1Ev:
+        2:   31:    Stack() noexcept : top_(nullptr), size_(0) {}
+------------------
+_ZN5StackIiEC1Ev:
+        2:   31:    Stack() noexcept : top_(nullptr), size_(0) {}
+------------------
+        -:   32:
+        2:   33:    Stack(const Stack& other) : top_(nullptr), size_(0) {
+        2:   34:        copyFrom(other);
+        2:   35:    }
+        -:   36:
+        2:   37:    Stack& operator=(const Stack& other) {
+        2:   38:        if (this == &other) {
+        1:   39:            return *this;
+        -:   40:        }
+        1:   41:        Stack copy(other);
+        1:   42:        swap(top_, copy.top_);
+        1:   43:        swap(size_, copy.size_);
+        1:   44:        return *this;
+        1:   45:    }
+        -:   46:
+        1:   47:    Stack(Stack&& other) noexcept : top_(other.top_), size_(other.size_) {
+        1:   48:        other.top_ = nullptr;
+        1:   49:        other.size_ = 0;
+        1:   50:    }
+        -:   51:
+        2:   52:    Stack& operator=(Stack&& other) noexcept {
+        2:   53:        if (this == &other) {
+        1:   54:            return *this;
+        -:   55:        }
+        1:   56:        clear();
+        1:   57:        top_ = other.top_;
+        1:   58:        size_ = other.size_;
+        1:   59:        other.top_ = nullptr;
+        1:   60:        other.size_ = 0;
+        1:   61:        return *this;
+        -:   62:    }
+        -:   63:
+       7*:   64:    ~Stack() {
+       7*:   65:        clear();
+       7*:   66:    }
+------------------
+_ZN5StackIiED1Ev:
+    #####:   64:    ~Stack() {
+    #####:   65:        clear();
+    #####:   66:    }
+------------------
+_ZN5StackI5ValueED1Ev:
+    #####:   64:    ~Stack() {
+    #####:   65:        clear();
+    #####:   66:    }
+------------------
+_ZN5StackI5ValueED1Ev:
+        2:   64:    ~Stack() {
+        2:   65:        clear();
+        2:   66:    }
+------------------
+_ZN5StackIiED1Ev:
+        5:   64:    ~Stack() {
+        5:   65:        clear();
+        5:   66:    }
+------------------
+        -:   67:
+      12*:   68:    void push(const T& value) {
+      12*:   69:        Node* newNode = new Node{value, top_};
+      12*:   70:        top_ = newNode;
+      12*:   71:        ++size_;
+      12*:   72:    }
+------------------
+_ZN5StackIiE4pushERKi:
+    #####:   68:    void push(const T& value) {
+    #####:   69:        Node* newNode = new Node{value, top_};
+    #####:   70:        top_ = newNode;
+    #####:   71:        ++size_;
+    #####:   72:    }
+------------------
+_ZN5StackI5ValueE4pushERKS0_:
+        3:   68:    void push(const T& value) {
+       3*:   69:        Node* newNode = new Node{value, top_};
+        3:   70:        top_ = newNode;
+        3:   71:        ++size_;
+        3:   72:    }
+------------------
+_ZN5StackIiE4pushERKi:
+        9:   68:    void push(const T& value) {
+       9*:   69:        Node* newNode = new Node{value, top_};
+        9:   70:        top_ = newNode;
+        9:   71:        ++size_;
+        9:   72:    }
+------------------
+        -:   73:
+       3*:   74:    bool pop() {
+       3*:   75:        if (top_ == nullptr) {
+       1*:   76:            return false;
+        -:   77:        }
+       2*:   78:        Node* temp = top_;
+       2*:   79:        top_ = top_->next;
+       2*:   80:        delete temp;
+       2*:   81:        --size_;
+       2*:   82:        return true;
+        -:   83:    }
+------------------
+_ZN5StackIiE3popEv:
+    #####:   74:    bool pop() {
+    #####:   75:        if (top_ == nullptr) {
+    #####:   76:            return false;
+        -:   77:        }
+    #####:   78:        Node* temp = top_;
+    #####:   79:        top_ = top_->next;
+    #####:   80:        delete temp;
+    #####:   81:        --size_;
+    #####:   82:        return true;
+        -:   83:    }
+------------------
+_ZN5StackI5ValueE3popEv:
+        1:   74:    bool pop() {
+        1:   75:        if (top_ == nullptr) {
+    #####:   76:            return false;
+        -:   77:        }
+        1:   78:        Node* temp = top_;
+        1:   79:        top_ = top_->next;
+        1:   80:        delete temp;
+        1:   81:        --size_;
+        1:   82:        return true;
+        -:   83:    }
+------------------
+_ZN5StackIiE3popEv:
+        2:   74:    bool pop() {
+        2:   75:        if (top_ == nullptr) {
+        1:   76:            return false;
+        -:   77:        }
+        1:   78:        Node* temp = top_;
+        1:   79:        top_ = top_->next;
+        1:   80:        delete temp;
+        1:   81:        --size_;
+        1:   82:        return true;
+        -:   83:    }
+------------------
+        -:   84:
+        3:   85:    bool pop(T& outValue) {
+        3:   86:        if (top_ == nullptr) {
+       1*:   87:            return false;
+        -:   88:        }
+        2:   89:        outValue = top_->data;
+        2:   90:        return pop();
+        -:   91:    }
+------------------
+_ZN5StackI5ValueE3popERS0_:
+        1:   85:    bool pop(T& outValue) {
+        1:   86:        if (top_ == nullptr) {
+    #####:   87:            return false;
+        -:   88:        }
+        1:   89:        outValue = top_->data;
+        1:   90:        return pop();
+        -:   91:    }
+------------------
+_ZN5StackIiE3popERi:
+        2:   85:    bool pop(T& outValue) {
+        2:   86:        if (top_ == nullptr) {
+        1:   87:            return false;
+        -:   88:        }
+        1:   89:        outValue = top_->data;
+        1:   90:        return pop();
+        -:   91:    }
+------------------
+        -:   92:
+        3:   93:    bool top(T& outValue) const {
+        3:   94:        if (top_ == nullptr) {
+       1*:   95:            return false;
+        -:   96:        }
+        2:   97:        outValue = top_->data;
+        2:   98:        return true;
+        -:   99:    }
+------------------
+_ZNK5StackI5ValueE3topERS0_:
+        1:   93:    bool top(T& outValue) const {
+        1:   94:        if (top_ == nullptr) {
+    #####:   95:            return false;
+        -:   96:        }
+        1:   97:        outValue = top_->data;
+        1:   98:        return true;
+        -:   99:    }
+------------------
+_ZNK5StackIiE3topERi:
+        2:   93:    bool top(T& outValue) const {
+        2:   94:        if (top_ == nullptr) {
+        1:   95:            return false;
+        -:   96:        }
+        1:   97:        outValue = top_->data;
+        1:   98:        return true;
+        -:   99:    }
+------------------
+        -:  100:
+        2:  101:    const T& peek() const {
+        2:  102:        if (top_ == nullptr) {
+        1:  103:            throw runtime_error("Stack is empty");
+        -:  104:        }
+        1:  105:        return top_->data;
+        -:  106:    }
+        -:  107:
+       3*:  108:    bool isEmpty() const noexcept {
+       3*:  109:        return size_ == 0;
+        -:  110:    }
+------------------
+_ZNK5StackIiE7isEmptyEv:
+    #####:  108:    bool isEmpty() const noexcept {
+    #####:  109:        return size_ == 0;
+        -:  110:    }
+------------------
+_ZNK5StackI5ValueE7isEmptyEv:
+        1:  108:    bool isEmpty() const noexcept {
+        1:  109:        return size_ == 0;
+        -:  110:    }
+------------------
+_ZNK5StackIiE7isEmptyEv:
+        2:  108:    bool isEmpty() const noexcept {
+        2:  109:        return size_ == 0;
+        -:  110:    }
+------------------
+        -:  111:
+        2:  112:    size_t size() const noexcept {
+        2:  113:        return size_;
+        -:  114:    }
+------------------
+_ZNK5StackI5ValueE4sizeEv:
+        1:  112:    size_t size() const noexcept {
+        1:  113:        return size_;
+        -:  114:    }
+------------------
+_ZNK5StackIiE4sizeEv:
+        1:  112:    size_t size() const noexcept {
+        1:  113:        return size_;
+        -:  114:    }
+------------------
+        -:  115:
+       9*:  116:    void clear() noexcept {
+      19*:  117:        while (top_ != nullptr) {
+      10*:  118:            Node* temp = top_;
+      10*:  119:            top_ = top_->next;
+      10*:  120:            delete temp;
+        -:  121:        }
+       9*:  122:        size_ = 0;
+       9*:  123:    }
+------------------
+_ZN5StackIiE5clearEv:
+    #####:  116:    void clear() noexcept {
+    #####:  117:        while (top_ != nullptr) {
+    #####:  118:            Node* temp = top_;
+    #####:  119:            top_ = top_->next;
+    #####:  120:            delete temp;
+        -:  121:        }
+    #####:  122:        size_ = 0;
+    #####:  123:    }
+------------------
+_ZN5StackI5ValueE5clearEv:
+    #####:  116:    void clear() noexcept {
+    #####:  117:        while (top_ != nullptr) {
+    #####:  118:            Node* temp = top_;
+    #####:  119:            top_ = top_->next;
+    #####:  120:            delete temp;
+        -:  121:        }
+    #####:  122:        size_ = 0;
+    #####:  123:    }
+------------------
+_ZN5StackI5ValueE5clearEv:
+        2:  116:    void clear() noexcept {
+        4:  117:        while (top_ != nullptr) {
+        2:  118:            Node* temp = top_;
+        2:  119:            top_ = top_->next;
+        2:  120:            delete temp;
+        -:  121:        }
+        2:  122:        size_ = 0;
+        2:  123:    }
+------------------
+_ZN5StackIiE5clearEv:
+        7:  116:    void clear() noexcept {
+       15:  117:        while (top_ != nullptr) {
+        8:  118:            Node* temp = top_;
+        8:  119:            top_ = top_->next;
+        8:  120:            delete temp;
+        -:  121:        }
+        7:  122:        size_ = 0;
+        7:  123:    }
+------------------
+        -:  124:
+        4:  125:    vector<T> toVectorBottomToTop() const {
+        4:  126:        vector<T> items;
+        4:  127:        items.reserve(size_);
+        4:  128:        const Node* current = top_;
+       14:  129:        while (current != nullptr) {
+       10:  130:            items.push_back(current->data);
+       10:  131:            current = current->next;
+        -:  132:        }
+        4:  133:        reverse(items.begin(), items.end());
+        4:  134:        return items;
+    =====:  135:    }
+------------------
+_ZNK5StackI5ValueE19toVectorBottomToTopEv:
+        1:  125:    vector<T> toVectorBottomToTop() const {
+        1:  126:        vector<T> items;
+        1:  127:        items.reserve(size_);
+        1:  128:        const Node* current = top_;
+        2:  129:        while (current != nullptr) {
+        1:  130:            items.push_back(current->data);
+        1:  131:            current = current->next;
+        -:  132:        }
+        1:  133:        reverse(items.begin(), items.end());
+        1:  134:        return items;
+    =====:  135:    }
+------------------
+_ZNK5StackIiE19toVectorBottomToTopEv:
+        3:  125:    vector<T> toVectorBottomToTop() const {
+        3:  126:        vector<T> items;
+        3:  127:        items.reserve(size_);
+        3:  128:        const Node* current = top_;
+       12:  129:        while (current != nullptr) {
+        9:  130:            items.push_back(current->data);
+        9:  131:            current = current->next;
+        -:  132:        }
+        3:  133:        reverse(items.begin(), items.end());
+        3:  134:        return items;
+    =====:  135:    }
+------------------
+        -:  136:
+        4:  137:    void print(ostream& os = cout) const {
+        4:  138:        if (top_ == nullptr) {
+       1*:  139:            os << "Stack is empty\n";
+       1*:  140:            return;
+        -:  141:        }
+        3:  142:        const Node* current = top_;
+        3:  143:        size_t idx = 0;
+        9:  144:        while (current != nullptr) {
+        6:  145:            os << idx << " : " << current->data << '\n';
+        6:  146:            current = current->next;
+        6:  147:            ++idx;
+        -:  148:        }
+        -:  149:    }
+------------------
+_ZNK5StackI5ValueE5printERSo:
+        2:  137:    void print(ostream& os = cout) const {
+        2:  138:        if (top_ == nullptr) {
+    #####:  139:            os << "Stack is empty\n";
+    #####:  140:            return;
+        -:  141:        }
+        2:  142:        const Node* current = top_;
+        2:  143:        size_t idx = 0;
+        5:  144:        while (current != nullptr) {
+        3:  145:            os << idx << " : " << current->data << '\n';
+        3:  146:            current = current->next;
+        3:  147:            ++idx;
+        -:  148:        }
+        -:  149:    }
+------------------
+_ZNK5StackIiE5printERSo:
+        2:  137:    void print(ostream& os = cout) const {
+        2:  138:        if (top_ == nullptr) {
+        1:  139:            os << "Stack is empty\n";
+        1:  140:            return;
+        -:  141:        }
+        1:  142:        const Node* current = top_;
+        1:  143:        size_t idx = 0;
+        4:  144:        while (current != nullptr) {
+        3:  145:            os << idx << " : " << current->data << '\n';
+        3:  146:            current = current->next;
+        3:  147:            ++idx;
+        -:  148:        }
+        -:  149:    }
+------------------
+        -:  150:};
