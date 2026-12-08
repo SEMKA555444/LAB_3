@@ -1,0 +1,85 @@
+use crate::io_util::{read_binary_items, read_text_items, write_binary_items, write_text_items};
+
+#[derive(Debug, Clone)]
+pub struct MyStack {
+    data: Vec<String>,
+}
+
+impl MyStack {
+    pub fn new() -> Self {
+        Self { data: Vec::new() }
+    }
+
+    pub fn create(&mut self) {
+        self.data.clear();
+    }
+
+    pub fn push(&mut self, val: String) {
+        self.data.push(val);
+    }
+
+    pub fn pop(&mut self) -> String {
+        self.data.pop().unwrap_or_else(|| String::from("EMPTY"))
+    }
+
+    pub fn peek(&self) -> String {
+        self.data
+            .last()
+            .cloned()
+            .unwrap_or_else(|| String::from("EMPTY"))
+    }
+
+    pub fn empty(&self) -> bool {
+        self.data.is_empty()
+    }
+
+    pub fn get_size(&self) -> usize {
+        self.data.len()
+    }
+
+    pub fn print(&self) {
+        if self.data.is_empty() {
+            println!("[EMPTY STACK]");
+            return;
+        }
+        print!("[ ");
+        for item in &self.data {
+            print!("{item} ");
+        }
+        println!("] <- top");
+    }
+
+    pub fn swap(&mut self, other: &mut Self) {
+        std::mem::swap(&mut self.data, &mut other.data);
+    }
+
+    pub fn save_to_file(&self, file_name: &str) -> bool {
+        write_text_items(file_name, "S", self.data.iter().map(String::as_str))
+    }
+
+    pub fn load_from_file(&mut self, file_name: &str) -> bool {
+        let Some(items) = read_text_items(file_name, "S") else {
+            return false;
+        };
+        self.data = items;
+        true
+    }
+
+    pub fn save_binary(&self, file_name: &str) -> bool {
+        write_binary_items(file_name, b'S', self.data.iter().map(String::as_str))
+    }
+
+    pub fn load_binary(&mut self, file_name: &str) -> bool {
+        let Some(items) = read_binary_items(file_name, b'S') else {
+            return false;
+        };
+        self.data = items;
+        true
+    }
+}
+
+impl Default for MyStack {
+    fn default() -> Self {
+        Self::new()
+    }
+}

@@ -1,0 +1,186 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>array.cpp</title><style>body{font-family:Consolas,monospace;font-size:13px;margin:20px;}.cov{background:#d4f8d4;}.uncov{background:#ffd6d6;}.na{color:#666;}pre{margin:0;padding:1px 6px;}</style></head><body><h2>array.cpp</h2>
+<pre class='na'>        -:    1:#include "array.h"</pre>
+<pre class='na'>        -:    2:#include &lt;cstdint&gt;</pre>
+<pre class='na'>        -:    3:#include &lt;fstream&gt;</pre>
+<pre class='na'>        -:    4:#include &lt;iostream&gt;</pre>
+<pre class='na'>        -:    5:</pre>
+<pre class='na'>        -:    6:using namespace std;</pre>
+<pre class='na'>        -:    7:</pre>
+<pre class='cov'>      107:    8:MyArray::MyArray() : data(nullptr), size(0), capacity(0) {}</pre>
+<pre class='na'>        -:    9:</pre>
+<pre class='cov'>      107:   10:MyArray::~MyArray() {</pre>
+<pre class='cov'>      107:   11:    create();</pre>
+<pre class='cov'>      107:   12:}</pre>
+<pre class='na'>        -:   13:</pre>
+<pre class='cov'>      254:   14:void MyArray::create() {</pre>
+<pre class='cov'>     5854:   15:    delete[] data;</pre>
+<pre class='cov'>      254:   16:    data = nullptr;</pre>
+<pre class='cov'>      254:   17:    size = 0;</pre>
+<pre class='cov'>      254:   18:    capacity = 0;</pre>
+<pre class='cov'>      254:   19:}</pre>
+<pre class='na'>        -:   20:</pre>
+<pre class='cov'>     4147:   21:void MyArray::ensureCapacity(int minCapacity) {</pre>
+<pre class='cov'>     4147:   22:    if (capacity &gt;= minCapacity) {</pre>
+<pre class='cov'>     3705:   23:        return;</pre>
+<pre class='na'>        -:   24:    }</pre>
+<pre class='cov'>      442:   25:    int newCap = (capacity == 0) ? 4 : capacity * 2;</pre>
+<pre class='cov'>      442:   26:    while (newCap &lt; minCapacity) {</pre>
+<pre class='uncov'>    #####:   27:        newCap *= 2;</pre>
+<pre class='na'>        -:   28:    }</pre>
+<pre class='cov'>   11202*:   29:    string* newData = new string[static_cast&lt;size_t&gt;(newCap)];</pre>
+<pre class='cov'>     5602:   30:    for (int i = 0; i &lt; size; ++i) {</pre>
+<pre class='cov'>     5160:   31:        newData[i] = data[i];</pre>
+<pre class='na'>        -:   32:    }</pre>
+<pre class='cov'>     5602:   33:    delete[] data;</pre>
+<pre class='cov'>      442:   34:    data = newData;</pre>
+<pre class='cov'>      442:   35:    capacity = newCap;</pre>
+<pre class='na'>        -:   36:}</pre>
+<pre class='na'>        -:   37:</pre>
+<pre class='cov'>     4145:   38:void MyArray::push_back(const string&amp; value) {</pre>
+<pre class='cov'>     4145:   39:    ensureCapacity(size + 1);</pre>
+<pre class='cov'>     4145:   40:    data[size++] = value;</pre>
+<pre class='cov'>     4145:   41:}</pre>
+<pre class='na'>        -:   42:</pre>
+<pre class='cov'>        4:   43:void MyArray::insert_at(int index, const string&amp; value) {</pre>
+<pre class='cov'>        4:   44:    if (index &lt; 0 || index &gt; size) {</pre>
+<pre class='cov'>        2:   45:        return;</pre>
+<pre class='na'>        -:   46:    }</pre>
+<pre class='cov'>        2:   47:    ensureCapacity(size + 1);</pre>
+<pre class='cov'>       18:   48:    for (int i = size; i &gt; index; --i) {</pre>
+<pre class='cov'>       16:   49:        data[i] = data[i - 1];</pre>
+<pre class='na'>        -:   50:    }</pre>
+<pre class='cov'>        2:   51:    data[index] = value;</pre>
+<pre class='cov'>        2:   52:    ++size;</pre>
+<pre class='na'>        -:   53:}</pre>
+<pre class='na'>        -:   54:</pre>
+<pre class='cov'>        2:   55:void MyArray::remove_at(int index) {</pre>
+<pre class='cov'>        2:   56:    if (index &lt; 0 || index &gt;= size) {</pre>
+<pre class='cov'>        1:   57:        return;</pre>
+<pre class='na'>        -:   58:    }</pre>
+<pre class='cov'>       12:   59:    for (int i = index; i &lt; size - 1; ++i) {</pre>
+<pre class='cov'>       11:   60:        data[i] = data[i + 1];</pre>
+<pre class='na'>        -:   61:    }</pre>
+<pre class='cov'>        1:   62:    --size;</pre>
+<pre class='na'>        -:   63:}</pre>
+<pre class='na'>        -:   64:</pre>
+<pre class='cov'>     4354:   65:string MyArray::get(int index) const {</pre>
+<pre class='cov'>     4354:   66:    if (index &lt; 0 || index &gt;= size) {</pre>
+<pre class='cov'>        4:   67:        return "ERROR: Index out of bounds";</pre>
+<pre class='na'>        -:   68:    }</pre>
+<pre class='cov'>     4352:   69:    return data[index];</pre>
+<pre class='na'>        -:   70:}</pre>
+<pre class='na'>        -:   71:</pre>
+<pre class='cov'>     2323:   72:void MyArray::set(int index, const string&amp; value) {</pre>
+<pre class='cov'>     2323:   73:    if (index &lt; 0 || index &gt;= size) {</pre>
+<pre class='cov'>        1:   74:        return;</pre>
+<pre class='na'>        -:   75:    }</pre>
+<pre class='cov'>     2322:   76:    data[index] = value;</pre>
+<pre class='na'>        -:   77:}</pre>
+<pre class='na'>        -:   78:</pre>
+<pre class='cov'>        6:   79:int MyArray::length() const {</pre>
+<pre class='cov'>        6:   80:    return size;</pre>
+<pre class='na'>        -:   81:}</pre>
+<pre class='na'>        -:   82:</pre>
+<pre class='cov'>        2:   83:void MyArray::print() const {</pre>
+<pre class='cov'>        2:   84:    if (size == 0) {</pre>
+<pre class='cov'>        1:   85:        cout &lt;&lt; "[EMPTY]" &lt;&lt; endl;</pre>
+<pre class='cov'>        1:   86:        return;</pre>
+<pre class='na'>        -:   87:    }</pre>
+<pre class='cov'>        1:   88:    cout &lt;&lt; "[ ";</pre>
+<pre class='cov'>       12:   89:    for (int i = 0; i &lt; size; ++i) {</pre>
+<pre class='cov'>       11:   90:        cout &lt;&lt; data[i] &lt;&lt; " ";</pre>
+<pre class='na'>        -:   91:    }</pre>
+<pre class='cov'>        1:   92:    cout &lt;&lt; "]" &lt;&lt; endl;</pre>
+<pre class='na'>        -:   93:}</pre>
+<pre class='na'>        -:   94:</pre>
+<pre class='cov'>       72:   95:void MyArray::swap(MyArray&amp; other) {</pre>
+<pre class='cov'>       72:   96:    string* tmpData = data;</pre>
+<pre class='cov'>       72:   97:    data = other.data;</pre>
+<pre class='cov'>       72:   98:    other.data = tmpData;</pre>
+<pre class='na'>        -:   99:</pre>
+<pre class='cov'>       72:  100:    int tmpSize = size;</pre>
+<pre class='cov'>       72:  101:    size = other.size;</pre>
+<pre class='cov'>       72:  102:    other.size = tmpSize;</pre>
+<pre class='na'>        -:  103:</pre>
+<pre class='cov'>       72:  104:    int tmpCap = capacity;</pre>
+<pre class='cov'>       72:  105:    capacity = other.capacity;</pre>
+<pre class='cov'>       72:  106:    other.capacity = tmpCap;</pre>
+<pre class='cov'>       72:  107:}</pre>
+<pre class='na'>        -:  108:</pre>
+<pre class='cov'>        1:  109:bool MyArray::saveToFile(const string&amp; fileName) const {</pre>
+<pre class='cov'>        1:  110:    ofstream out(fileName);</pre>
+<pre class='cov'>        1:  111:    if (!out) {</pre>
+<pre class='uncov'>    #####:  112:        return false;</pre>
+<pre class='na'>        -:  113:    }</pre>
+<pre class='cov'>        1:  114:    out &lt;&lt; "A\n";</pre>
+<pre class='cov'>        4:  115:    for (int i = 0; i &lt; size; ++i) {</pre>
+<pre class='cov'>        3:  116:        out &lt;&lt; data[i] &lt;&lt; "\n";</pre>
+<pre class='na'>        -:  117:    }</pre>
+<pre class='cov'>        1:  118:    return out.good();</pre>
+<pre class='cov'>        1:  119:}</pre>
+<pre class='na'>        -:  120:</pre>
+<pre class='cov'>        3:  121:bool MyArray::loadFromFile(const string&amp; fileName) {</pre>
+<pre class='cov'>        3:  122:    ifstream in(fileName);</pre>
+<pre class='cov'>        3:  123:    if (!in) {</pre>
+<pre class='cov'>        1:  124:        return false;</pre>
+<pre class='na'>        -:  125:    }</pre>
+<pre class='cov'>        2:  126:    string type;</pre>
+<pre class='cov'>        2:  127:    if (!getline(in, type) || type != "A") {</pre>
+<pre class='cov'>        1:  128:        return false;</pre>
+<pre class='na'>        -:  129:    }</pre>
+<pre class='cov'>        1:  130:    MyArray loaded;</pre>
+<pre class='cov'>        1:  131:    string line;</pre>
+<pre class='cov'>        4:  132:    while (getline(in, line)) {</pre>
+<pre class='cov'>        3:  133:        loaded.push_back(line);</pre>
+<pre class='na'>        -:  134:    }</pre>
+<pre class='cov'>        1:  135:    swap(loaded);</pre>
+<pre class='cov'>        1:  136:    return true;</pre>
+<pre class='cov'>        3:  137:}</pre>
+<pre class='na'>        -:  138:</pre>
+<pre class='cov'>        1:  139:bool MyArray::saveBinary(const string&amp; fileName) const {</pre>
+<pre class='cov'>        1:  140:    ofstream out(fileName, ios::binary);</pre>
+<pre class='cov'>        1:  141:    if (!out) {</pre>
+<pre class='uncov'>    #####:  142:        return false;</pre>
+<pre class='na'>        -:  143:    }</pre>
+<pre class='cov'>        1:  144:    out.write("A", 1);</pre>
+<pre class='cov'>        1:  145:    uint32_t count = static_cast&lt;uint32_t&gt;(size);</pre>
+<pre class='cov'>        1:  146:    out.write(reinterpret_cast&lt;const char*&gt;(&amp;count), sizeof(count));</pre>
+<pre class='cov'>        4:  147:    for (int i = 0; i &lt; size; ++i) {</pre>
+<pre class='cov'>        3:  148:        uint32_t len = static_cast&lt;uint32_t&gt;(data[i].size());</pre>
+<pre class='cov'>        3:  149:        out.write(reinterpret_cast&lt;const char*&gt;(&amp;len), sizeof(len));</pre>
+<pre class='cov'>        3:  150:        if (len &gt; 0) {</pre>
+<pre class='cov'>        2:  151:            out.write(data[i].data(), static_cast&lt;streamsize&gt;(len));</pre>
+<pre class='na'>        -:  152:        }</pre>
+<pre class='na'>        -:  153:    }</pre>
+<pre class='cov'>        1:  154:    return out.good();</pre>
+<pre class='cov'>        1:  155:}</pre>
+<pre class='na'>        -:  156:</pre>
+<pre class='cov'>        5:  157:bool MyArray::loadBinary(const string&amp; fileName) {</pre>
+<pre class='cov'>        5:  158:    ifstream in(fileName, ios::binary);</pre>
+<pre class='cov'>        5:  159:    if (!in) {</pre>
+<pre class='cov'>        1:  160:        return false;</pre>
+<pre class='na'>        -:  161:    }</pre>
+<pre class='cov'>        4:  162:    char type = 0;</pre>
+<pre class='cov'>        4:  163:    if (!in.read(&amp;type, 1) || type != 'A') {</pre>
+<pre class='cov'>        1:  164:        return false;</pre>
+<pre class='na'>        -:  165:    }</pre>
+<pre class='cov'>        3:  166:    uint32_t count = 0;</pre>
+<pre class='cov'>        3:  167:    if (!in.read(reinterpret_cast&lt;char*&gt;(&amp;count), sizeof(count))) {</pre>
+<pre class='cov'>        1:  168:        return false;</pre>
+<pre class='na'>        -:  169:    }</pre>
+<pre class='cov'>        2:  170:    MyArray loaded;</pre>
+<pre class='cov'>        5:  171:    for (uint32_t i = 0; i &lt; count; ++i) {</pre>
+<pre class='cov'>        4:  172:        uint32_t len = 0;</pre>
+<pre class='cov'>        4:  173:        if (!in.read(reinterpret_cast&lt;char*&gt;(&amp;len), sizeof(len))) {</pre>
+<pre class='cov'>       1*:  174:            return false;</pre>
+<pre class='na'>        -:  175:        }</pre>
+<pre class='cov'>        8:  176:        string item(static_cast&lt;size_t&gt;(len), '\0');</pre>
+<pre class='cov'>        4:  177:        if (len &gt; 0 &amp;&amp; !in.read(&amp;item[0], static_cast&lt;streamsize&gt;(len))) {</pre>
+<pre class='cov'>        1:  178:            return false;</pre>
+<pre class='na'>        -:  179:        }</pre>
+<pre class='cov'>        3:  180:        loaded.push_back(item);</pre>
+<pre class='cov'>        4:  181:    }</pre>
+<pre class='cov'>        1:  182:    swap(loaded);</pre>
+<pre class='cov'>        1:  183:    return true;</pre>
+<pre class='cov'>        5:  184:}</pre>
+</body></html>

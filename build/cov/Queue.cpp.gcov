@@ -1,0 +1,181 @@
+        -:    0:Source:Queue.cpp
+        -:    1:#include "Queue.h"
+        -:    2:#include <cstdint>
+        -:    3:#include <fstream>
+        -:    4:#include <iostream>
+        -:    5:
+        -:    6:using namespace std;
+        -:    7:
+        5:    8:MyQueue::MyQueue() : data(nullptr), head(0), tail(0), size(0), capacity(0) {}
+        -:    9:
+        5:   10:MyQueue::~MyQueue() {
+        5:   11:    create();
+        5:   12:}
+        -:   13:
+        5:   14:void MyQueue::create() {
+       53:   15:    delete[] data;
+        5:   16:    data = nullptr;
+        5:   17:    head = 0;
+        5:   18:    tail = 0;
+        5:   19:    size = 0;
+        5:   20:    capacity = 0;
+        5:   21:}
+        -:   22:
+        9:   23:void MyQueue::resize() {
+        9:   24:    int newCap = (capacity == 0) ? 4 : capacity * 2;
+      93*:   25:    string* newData = new string[static_cast<size_t>(newCap)];
+       45:   26:    for (int i = 0; i < size; ++i) {
+       36:   27:        newData[i] = data[(head + i) % capacity];
+        -:   28:    }
+       45:   29:    delete[] data;
+        9:   30:    data = newData;
+        9:   31:    head = 0;
+        9:   32:    tail = size;
+        9:   33:    capacity = newCap;
+        9:   34:}
+        -:   35:
+       29:   36:void MyQueue::push(const string& val) {
+       29:   37:    if (size >= capacity) {
+        9:   38:        resize();
+        -:   39:    }
+       29:   40:    data[tail] = val;
+       29:   41:    tail = (tail + 1) % capacity;
+       29:   42:    ++size;
+       29:   43:}
+        -:   44:
+        4:   45:string MyQueue::pop() {
+        4:   46:    if (size == 0) {
+        2:   47:        return "EMPTY";
+        -:   48:    }
+        3:   49:    string val = data[head];
+        3:   50:    head = (head + 1) % capacity;
+        3:   51:    --size;
+        3:   52:    return val;
+        3:   53:}
+        -:   54:
+        2:   55:string MyQueue::peek() const {
+        2:   56:    if (size == 0) {
+        2:   57:        return "EMPTY";
+        -:   58:    }
+        1:   59:    return data[head];
+        -:   60:}
+        -:   61:
+        1:   62:bool MyQueue::empty() const {
+        1:   63:    return size == 0;
+        -:   64:}
+        -:   65:
+        2:   66:int MyQueue::getSize() const {
+        2:   67:    return size;
+        -:   68:}
+        -:   69:
+        2:   70:void MyQueue::print() const {
+        2:   71:    if (size == 0) {
+        1:   72:        cout << "[EMPTY QUEUE]" << endl;
+        1:   73:        return;
+        -:   74:    }
+        1:   75:    cout << "front -> [ ";
+       10:   76:    for (int i = 0; i < size; ++i) {
+        9:   77:        cout << data[(head + i) % capacity] << " ";
+        -:   78:    }
+        1:   79:    cout << "]" << endl;
+        -:   80:}
+        -:   81:
+        2:   82:void MyQueue::swap(MyQueue& other) {
+        2:   83:    string* tmpData = data;
+        2:   84:    data = other.data;
+        2:   85:    other.data = tmpData;
+        -:   86:
+        2:   87:    int tmpHead = head;
+        2:   88:    head = other.head;
+        2:   89:    other.head = tmpHead;
+        -:   90:
+        2:   91:    int tmpTail = tail;
+        2:   92:    tail = other.tail;
+        2:   93:    other.tail = tmpTail;
+        -:   94:
+        2:   95:    int tmpSize = size;
+        2:   96:    size = other.size;
+        2:   97:    other.size = tmpSize;
+        -:   98:
+        2:   99:    int tmpCap = capacity;
+        2:  100:    capacity = other.capacity;
+        2:  101:    other.capacity = tmpCap;
+        2:  102:}
+        -:  103:
+        1:  104:bool MyQueue::saveToFile(const string& fileName) const {
+        1:  105:    ofstream out(fileName);
+        1:  106:    if (!out) {
+    #####:  107:        return false;
+        -:  108:    }
+        1:  109:    out << "Q\n";
+       10:  110:    for (int i = 0; i < size; ++i) {
+        9:  111:        out << data[(head + i) % capacity] << "\n";
+        -:  112:    }
+        1:  113:    return out.good();
+        1:  114:}
+        -:  115:
+        2:  116:bool MyQueue::loadFromFile(const string& fileName) {
+        2:  117:    ifstream in(fileName);
+        2:  118:    if (!in) {
+        1:  119:        return false;
+        -:  120:    }
+        1:  121:    string type;
+       1*:  122:    if (!getline(in, type) || type != "Q") {
+    #####:  123:        return false;
+        -:  124:    }
+        1:  125:    MyQueue loaded;
+        1:  126:    string line;
+       10:  127:    while (getline(in, line)) {
+        9:  128:        loaded.push(line);
+        -:  129:    }
+        1:  130:    swap(loaded);
+        1:  131:    return true;
+        2:  132:}
+        -:  133:
+        1:  134:bool MyQueue::saveBinary(const string& fileName) const {
+        1:  135:    ofstream out(fileName, ios::binary);
+        1:  136:    if (!out) {
+    #####:  137:        return false;
+        -:  138:    }
+        1:  139:    out.write("Q", 1);
+        1:  140:    uint32_t count = static_cast<uint32_t>(size);
+        1:  141:    out.write(reinterpret_cast<const char*>(&count), sizeof(count));
+       10:  142:    for (int i = 0; i < size; ++i) {
+        9:  143:        const string& s = data[(head + i) % capacity];
+        9:  144:        uint32_t len = static_cast<uint32_t>(s.size());
+        9:  145:        out.write(reinterpret_cast<const char*>(&len), sizeof(len));
+        9:  146:        if (len > 0) {
+        9:  147:            out.write(s.data(), static_cast<streamsize>(len));
+        -:  148:        }
+        -:  149:    }
+        1:  150:    return out.good();
+        1:  151:}
+        -:  152:
+        2:  153:bool MyQueue::loadBinary(const string& fileName) {
+        2:  154:    ifstream in(fileName, ios::binary);
+        2:  155:    if (!in) {
+        1:  156:        return false;
+        -:  157:    }
+        1:  158:    char type = 0;
+       1*:  159:    if (!in.read(&type, 1) || type != 'Q') {
+    #####:  160:        return false;
+        -:  161:    }
+        1:  162:    uint32_t count = 0;
+        1:  163:    if (!in.read(reinterpret_cast<char*>(&count), sizeof(count))) {
+    #####:  164:        return false;
+        -:  165:    }
+        1:  166:    MyQueue loaded;
+       10:  167:    for (uint32_t i = 0; i < count; ++i) {
+        9:  168:        uint32_t len = 0;
+        9:  169:        if (!in.read(reinterpret_cast<char*>(&len), sizeof(len))) {
+    #####:  170:            return false;
+        -:  171:        }
+       18:  172:        string item(static_cast<size_t>(len), '\0');
+       9*:  173:        if (len > 0 && !in.read(&item[0], static_cast<streamsize>(len))) {
+    #####:  174:            return false;
+        -:  175:        }
+        9:  176:        loaded.push(item);
+        9:  177:    }
+        1:  178:    swap(loaded);
+        1:  179:    return true;
+        2:  180:}

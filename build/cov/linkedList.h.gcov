@@ -1,0 +1,48 @@
+        -:    0:Source:linkedList.h
+        -:    1:#ifndef LINKEDLIST_H
+        -:    2:#define LINKEDLIST_H
+        -:    3:
+        -:    4:#include <string>
+        -:    5:
+        -:    6:using namespace std;
+        -:    7:
+        -:    8:// Singly linked list storing string elements.
+        -:    9:class ForwardList {
+        -:   10:private:
+        -:   11:    struct Node {
+        -:   12:        string value;
+        -:   13:        Node* next;
+       18:   14:        explicit Node(const string& val) : value(val), next(nullptr) {}
+        -:   15:    };
+        -:   16:
+        -:   17:    Node* head;
+        -:   18:
+        -:   19:public:
+        -:   20:    ForwardList();
+        -:   21:    ~ForwardList();
+        -:   22:    ForwardList(const ForwardList&) = delete;
+        -:   23:    ForwardList& operator=(const ForwardList&) = delete;
+        -:   24:
+        -:   25:    void create();
+        -:   26:    void push_front(const string& val);
+        -:   27:    void push_back(const string& val);
+        -:   28:    void insert_after(const string& target, const string& val);
+        -:   29:    void insert_before(const string& target, const string& val);
+        -:   30:    void remove(const string& val);
+        -:   31:    void pop_front();
+        -:   32:    void pop_back();
+        -:   33:    void remove_after(const string& target);
+        -:   34:    void remove_before(const string& target);
+        -:   35:    bool find(const string& val) const;
+        -:   36:    void print() const;
+        -:   37:    string get_first() const;
+        -:   38:    string get_last() const;
+        -:   39:    void swap(ForwardList& other);
+        -:   40:
+        -:   41:    bool saveToFile(const string& fileName) const;
+        -:   42:    bool loadFromFile(const string& fileName);
+        -:   43:    bool saveBinary(const string& fileName) const;
+        -:   44:    bool loadBinary(const string& fileName);
+        -:   45:};
+        -:   46:
+        -:   47:#endif

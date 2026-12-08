@@ -1,0 +1,182 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>Queue.cpp</title><style>body{font-family:Consolas,monospace;font-size:13px;margin:20px;}.cov{background:#d4f8d4;}.uncov{background:#ffd6d6;}.na{color:#666;}pre{margin:0;padding:1px 6px;}</style></head><body><h2>Queue.cpp</h2>
+<pre class='na'>        -:    1:#include "Queue.h"</pre>
+<pre class='na'>        -:    2:#include &lt;cstdint&gt;</pre>
+<pre class='na'>        -:    3:#include &lt;fstream&gt;</pre>
+<pre class='na'>        -:    4:#include &lt;iostream&gt;</pre>
+<pre class='na'>        -:    5:</pre>
+<pre class='na'>        -:    6:using namespace std;</pre>
+<pre class='na'>        -:    7:</pre>
+<pre class='cov'>        5:    8:MyQueue::MyQueue() : data(nullptr), head(0), tail(0), size(0), capacity(0) {}</pre>
+<pre class='na'>        -:    9:</pre>
+<pre class='cov'>        5:   10:MyQueue::~MyQueue() {</pre>
+<pre class='cov'>        5:   11:    create();</pre>
+<pre class='cov'>        5:   12:}</pre>
+<pre class='na'>        -:   13:</pre>
+<pre class='cov'>        5:   14:void MyQueue::create() {</pre>
+<pre class='cov'>       53:   15:    delete[] data;</pre>
+<pre class='cov'>        5:   16:    data = nullptr;</pre>
+<pre class='cov'>        5:   17:    head = 0;</pre>
+<pre class='cov'>        5:   18:    tail = 0;</pre>
+<pre class='cov'>        5:   19:    size = 0;</pre>
+<pre class='cov'>        5:   20:    capacity = 0;</pre>
+<pre class='cov'>        5:   21:}</pre>
+<pre class='na'>        -:   22:</pre>
+<pre class='cov'>        9:   23:void MyQueue::resize() {</pre>
+<pre class='cov'>        9:   24:    int newCap = (capacity == 0) ? 4 : capacity * 2;</pre>
+<pre class='cov'>      93*:   25:    string* newData = new string[static_cast&lt;size_t&gt;(newCap)];</pre>
+<pre class='cov'>       45:   26:    for (int i = 0; i &lt; size; ++i) {</pre>
+<pre class='cov'>       36:   27:        newData[i] = data[(head + i) % capacity];</pre>
+<pre class='na'>        -:   28:    }</pre>
+<pre class='cov'>       45:   29:    delete[] data;</pre>
+<pre class='cov'>        9:   30:    data = newData;</pre>
+<pre class='cov'>        9:   31:    head = 0;</pre>
+<pre class='cov'>        9:   32:    tail = size;</pre>
+<pre class='cov'>        9:   33:    capacity = newCap;</pre>
+<pre class='cov'>        9:   34:}</pre>
+<pre class='na'>        -:   35:</pre>
+<pre class='cov'>       29:   36:void MyQueue::push(const string&amp; val) {</pre>
+<pre class='cov'>       29:   37:    if (size &gt;= capacity) {</pre>
+<pre class='cov'>        9:   38:        resize();</pre>
+<pre class='na'>        -:   39:    }</pre>
+<pre class='cov'>       29:   40:    data[tail] = val;</pre>
+<pre class='cov'>       29:   41:    tail = (tail + 1) % capacity;</pre>
+<pre class='cov'>       29:   42:    ++size;</pre>
+<pre class='cov'>       29:   43:}</pre>
+<pre class='na'>        -:   44:</pre>
+<pre class='cov'>        4:   45:string MyQueue::pop() {</pre>
+<pre class='cov'>        4:   46:    if (size == 0) {</pre>
+<pre class='cov'>        2:   47:        return "EMPTY";</pre>
+<pre class='na'>        -:   48:    }</pre>
+<pre class='cov'>        3:   49:    string val = data[head];</pre>
+<pre class='cov'>        3:   50:    head = (head + 1) % capacity;</pre>
+<pre class='cov'>        3:   51:    --size;</pre>
+<pre class='cov'>        3:   52:    return val;</pre>
+<pre class='cov'>        3:   53:}</pre>
+<pre class='na'>        -:   54:</pre>
+<pre class='cov'>        2:   55:string MyQueue::peek() const {</pre>
+<pre class='cov'>        2:   56:    if (size == 0) {</pre>
+<pre class='cov'>        2:   57:        return "EMPTY";</pre>
+<pre class='na'>        -:   58:    }</pre>
+<pre class='cov'>        1:   59:    return data[head];</pre>
+<pre class='na'>        -:   60:}</pre>
+<pre class='na'>        -:   61:</pre>
+<pre class='cov'>        1:   62:bool MyQueue::empty() const {</pre>
+<pre class='cov'>        1:   63:    return size == 0;</pre>
+<pre class='na'>        -:   64:}</pre>
+<pre class='na'>        -:   65:</pre>
+<pre class='cov'>        2:   66:int MyQueue::getSize() const {</pre>
+<pre class='cov'>        2:   67:    return size;</pre>
+<pre class='na'>        -:   68:}</pre>
+<pre class='na'>        -:   69:</pre>
+<pre class='cov'>        2:   70:void MyQueue::print() const {</pre>
+<pre class='cov'>        2:   71:    if (size == 0) {</pre>
+<pre class='cov'>        1:   72:        cout &lt;&lt; "[EMPTY QUEUE]" &lt;&lt; endl;</pre>
+<pre class='cov'>        1:   73:        return;</pre>
+<pre class='na'>        -:   74:    }</pre>
+<pre class='cov'>        1:   75:    cout &lt;&lt; "front -&gt; [ ";</pre>
+<pre class='cov'>       10:   76:    for (int i = 0; i &lt; size; ++i) {</pre>
+<pre class='cov'>        9:   77:        cout &lt;&lt; data[(head + i) % capacity] &lt;&lt; " ";</pre>
+<pre class='na'>        -:   78:    }</pre>
+<pre class='cov'>        1:   79:    cout &lt;&lt; "]" &lt;&lt; endl;</pre>
+<pre class='na'>        -:   80:}</pre>
+<pre class='na'>        -:   81:</pre>
+<pre class='cov'>        2:   82:void MyQueue::swap(MyQueue&amp; other) {</pre>
+<pre class='cov'>        2:   83:    string* tmpData = data;</pre>
+<pre class='cov'>        2:   84:    data = other.data;</pre>
+<pre class='cov'>        2:   85:    other.data = tmpData;</pre>
+<pre class='na'>        -:   86:</pre>
+<pre class='cov'>        2:   87:    int tmpHead = head;</pre>
+<pre class='cov'>        2:   88:    head = other.head;</pre>
+<pre class='cov'>        2:   89:    other.head = tmpHead;</pre>
+<pre class='na'>        -:   90:</pre>
+<pre class='cov'>        2:   91:    int tmpTail = tail;</pre>
+<pre class='cov'>        2:   92:    tail = other.tail;</pre>
+<pre class='cov'>        2:   93:    other.tail = tmpTail;</pre>
+<pre class='na'>        -:   94:</pre>
+<pre class='cov'>        2:   95:    int tmpSize = size;</pre>
+<pre class='cov'>        2:   96:    size = other.size;</pre>
+<pre class='cov'>        2:   97:    other.size = tmpSize;</pre>
+<pre class='na'>        -:   98:</pre>
+<pre class='cov'>        2:   99:    int tmpCap = capacity;</pre>
+<pre class='cov'>        2:  100:    capacity = other.capacity;</pre>
+<pre class='cov'>        2:  101:    other.capacity = tmpCap;</pre>
+<pre class='cov'>        2:  102:}</pre>
+<pre class='na'>        -:  103:</pre>
+<pre class='cov'>        1:  104:bool MyQueue::saveToFile(const string&amp; fileName) const {</pre>
+<pre class='cov'>        1:  105:    ofstream out(fileName);</pre>
+<pre class='cov'>        1:  106:    if (!out) {</pre>
+<pre class='uncov'>    #####:  107:        return false;</pre>
+<pre class='na'>        -:  108:    }</pre>
+<pre class='cov'>        1:  109:    out &lt;&lt; "Q\n";</pre>
+<pre class='cov'>       10:  110:    for (int i = 0; i &lt; size; ++i) {</pre>
+<pre class='cov'>        9:  111:        out &lt;&lt; data[(head + i) % capacity] &lt;&lt; "\n";</pre>
+<pre class='na'>        -:  112:    }</pre>
+<pre class='cov'>        1:  113:    return out.good();</pre>
+<pre class='cov'>        1:  114:}</pre>
+<pre class='na'>        -:  115:</pre>
+<pre class='cov'>        2:  116:bool MyQueue::loadFromFile(const string&amp; fileName) {</pre>
+<pre class='cov'>        2:  117:    ifstream in(fileName);</pre>
+<pre class='cov'>        2:  118:    if (!in) {</pre>
+<pre class='cov'>        1:  119:        return false;</pre>
+<pre class='na'>        -:  120:    }</pre>
+<pre class='cov'>        1:  121:    string type;</pre>
+<pre class='cov'>       1*:  122:    if (!getline(in, type) || type != "Q") {</pre>
+<pre class='uncov'>    #####:  123:        return false;</pre>
+<pre class='na'>        -:  124:    }</pre>
+<pre class='cov'>        1:  125:    MyQueue loaded;</pre>
+<pre class='cov'>        1:  126:    string line;</pre>
+<pre class='cov'>       10:  127:    while (getline(in, line)) {</pre>
+<pre class='cov'>        9:  128:        loaded.push(line);</pre>
+<pre class='na'>        -:  129:    }</pre>
+<pre class='cov'>        1:  130:    swap(loaded);</pre>
+<pre class='cov'>        1:  131:    return true;</pre>
+<pre class='cov'>        2:  132:}</pre>
+<pre class='na'>        -:  133:</pre>
+<pre class='cov'>        1:  134:bool MyQueue::saveBinary(const string&amp; fileName) const {</pre>
+<pre class='cov'>        1:  135:    ofstream out(fileName, ios::binary);</pre>
+<pre class='cov'>        1:  136:    if (!out) {</pre>
+<pre class='uncov'>    #####:  137:        return false;</pre>
+<pre class='na'>        -:  138:    }</pre>
+<pre class='cov'>        1:  139:    out.write("Q", 1);</pre>
+<pre class='cov'>        1:  140:    uint32_t count = static_cast&lt;uint32_t&gt;(size);</pre>
+<pre class='cov'>        1:  141:    out.write(reinterpret_cast&lt;const char*&gt;(&amp;count), sizeof(count));</pre>
+<pre class='cov'>       10:  142:    for (int i = 0; i &lt; size; ++i) {</pre>
+<pre class='cov'>        9:  143:        const string&amp; s = data[(head + i) % capacity];</pre>
+<pre class='cov'>        9:  144:        uint32_t len = static_cast&lt;uint32_t&gt;(s.size());</pre>
+<pre class='cov'>        9:  145:        out.write(reinterpret_cast&lt;const char*&gt;(&amp;len), sizeof(len));</pre>
+<pre class='cov'>        9:  146:        if (len &gt; 0) {</pre>
+<pre class='cov'>        9:  147:            out.write(s.data(), static_cast&lt;streamsize&gt;(len));</pre>
+<pre class='na'>        -:  148:        }</pre>
+<pre class='na'>        -:  149:    }</pre>
+<pre class='cov'>        1:  150:    return out.good();</pre>
+<pre class='cov'>        1:  151:}</pre>
+<pre class='na'>        -:  152:</pre>
+<pre class='cov'>        2:  153:bool MyQueue::loadBinary(const string&amp; fileName) {</pre>
+<pre class='cov'>        2:  154:    ifstream in(fileName, ios::binary);</pre>
+<pre class='cov'>        2:  155:    if (!in) {</pre>
+<pre class='cov'>        1:  156:        return false;</pre>
+<pre class='na'>        -:  157:    }</pre>
+<pre class='cov'>        1:  158:    char type = 0;</pre>
+<pre class='cov'>       1*:  159:    if (!in.read(&amp;type, 1) || type != 'Q') {</pre>
+<pre class='uncov'>    #####:  160:        return false;</pre>
+<pre class='na'>        -:  161:    }</pre>
+<pre class='cov'>        1:  162:    uint32_t count = 0;</pre>
+<pre class='cov'>        1:  163:    if (!in.read(reinterpret_cast&lt;char*&gt;(&amp;count), sizeof(count))) {</pre>
+<pre class='uncov'>    #####:  164:        return false;</pre>
+<pre class='na'>        -:  165:    }</pre>
+<pre class='cov'>        1:  166:    MyQueue loaded;</pre>
+<pre class='cov'>       10:  167:    for (uint32_t i = 0; i &lt; count; ++i) {</pre>
+<pre class='cov'>        9:  168:        uint32_t len = 0;</pre>
+<pre class='cov'>        9:  169:        if (!in.read(reinterpret_cast&lt;char*&gt;(&amp;len), sizeof(len))) {</pre>
+<pre class='uncov'>    #####:  170:            return false;</pre>
+<pre class='na'>        -:  171:        }</pre>
+<pre class='cov'>       18:  172:        string item(static_cast&lt;size_t&gt;(len), '\0');</pre>
+<pre class='cov'>       9*:  173:        if (len &gt; 0 &amp;&amp; !in.read(&amp;item[0], static_cast&lt;streamsize&gt;(len))) {</pre>
+<pre class='uncov'>    #####:  174:            return false;</pre>
+<pre class='na'>        -:  175:        }</pre>
+<pre class='cov'>        9:  176:        loaded.push(item);</pre>
+<pre class='cov'>        9:  177:    }</pre>
+<pre class='cov'>        1:  178:    swap(loaded);</pre>
+<pre class='cov'>        1:  179:    return true;</pre>
+<pre class='cov'>        2:  180:}</pre>
+</body></html>

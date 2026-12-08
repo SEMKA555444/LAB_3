@@ -1,0 +1,291 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>doublyList.cpp</title><style>body{font-family:Consolas,monospace;font-size:13px;margin:20px;}.cov{background:#d4f8d4;}.uncov{background:#ffd6d6;}.na{color:#666;}pre{margin:0;padding:1px 6px;}</style></head><body><h2>doublyList.cpp</h2>
+<pre class='na'>        -:    1:#include "doublyList.h"</pre>
+<pre class='na'>        -:    2:#include &lt;cstdint&gt;</pre>
+<pre class='na'>        -:    3:#include &lt;fstream&gt;</pre>
+<pre class='na'>        -:    4:#include &lt;iostream&gt;</pre>
+<pre class='na'>        -:    5:</pre>
+<pre class='na'>        -:    6:using namespace std;</pre>
+<pre class='na'>        -:    7:</pre>
+<pre class='cov'>        6:    8:DoubleList::DoubleList() : head(nullptr), tail(nullptr) {}</pre>
+<pre class='na'>        -:    9:</pre>
+<pre class='cov'>        6:   10:DoubleList::~DoubleList() {</pre>
+<pre class='cov'>        6:   11:    create();</pre>
+<pre class='cov'>        6:   12:}</pre>
+<pre class='na'>        -:   13:</pre>
+<pre class='cov'>        6:   14:void DoubleList::create() {</pre>
+<pre class='cov'>       18:   15:    while (head) {</pre>
+<pre class='cov'>        6:   16:        Node* tmp = head;</pre>
+<pre class='cov'>        6:   17:        head = head-&gt;next;</pre>
+<pre class='cov'>        6:   18:        delete tmp;</pre>
+<pre class='na'>        -:   19:    }</pre>
+<pre class='cov'>        6:   20:    tail = nullptr;</pre>
+<pre class='cov'>        6:   21:}</pre>
+<pre class='na'>        -:   22:</pre>
+<pre class='cov'>        1:   23:void DoubleList::push_front(const string&amp; val) {</pre>
+<pre class='cov'>       1*:   24:    Node* newNode = new Node(val);</pre>
+<pre class='cov'>        1:   25:    if (!head) {</pre>
+<pre class='uncov'>    #####:   26:        head = tail = newNode;</pre>
+<pre class='uncov'>    #####:   27:        return;</pre>
+<pre class='na'>        -:   28:    }</pre>
+<pre class='cov'>        1:   29:    newNode-&gt;next = head;</pre>
+<pre class='cov'>        1:   30:    head-&gt;prev = newNode;</pre>
+<pre class='cov'>        1:   31:    head = newNode;</pre>
+<pre class='na'>        -:   32:}</pre>
+<pre class='na'>        -:   33:</pre>
+<pre class='cov'>        9:   34:void DoubleList::push_back(const string&amp; val) {</pre>
+<pre class='cov'>       9*:   35:    Node* newNode = new Node(val);</pre>
+<pre class='cov'>        9:   36:    if (!tail) {</pre>
+<pre class='cov'>        5:   37:        head = tail = newNode;</pre>
+<pre class='cov'>        5:   38:        return;</pre>
+<pre class='na'>        -:   39:    }</pre>
+<pre class='cov'>        4:   40:    newNode-&gt;prev = tail;</pre>
+<pre class='cov'>        4:   41:    tail-&gt;next = newNode;</pre>
+<pre class='cov'>        4:   42:    tail = newNode;</pre>
+<pre class='na'>        -:   43:}</pre>
+<pre class='na'>        -:   44:</pre>
+<pre class='cov'>        2:   45:void DoubleList::insert_after(const string&amp; target, const string&amp; val) {</pre>
+<pre class='cov'>        2:   46:    Node* cur = head;</pre>
+<pre class='cov'>        6:   47:    while (cur &amp;&amp; cur-&gt;value != target) {</pre>
+<pre class='cov'>        4:   48:        cur = cur-&gt;next;</pre>
+<pre class='na'>        -:   49:    }</pre>
+<pre class='cov'>        2:   50:    if (!cur) {</pre>
+<pre class='cov'>        1:   51:        return;</pre>
+<pre class='na'>        -:   52:    }</pre>
+<pre class='cov'>       1*:   53:    Node* newNode = new Node(val);</pre>
+<pre class='cov'>        1:   54:    newNode-&gt;next = cur-&gt;next;</pre>
+<pre class='cov'>        1:   55:    newNode-&gt;prev = cur;</pre>
+<pre class='cov'>        1:   56:    if (cur-&gt;next) {</pre>
+<pre class='uncov'>    #####:   57:        cur-&gt;next-&gt;prev = newNode;</pre>
+<pre class='na'>        -:   58:    } else {</pre>
+<pre class='cov'>        1:   59:        tail = newNode;</pre>
+<pre class='na'>        -:   60:    }</pre>
+<pre class='cov'>        1:   61:    cur-&gt;next = newNode;</pre>
+<pre class='na'>        -:   62:}</pre>
+<pre class='na'>        -:   63:</pre>
+<pre class='cov'>        3:   64:void DoubleList::insert_before(const string&amp; target, const string&amp; val) {</pre>
+<pre class='cov'>        3:   65:    Node* cur = head;</pre>
+<pre class='cov'>       11:   66:    while (cur &amp;&amp; cur-&gt;value != target) {</pre>
+<pre class='cov'>        8:   67:        cur = cur-&gt;next;</pre>
+<pre class='na'>        -:   68:    }</pre>
+<pre class='cov'>        3:   69:    if (!cur) {</pre>
+<pre class='cov'>        1:   70:        return;</pre>
+<pre class='na'>        -:   71:    }</pre>
+<pre class='cov'>       2*:   72:    Node* newNode = new Node(val);</pre>
+<pre class='cov'>        2:   73:    newNode-&gt;prev = cur-&gt;prev;</pre>
+<pre class='cov'>        2:   74:    newNode-&gt;next = cur;</pre>
+<pre class='cov'>        2:   75:    if (cur-&gt;prev) {</pre>
+<pre class='cov'>        1:   76:        cur-&gt;prev-&gt;next = newNode;</pre>
+<pre class='na'>        -:   77:    } else {</pre>
+<pre class='cov'>        1:   78:        head = newNode;</pre>
+<pre class='na'>        -:   79:    }</pre>
+<pre class='cov'>        2:   80:    cur-&gt;prev = newNode;</pre>
+<pre class='na'>        -:   81:}</pre>
+<pre class='na'>        -:   82:</pre>
+<pre class='cov'>        3:   83:void DoubleList::remove(const string&amp; val) {</pre>
+<pre class='cov'>        3:   84:    Node* cur = head;</pre>
+<pre class='cov'>        6:   85:    while (cur) {</pre>
+<pre class='cov'>        3:   86:        if (cur-&gt;value == val) {</pre>
+<pre class='uncov'>    #####:   87:            if (cur-&gt;prev) {</pre>
+<pre class='uncov'>    #####:   88:                cur-&gt;prev-&gt;next = cur-&gt;next;</pre>
+<pre class='na'>        -:   89:            } else {</pre>
+<pre class='uncov'>    #####:   90:                head = cur-&gt;next;</pre>
+<pre class='na'>        -:   91:            }</pre>
+<pre class='uncov'>    #####:   92:            if (cur-&gt;next) {</pre>
+<pre class='uncov'>    #####:   93:                cur-&gt;next-&gt;prev = cur-&gt;prev;</pre>
+<pre class='na'>        -:   94:            } else {</pre>
+<pre class='uncov'>    #####:   95:                tail = cur-&gt;prev;</pre>
+<pre class='na'>        -:   96:            }</pre>
+<pre class='uncov'>    #####:   97:            delete cur;</pre>
+<pre class='uncov'>    #####:   98:            return;</pre>
+<pre class='na'>        -:   99:        }</pre>
+<pre class='cov'>        3:  100:        cur = cur-&gt;next;</pre>
+<pre class='na'>        -:  101:    }</pre>
+<pre class='na'>        -:  102:}</pre>
+<pre class='na'>        -:  103:</pre>
+<pre class='cov'>        3:  104:void DoubleList::pop_front() {</pre>
+<pre class='cov'>        3:  105:    if (!head) {</pre>
+<pre class='cov'>        1:  106:        return;</pre>
+<pre class='na'>        -:  107:    }</pre>
+<pre class='cov'>        2:  108:    Node* tmp = head;</pre>
+<pre class='cov'>        2:  109:    head = head-&gt;next;</pre>
+<pre class='cov'>        2:  110:    if (head) {</pre>
+<pre class='cov'>        1:  111:        head-&gt;prev = nullptr;</pre>
+<pre class='na'>        -:  112:    } else {</pre>
+<pre class='cov'>        1:  113:        tail = nullptr;</pre>
+<pre class='na'>        -:  114:    }</pre>
+<pre class='cov'>        2:  115:    delete tmp;</pre>
+<pre class='na'>        -:  116:}</pre>
+<pre class='na'>        -:  117:</pre>
+<pre class='cov'>        3:  118:void DoubleList::pop_back() {</pre>
+<pre class='cov'>        3:  119:    if (!tail) {</pre>
+<pre class='cov'>        2:  120:        return;</pre>
+<pre class='na'>        -:  121:    }</pre>
+<pre class='cov'>        1:  122:    Node* tmp = tail;</pre>
+<pre class='cov'>        1:  123:    tail = tail-&gt;prev;</pre>
+<pre class='cov'>        1:  124:    if (tail) {</pre>
+<pre class='uncov'>    #####:  125:        tail-&gt;next = nullptr;</pre>
+<pre class='na'>        -:  126:    } else {</pre>
+<pre class='cov'>        1:  127:        head = nullptr;</pre>
+<pre class='na'>        -:  128:    }</pre>
+<pre class='cov'>        1:  129:    delete tmp;</pre>
+<pre class='na'>        -:  130:}</pre>
+<pre class='na'>        -:  131:</pre>
+<pre class='cov'>        2:  132:void DoubleList::remove_after(const string&amp; target) {</pre>
+<pre class='cov'>        2:  133:    Node* cur = head;</pre>
+<pre class='cov'>        6:  134:    while (cur &amp;&amp; cur-&gt;value != target) {</pre>
+<pre class='cov'>        4:  135:        cur = cur-&gt;next;</pre>
+<pre class='na'>        -:  136:    }</pre>
+<pre class='cov'>        2:  137:    if (cur &amp;&amp; cur-&gt;next) {</pre>
+<pre class='cov'>        2:  138:        Node* tmp = cur-&gt;next;</pre>
+<pre class='cov'>        2:  139:        cur-&gt;next = tmp-&gt;next;</pre>
+<pre class='cov'>        2:  140:        if (tmp-&gt;next) {</pre>
+<pre class='cov'>        1:  141:            tmp-&gt;next-&gt;prev = cur;</pre>
+<pre class='na'>        -:  142:        } else {</pre>
+<pre class='cov'>        1:  143:            tail = cur;</pre>
+<pre class='na'>        -:  144:        }</pre>
+<pre class='cov'>        2:  145:        delete tmp;</pre>
+<pre class='na'>        -:  146:    }</pre>
+<pre class='cov'>        2:  147:}</pre>
+<pre class='na'>        -:  148:</pre>
+<pre class='cov'>        2:  149:void DoubleList::remove_before(const string&amp; target) {</pre>
+<pre class='cov'>        2:  150:    Node* cur = head;</pre>
+<pre class='cov'>        4:  151:    while (cur &amp;&amp; cur-&gt;value != target) {</pre>
+<pre class='cov'>        2:  152:        cur = cur-&gt;next;</pre>
+<pre class='na'>        -:  153:    }</pre>
+<pre class='cov'>        2:  154:    if (cur &amp;&amp; cur-&gt;prev) {</pre>
+<pre class='cov'>        2:  155:        Node* tmp = cur-&gt;prev;</pre>
+<pre class='cov'>        2:  156:        cur-&gt;prev = tmp-&gt;prev;</pre>
+<pre class='cov'>        2:  157:        if (tmp-&gt;prev) {</pre>
+<pre class='uncov'>    #####:  158:            tmp-&gt;prev-&gt;next = cur;</pre>
+<pre class='na'>        -:  159:        } else {</pre>
+<pre class='cov'>        2:  160:            head = cur;</pre>
+<pre class='na'>        -:  161:        }</pre>
+<pre class='cov'>        2:  162:        delete tmp;</pre>
+<pre class='na'>        -:  163:    }</pre>
+<pre class='cov'>        2:  164:}</pre>
+<pre class='na'>        -:  165:</pre>
+<pre class='cov'>        2:  166:bool DoubleList::find(const string&amp; val) const {</pre>
+<pre class='cov'>        2:  167:    Node* cur = head;</pre>
+<pre class='cov'>        2:  168:    while (cur) {</pre>
+<pre class='cov'>        1:  169:        if (cur-&gt;value == val) {</pre>
+<pre class='cov'>        1:  170:            return true;</pre>
+<pre class='na'>        -:  171:        }</pre>
+<pre class='uncov'>    #####:  172:        cur = cur-&gt;next;</pre>
+<pre class='na'>        -:  173:    }</pre>
+<pre class='cov'>        1:  174:    return false;</pre>
+<pre class='na'>        -:  175:}</pre>
+<pre class='na'>        -:  176:</pre>
+<pre class='cov'>        2:  177:void DoubleList::print() const {</pre>
+<pre class='cov'>        2:  178:    if (!head) {</pre>
+<pre class='cov'>        1:  179:        cout &lt;&lt; "-&gt; EMPTY" &lt;&lt; endl;</pre>
+<pre class='cov'>        1:  180:        return;</pre>
+<pre class='na'>        -:  181:    }</pre>
+<pre class='cov'>        1:  182:    cout &lt;&lt; "-&gt; ";</pre>
+<pre class='cov'>        1:  183:    Node* cur = head;</pre>
+<pre class='cov'>        3:  184:    while (cur) {</pre>
+<pre class='cov'>        2:  185:        cout &lt;&lt; cur-&gt;value &lt;&lt; " ";</pre>
+<pre class='cov'>        2:  186:        cur = cur-&gt;next;</pre>
+<pre class='na'>        -:  187:    }</pre>
+<pre class='cov'>        1:  188:    cout &lt;&lt; endl;</pre>
+<pre class='na'>        -:  189:}</pre>
+<pre class='na'>        -:  190:</pre>
+<pre class='cov'>        3:  191:string DoubleList::get_first() const {</pre>
+<pre class='cov'>        8:  192:    return head ? head-&gt;value : "EMPTY";</pre>
+<pre class='na'>        -:  193:}</pre>
+<pre class='na'>        -:  194:</pre>
+<pre class='cov'>        3:  195:string DoubleList::get_last() const {</pre>
+<pre class='cov'>        8:  196:    return tail ? tail-&gt;value : "EMPTY";</pre>
+<pre class='na'>        -:  197:}</pre>
+<pre class='na'>        -:  198:</pre>
+<pre class='cov'>        2:  199:void DoubleList::swap(DoubleList&amp; other) {</pre>
+<pre class='cov'>        2:  200:    Node* tmpHead = head;</pre>
+<pre class='cov'>        2:  201:    head = other.head;</pre>
+<pre class='cov'>        2:  202:    other.head = tmpHead;</pre>
+<pre class='na'>        -:  203:</pre>
+<pre class='cov'>        2:  204:    Node* tmpTail = tail;</pre>
+<pre class='cov'>        2:  205:    tail = other.tail;</pre>
+<pre class='cov'>        2:  206:    other.tail = tmpTail;</pre>
+<pre class='cov'>        2:  207:}</pre>
+<pre class='na'>        -:  208:</pre>
+<pre class='cov'>        1:  209:bool DoubleList::saveToFile(const string&amp; fileName) const {</pre>
+<pre class='cov'>        1:  210:    ofstream out(fileName);</pre>
+<pre class='cov'>        1:  211:    if (!out) {</pre>
+<pre class='uncov'>    #####:  212:        return false;</pre>
+<pre class='na'>        -:  213:    }</pre>
+<pre class='cov'>        1:  214:    out &lt;&lt; "D\n";</pre>
+<pre class='cov'>        1:  215:    Node* cur = head;</pre>
+<pre class='cov'>        3:  216:    while (cur) {</pre>
+<pre class='cov'>        2:  217:        out &lt;&lt; cur-&gt;value &lt;&lt; "\n";</pre>
+<pre class='cov'>        2:  218:        cur = cur-&gt;next;</pre>
+<pre class='na'>        -:  219:    }</pre>
+<pre class='cov'>        1:  220:    return out.good();</pre>
+<pre class='cov'>        1:  221:}</pre>
+<pre class='na'>        -:  222:</pre>
+<pre class='cov'>        3:  223:bool DoubleList::loadFromFile(const string&amp; fileName) {</pre>
+<pre class='cov'>        3:  224:    ifstream in(fileName);</pre>
+<pre class='cov'>        3:  225:    if (!in) {</pre>
+<pre class='cov'>        1:  226:        return false;</pre>
+<pre class='na'>        -:  227:    }</pre>
+<pre class='cov'>        2:  228:    string type;</pre>
+<pre class='cov'>        2:  229:    if (!getline(in, type) || type != "D") {</pre>
+<pre class='cov'>        1:  230:        return false;</pre>
+<pre class='na'>        -:  231:    }</pre>
+<pre class='cov'>        1:  232:    DoubleList loaded;</pre>
+<pre class='cov'>        1:  233:    string line;</pre>
+<pre class='cov'>        3:  234:    while (getline(in, line)) {</pre>
+<pre class='cov'>        2:  235:        loaded.push_back(line);</pre>
+<pre class='na'>        -:  236:    }</pre>
+<pre class='cov'>        1:  237:    swap(loaded);</pre>
+<pre class='cov'>        1:  238:    return true;</pre>
+<pre class='cov'>        3:  239:}</pre>
+<pre class='na'>        -:  240:</pre>
+<pre class='cov'>        1:  241:bool DoubleList::saveBinary(const string&amp; fileName) const {</pre>
+<pre class='cov'>        1:  242:    ofstream out(fileName, ios::binary);</pre>
+<pre class='cov'>        1:  243:    if (!out) {</pre>
+<pre class='uncov'>    #####:  244:        return false;</pre>
+<pre class='na'>        -:  245:    }</pre>
+<pre class='cov'>        1:  246:    out.write("D", 1);</pre>
+<pre class='cov'>        1:  247:    uint32_t count = 0;</pre>
+<pre class='cov'>        3:  248:    for (Node* cur = head; cur; cur = cur-&gt;next) {</pre>
+<pre class='cov'>        2:  249:        ++count;</pre>
+<pre class='na'>        -:  250:    }</pre>
+<pre class='cov'>        1:  251:    out.write(reinterpret_cast&lt;const char*&gt;(&amp;count), sizeof(count));</pre>
+<pre class='cov'>        3:  252:    for (Node* cur = head; cur; cur = cur-&gt;next) {</pre>
+<pre class='cov'>        2:  253:        uint32_t len = static_cast&lt;uint32_t&gt;(cur-&gt;value.size());</pre>
+<pre class='cov'>        2:  254:        out.write(reinterpret_cast&lt;const char*&gt;(&amp;len), sizeof(len));</pre>
+<pre class='cov'>        2:  255:        if (len &gt; 0) {</pre>
+<pre class='cov'>        2:  256:            out.write(cur-&gt;value.data(), static_cast&lt;streamsize&gt;(len));</pre>
+<pre class='na'>        -:  257:        }</pre>
+<pre class='na'>        -:  258:    }</pre>
+<pre class='cov'>        1:  259:    return out.good();</pre>
+<pre class='cov'>        1:  260:}</pre>
+<pre class='na'>        -:  261:</pre>
+<pre class='cov'>        4:  262:bool DoubleList::loadBinary(const string&amp; fileName) {</pre>
+<pre class='cov'>        4:  263:    ifstream in(fileName, ios::binary);</pre>
+<pre class='cov'>        4:  264:    if (!in) {</pre>
+<pre class='cov'>        1:  265:        return false;</pre>
+<pre class='na'>        -:  266:    }</pre>
+<pre class='cov'>        3:  267:    char type = 0;</pre>
+<pre class='cov'>        3:  268:    if (!in.read(&amp;type, 1) || type != 'D') {</pre>
+<pre class='cov'>        1:  269:        return false;</pre>
+<pre class='na'>        -:  270:    }</pre>
+<pre class='cov'>        2:  271:    uint32_t count = 0;</pre>
+<pre class='cov'>        2:  272:    if (!in.read(reinterpret_cast&lt;char*&gt;(&amp;count), sizeof(count))) {</pre>
+<pre class='uncov'>    #####:  273:        return false;</pre>
+<pre class='na'>        -:  274:    }</pre>
+<pre class='cov'>        2:  275:    DoubleList loaded;</pre>
+<pre class='cov'>        4:  276:    for (uint32_t i = 0; i &lt; count; ++i) {</pre>
+<pre class='cov'>        3:  277:        uint32_t len = 0;</pre>
+<pre class='cov'>        3:  278:        if (!in.read(reinterpret_cast&lt;char*&gt;(&amp;len), sizeof(len))) {</pre>
+<pre class='cov'>       1*:  279:            return false;</pre>
+<pre class='na'>        -:  280:        }</pre>
+<pre class='cov'>        6:  281:        string item(static_cast&lt;size_t&gt;(len), '\0');</pre>
+<pre class='cov'>        3:  282:        if (len &gt; 0 &amp;&amp; !in.read(&amp;item[0], static_cast&lt;streamsize&gt;(len))) {</pre>
+<pre class='cov'>        1:  283:            return false;</pre>
+<pre class='na'>        -:  284:        }</pre>
+<pre class='cov'>        2:  285:        loaded.push_back(item);</pre>
+<pre class='cov'>        3:  286:    }</pre>
+<pre class='cov'>        1:  287:    swap(loaded);</pre>
+<pre class='cov'>        1:  288:    return true;</pre>
+<pre class='cov'>        4:  289:}</pre>
+</body></html>

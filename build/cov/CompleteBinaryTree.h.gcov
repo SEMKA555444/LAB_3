@@ -1,0 +1,60 @@
+        -:    0:Source:CompleteBinaryTree.h
+        -:    1:#ifndef COMPLETE_BINARY_TREE_H
+        -:    2:#define COMPLETE_BINARY_TREE_H
+        -:    3:
+        -:    4:#include <string>
+        -:    5:
+        -:    6:using namespace std;
+        -:    7:
+        -:    8:// Complete binary tree (Variant 15) storing string values.
+        -:    9:class CompleteBinaryTree {
+        -:   10:private:
+        -:   11:    struct Node {
+        -:   12:        string value;
+        -:   13:        Node* left;
+        -:   14:        Node* right;
+        -:   15:        Node* parent;
+       18:   16:        explicit Node(const string& val)
+       18:   17:            : value(val), left(nullptr), right(nullptr), parent(nullptr) {}
+        -:   18:    };
+        -:   19:
+        -:   20:    Node* root;
+        -:   21:    int nodeCount;
+        -:   22:
+        -:   23:    void clearNode(Node* node);
+        -:   24:    void collectInOrder(Node* node, string* out, int& idx) const;
+        -:   25:    void collectBFS(Node** queue) const;
+        -:   26:    void printPreOrderHelper(Node* node) const;
+        -:   27:    void printInOrderHelper(Node* node) const;
+        -:   28:    void printPostOrderHelper(Node* node) const;
+        -:   29:    void printTreeHelper(Node* node, int depth) const;
+        -:   30:
+        -:   31:public:
+        -:   32:    CompleteBinaryTree();
+        -:   33:    ~CompleteBinaryTree();
+        -:   34:    CompleteBinaryTree(const CompleteBinaryTree&) = delete;
+        -:   35:    CompleteBinaryTree& operator=(const CompleteBinaryTree&) = delete;
+        -:   36:
+        -:   37:    void create();
+        -:   38:    void insert(const string& value);
+        -:   39:    bool find(const string& value) const;
+        -:   40:    bool remove(const string& value);
+        -:   41:    bool isComplete() const;
+        -:   42:    string findSuccessor(const string& value) const;
+        -:   43:    string findPredecessor(const string& value) const;
+        -:   44:    int getSize() const;
+        -:   45:
+        -:   46:    void printPreOrder() const;
+        -:   47:    void printInOrder() const;
+        -:   48:    void printPostOrder() const;
+        -:   49:    void printBFS() const;
+        -:   50:    void printTree() const;
+        -:   51:    void swap(CompleteBinaryTree& other);
+        -:   52:
+        -:   53:    bool saveToFile(const string& fileName) const;
+        -:   54:    bool loadFromFile(const string& fileName);
+        -:   55:    bool saveBinary(const string& fileName) const;
+        -:   56:    bool loadBinary(const string& fileName);
+        -:   57:};
+        -:   58:
+        -:   59:#endif

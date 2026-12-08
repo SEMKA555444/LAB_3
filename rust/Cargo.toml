@@ -1,0 +1,16 @@
+[package]
+name = "data_structures"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "data_structures"
+path = "src/lib.rs"
+
+[[bin]]
+name = "lab3_rust"
+path = "src/main.rs"
+
+[[bench]]
+name = "benchmark"
+harness = false

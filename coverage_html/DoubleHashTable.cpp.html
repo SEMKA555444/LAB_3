@@ -1,0 +1,321 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>DoubleHashTable.cpp</title><style>body{font-family:Consolas,monospace;font-size:13px;margin:20px;}.cov{background:#d4f8d4;}.uncov{background:#ffd6d6;}.na{color:#666;}pre{margin:0;padding:1px 6px;}</style></head><body><h2>DoubleHashTable.cpp</h2>
+<pre class='na'>        -:    1:#include "DoubleHashTable.h"</pre>
+<pre class='na'>        -:    2:#include &lt;cstdint&gt;</pre>
+<pre class='na'>        -:    3:#include &lt;fstream&gt;</pre>
+<pre class='na'>        -:    4:#include &lt;iostream&gt;</pre>
+<pre class='na'>        -:    5:</pre>
+<pre class='na'>        -:    6:using namespace std;</pre>
+<pre class='na'>        -:    7:</pre>
+<pre class='na'>        -:    8:namespace {</pre>
+<pre class='na'>        -:    9:const string STATE_EMPTY = "0";</pre>
+<pre class='na'>        -:   10:const string STATE_OCCUPIED = "1";</pre>
+<pre class='na'>        -:   11:const string STATE_DELETED = "2";</pre>
+<pre class='na'>        -:   12:</pre>
+<pre class='cov'>       14:   13:bool isPrime(int n) {</pre>
+<pre class='cov'>       14:   14:    if (n &lt; 2) {</pre>
+<pre class='uncov'>    #####:   15:        return false;</pre>
+<pre class='na'>        -:   16:    }</pre>
+<pre class='cov'>       85:   17:    for (int i = 2; i * i &lt;= n; ++i) {</pre>
+<pre class='cov'>       75:   18:        if (n % i == 0) {</pre>
+<pre class='cov'>        4:   19:            return false;</pre>
+<pre class='na'>        -:   20:        }</pre>
+<pre class='na'>        -:   21:    }</pre>
+<pre class='cov'>       10:   22:    return true;</pre>
+<pre class='na'>        -:   23:}</pre>
+<pre class='na'>        -:   24:</pre>
+<pre class='cov'>       10:   25:int nextPrime(int n) {</pre>
+<pre class='cov'>      10*:   26:    int candidate = (n &lt;= 2) ? 2 : (n % 2 == 0 ? n + 1 : n);</pre>
+<pre class='cov'>       14:   27:    while (!isPrime(candidate)) {</pre>
+<pre class='cov'>        4:   28:        candidate += 2;</pre>
+<pre class='na'>        -:   29:    }</pre>
+<pre class='cov'>       10:   30:    return candidate;</pre>
+<pre class='na'>        -:   31:}</pre>
+<pre class='na'>        -:   32:</pre>
+<pre class='cov'>      456:   33:uint32_t hashPrimary(const string&amp; key, uint32_t mod) {</pre>
+<pre class='cov'>      456:   34:    uint32_t h = 2166136261u;</pre>
+<pre class='cov'>     2659:   35:    for (char ch : key) {</pre>
+<pre class='cov'>     1747:   36:        h ^= static_cast&lt;unsigned char&gt;(ch);</pre>
+<pre class='cov'>     1747:   37:        h *= 16777619u;</pre>
+<pre class='na'>        -:   38:    }</pre>
+<pre class='cov'>      456:   39:    return h % mod;</pre>
+<pre class='na'>        -:   40:}</pre>
+<pre class='na'>        -:   41:</pre>
+<pre class='cov'>      456:   42:uint32_t hashSecondary(const string&amp; key, uint32_t mod) {</pre>
+<pre class='cov'>      456:   43:    uint32_t h = 5381u;</pre>
+<pre class='cov'>     2659:   44:    for (char ch : key) {</pre>
+<pre class='cov'>     1747:   45:        h = h * 33u + static_cast&lt;unsigned char&gt;(ch);</pre>
+<pre class='na'>        -:   46:    }</pre>
+<pre class='cov'>      456:   47:    return 1u + (h % (mod - 1u));</pre>
+<pre class='na'>        -:   48:}</pre>
+<pre class='na'>        -:   49:} // namespace</pre>
+<pre class='na'>        -:   50:</pre>
+<pre class='cov'>        7:   51:DoubleHashTable::DoubleHashTable() : capacity(0), size(0), deletedCount(0) {</pre>
+<pre class='cov'>        7:   52:    initBuckets(11);</pre>
+<pre class='cov'>        7:   53:}</pre>
+<pre class='na'>        -:   54:</pre>
+<pre class='cov'>        7:   55:DoubleHashTable::~DoubleHashTable() {</pre>
+<pre class='cov'>        7:   56:    keys.create();</pre>
+<pre class='cov'>        7:   57:    values.create();</pre>
+<pre class='cov'>        7:   58:    states.create();</pre>
+<pre class='cov'>        7:   59:}</pre>
+<pre class='na'>        -:   60:</pre>
+<pre class='cov'>       18:   61:void DoubleHashTable::initBuckets(int newCap) {</pre>
+<pre class='cov'>       18:   62:    keys.create();</pre>
+<pre class='cov'>       18:   63:    values.create();</pre>
+<pre class='cov'>       18:   64:    states.create();</pre>
+<pre class='cov'>       18:   65:    capacity = newCap;</pre>
+<pre class='cov'>       18:   66:    size = 0;</pre>
+<pre class='cov'>       18:   67:    deletedCount = 0;</pre>
+<pre class='cov'>      804:   68:    for (int i = 0; i &lt; capacity; ++i) {</pre>
+<pre class='cov'>     1572:   69:        keys.push_back("");</pre>
+<pre class='cov'>     1572:   70:        values.push_back("");</pre>
+<pre class='cov'>      786:   71:        states.push_back(STATE_EMPTY);</pre>
+<pre class='na'>        -:   72:    }</pre>
+<pre class='cov'>       18:   73:}</pre>
+<pre class='na'>        -:   74:</pre>
+<pre class='cov'>        1:   75:void DoubleHashTable::create() {</pre>
+<pre class='cov'>        1:   76:    initBuckets(11);</pre>
+<pre class='cov'>        1:   77:}</pre>
+<pre class='na'>        -:   78:</pre>
+<pre class='cov'>       10:   79:void DoubleHashTable::rehash(int newCap) {</pre>
+<pre class='cov'>       10:   80:    MyArray oldKeys;</pre>
+<pre class='cov'>       10:   81:    MyArray oldValues;</pre>
+<pre class='cov'>       10:   82:    MyArray oldStates;</pre>
+<pre class='cov'>       10:   83:    oldKeys.swap(keys);</pre>
+<pre class='cov'>       10:   84:    oldValues.swap(values);</pre>
+<pre class='cov'>       10:   85:    oldStates.swap(states);</pre>
+<pre class='cov'>       10:   86:    int oldCap = capacity;</pre>
+<pre class='na'>        -:   87:</pre>
+<pre class='cov'>       10:   88:    initBuckets(nextPrime(newCap));</pre>
+<pre class='cov'>      350:   89:    for (int i = 0; i &lt; oldCap; ++i) {</pre>
+<pre class='cov'>      340:   90:        if (oldStates.get(i) == STATE_OCCUPIED) {</pre>
+<pre class='cov'>      232:   91:            insert(oldKeys.get(i), oldValues.get(i));</pre>
+<pre class='na'>        -:   92:        }</pre>
+<pre class='na'>        -:   93:    }</pre>
+<pre class='cov'>       10:   94:}</pre>
+<pre class='na'>        -:   95:</pre>
+<pre class='cov'>       40:   96:int DoubleHashTable::findSlot(const string&amp; key) const {</pre>
+<pre class='cov'>       40:   97:    uint32_t mod = static_cast&lt;uint32_t&gt;(capacity);</pre>
+<pre class='cov'>       40:   98:    uint32_t h1 = hashPrimary(key, mod);</pre>
+<pre class='cov'>       40:   99:    uint32_t h2 = hashSecondary(key, mod);</pre>
+<pre class='na'>        -:  100:</pre>
+<pre class='cov'>       44:  101:    for (int step = 0; step &lt; capacity; ++step) {</pre>
+<pre class='cov'>       44:  102:        uint64_t pos = (static_cast&lt;uint64_t&gt;(h1) +</pre>
+<pre class='cov'>       44:  103:                        static_cast&lt;uint64_t&gt;(step) * static_cast&lt;uint64_t&gt;(h2)) %</pre>
+<pre class='cov'>       44:  104:                       mod;</pre>
+<pre class='cov'>       44:  105:        int idx = static_cast&lt;int&gt;(pos);</pre>
+<pre class='cov'>       44:  106:        const string st = states.get(idx);</pre>
+<pre class='cov'>       44:  107:        if (st == STATE_EMPTY) {</pre>
+<pre class='cov'>        4:  108:            return -1;</pre>
+<pre class='na'>        -:  109:        }</pre>
+<pre class='cov'>       40:  110:        if (st == STATE_OCCUPIED &amp;&amp; keys.get(idx) == key) {</pre>
+<pre class='cov'>       36:  111:            return idx;</pre>
+<pre class='na'>        -:  112:        }</pre>
+<pre class='cov'>       44:  113:    }</pre>
+<pre class='uncov'>    #####:  114:    return -1;</pre>
+<pre class='na'>        -:  115:}</pre>
+<pre class='na'>        -:  116:</pre>
+<pre class='cov'>      416:  117:void DoubleHashTable::insert(const string&amp; key, const string&amp; value) {</pre>
+<pre class='cov'>      416:  118:    if ((size + deletedCount + 1) * 10 &gt;= capacity * 7) {</pre>
+<pre class='cov'>       10:  119:        rehash(capacity * 2);</pre>
+<pre class='na'>        -:  120:    }</pre>
+<pre class='na'>        -:  121:</pre>
+<pre class='cov'>      416:  122:    uint32_t mod = static_cast&lt;uint32_t&gt;(capacity);</pre>
+<pre class='cov'>      416:  123:    uint32_t h1 = hashPrimary(key, mod);</pre>
+<pre class='cov'>      416:  124:    uint32_t h2 = hashSecondary(key, mod);</pre>
+<pre class='cov'>      416:  125:    int firstDeleted = -1;</pre>
+<pre class='na'>        -:  126:</pre>
+<pre class='cov'>      593:  127:    for (int step = 0; step &lt; capacity; ++step) {</pre>
+<pre class='cov'>      593:  128:        uint64_t pos = (static_cast&lt;uint64_t&gt;(h1) +</pre>
+<pre class='cov'>      593:  129:                        static_cast&lt;uint64_t&gt;(step) * static_cast&lt;uint64_t&gt;(h2)) %</pre>
+<pre class='cov'>      593:  130:                       mod;</pre>
+<pre class='cov'>      593:  131:        int idx = static_cast&lt;int&gt;(pos);</pre>
+<pre class='cov'>      593:  132:        const string st = states.get(idx);</pre>
+<pre class='na'>        -:  133:</pre>
+<pre class='cov'>      593:  134:        if (st == STATE_EMPTY) {</pre>
+<pre class='cov'>      415:  135:            int target = (firstDeleted != -1) ? firstDeleted : idx;</pre>
+<pre class='cov'>      415:  136:            if (firstDeleted != -1) {</pre>
+<pre class='cov'>        1:  137:                --deletedCount;</pre>
+<pre class='na'>        -:  138:            }</pre>
+<pre class='cov'>      415:  139:            keys.set(target, key);</pre>
+<pre class='cov'>      415:  140:            values.set(target, value);</pre>
+<pre class='cov'>      415:  141:            states.set(target, STATE_OCCUPIED);</pre>
+<pre class='cov'>      415:  142:            ++size;</pre>
+<pre class='cov'>      415:  143:            return;</pre>
+<pre class='na'>        -:  144:        }</pre>
+<pre class='cov'>      178:  145:        if (st == STATE_DELETED &amp;&amp; firstDeleted == -1) {</pre>
+<pre class='cov'>        1:  146:            firstDeleted = idx;</pre>
+<pre class='cov'>      177:  147:        } else if (st == STATE_OCCUPIED &amp;&amp; keys.get(idx) == key) {</pre>
+<pre class='cov'>        1:  148:            values.set(idx, value);</pre>
+<pre class='cov'>        1:  149:            return;</pre>
+<pre class='na'>        -:  150:        }</pre>
+<pre class='cov'>      593:  151:    }</pre>
+<pre class='na'>        -:  152:</pre>
+<pre class='uncov'>    #####:  153:    if (firstDeleted != -1) {</pre>
+<pre class='uncov'>    #####:  154:        --deletedCount;</pre>
+<pre class='uncov'>    #####:  155:        keys.set(firstDeleted, key);</pre>
+<pre class='uncov'>    #####:  156:        values.set(firstDeleted, value);</pre>
+<pre class='uncov'>    #####:  157:        states.set(firstDeleted, STATE_OCCUPIED);</pre>
+<pre class='uncov'>    #####:  158:        ++size;</pre>
+<pre class='na'>        -:  159:    }</pre>
+<pre class='na'>        -:  160:}</pre>
+<pre class='na'>        -:  161:</pre>
+<pre class='cov'>        7:  162:string DoubleHashTable::get(const string&amp; key) const {</pre>
+<pre class='cov'>        7:  163:    int idx = findSlot(key);</pre>
+<pre class='cov'>        7:  164:    if (idx == -1) {</pre>
+<pre class='cov'>        4:  165:        return "NOT_FOUND";</pre>
+<pre class='na'>        -:  166:    }</pre>
+<pre class='cov'>        5:  167:    return values.get(idx);</pre>
+<pre class='na'>        -:  168:}</pre>
+<pre class='na'>        -:  169:</pre>
+<pre class='cov'>        2:  170:bool DoubleHashTable::contains(const string&amp; key) const {</pre>
+<pre class='cov'>        2:  171:    return findSlot(key) != -1;</pre>
+<pre class='na'>        -:  172:}</pre>
+<pre class='na'>        -:  173:</pre>
+<pre class='cov'>       31:  174:bool DoubleHashTable::remove(const string&amp; key) {</pre>
+<pre class='cov'>       31:  175:    int idx = findSlot(key);</pre>
+<pre class='cov'>       31:  176:    if (idx == -1) {</pre>
+<pre class='cov'>        1:  177:        return false;</pre>
+<pre class='na'>        -:  178:    }</pre>
+<pre class='cov'>       60:  179:    keys.set(idx, "");</pre>
+<pre class='cov'>       60:  180:    values.set(idx, "");</pre>
+<pre class='cov'>       30:  181:    states.set(idx, STATE_DELETED);</pre>
+<pre class='cov'>       30:  182:    --size;</pre>
+<pre class='cov'>       30:  183:    ++deletedCount;</pre>
+<pre class='cov'>       30:  184:    return true;</pre>
+<pre class='na'>        -:  185:}</pre>
+<pre class='na'>        -:  186:</pre>
+<pre class='cov'>        6:  187:int DoubleHashTable::getSize() const {</pre>
+<pre class='cov'>        6:  188:    return size;</pre>
+<pre class='na'>        -:  189:}</pre>
+<pre class='na'>        -:  190:</pre>
+<pre class='cov'>        2:  191:void DoubleHashTable::print() const {</pre>
+<pre class='cov'>        2:  192:    if (size == 0) {</pre>
+<pre class='cov'>        1:  193:        cout &lt;&lt; "[EMPTY DOUBLE HASH TABLE]" &lt;&lt; endl;</pre>
+<pre class='cov'>        1:  194:        return;</pre>
+<pre class='na'>        -:  195:    }</pre>
+<pre class='cov'>      198:  196:    for (int i = 0; i &lt; capacity; ++i) {</pre>
+<pre class='cov'>      197:  197:        if (states.get(i) == STATE_OCCUPIED) {</pre>
+<pre class='cov'>       51:  198:            cout &lt;&lt; "[" &lt;&lt; i &lt;&lt; "] " &lt;&lt; keys.get(i) &lt;&lt; " =&gt; " &lt;&lt; values.get(i) &lt;&lt; endl;</pre>
+<pre class='na'>        -:  199:        }</pre>
+<pre class='na'>        -:  200:    }</pre>
+<pre class='na'>        -:  201:}</pre>
+<pre class='na'>        -:  202:</pre>
+<pre class='cov'>        2:  203:void DoubleHashTable::swap(DoubleHashTable&amp; other) {</pre>
+<pre class='cov'>        2:  204:    keys.swap(other.keys);</pre>
+<pre class='cov'>        2:  205:    values.swap(other.values);</pre>
+<pre class='cov'>        2:  206:    states.swap(other.states);</pre>
+<pre class='na'>        -:  207:</pre>
+<pre class='cov'>        2:  208:    int tmpCap = capacity;</pre>
+<pre class='cov'>        2:  209:    capacity = other.capacity;</pre>
+<pre class='cov'>        2:  210:    other.capacity = tmpCap;</pre>
+<pre class='na'>        -:  211:</pre>
+<pre class='cov'>        2:  212:    int tmpSize = size;</pre>
+<pre class='cov'>        2:  213:    size = other.size;</pre>
+<pre class='cov'>        2:  214:    other.size = tmpSize;</pre>
+<pre class='na'>        -:  215:</pre>
+<pre class='cov'>        2:  216:    int tmpDel = deletedCount;</pre>
+<pre class='cov'>        2:  217:    deletedCount = other.deletedCount;</pre>
+<pre class='cov'>        2:  218:    other.deletedCount = tmpDel;</pre>
+<pre class='cov'>        2:  219:}</pre>
+<pre class='na'>        -:  220:</pre>
+<pre class='cov'>        1:  221:bool DoubleHashTable::saveToFile(const string&amp; fileName) const {</pre>
+<pre class='cov'>        1:  222:    ofstream out(fileName);</pre>
+<pre class='cov'>        1:  223:    if (!out) {</pre>
+<pre class='uncov'>    #####:  224:        return false;</pre>
+<pre class='na'>        -:  225:    }</pre>
+<pre class='cov'>        1:  226:    out &lt;&lt; "H\n";</pre>
+<pre class='cov'>      198:  227:    for (int i = 0; i &lt; capacity; ++i) {</pre>
+<pre class='cov'>      197:  228:        if (states.get(i) == STATE_OCCUPIED) {</pre>
+<pre class='cov'>       51:  229:            out &lt;&lt; keys.get(i) &lt;&lt; "\n" &lt;&lt; values.get(i) &lt;&lt; "\n";</pre>
+<pre class='na'>        -:  230:        }</pre>
+<pre class='na'>        -:  231:    }</pre>
+<pre class='cov'>        1:  232:    return out.good();</pre>
+<pre class='cov'>        1:  233:}</pre>
+<pre class='na'>        -:  234:</pre>
+<pre class='cov'>        4:  235:bool DoubleHashTable::loadFromFile(const string&amp; fileName) {</pre>
+<pre class='cov'>        4:  236:    ifstream in(fileName);</pre>
+<pre class='cov'>        4:  237:    if (!in) {</pre>
+<pre class='cov'>        1:  238:        return false;</pre>
+<pre class='na'>        -:  239:    }</pre>
+<pre class='cov'>        3:  240:    string type;</pre>
+<pre class='cov'>        3:  241:    if (!getline(in, type) || type != "H") {</pre>
+<pre class='cov'>        1:  242:        return false;</pre>
+<pre class='na'>        -:  243:    }</pre>
+<pre class='cov'>        2:  244:    DoubleHashTable loaded;</pre>
+<pre class='cov'>        2:  245:    string key;</pre>
+<pre class='cov'>        2:  246:    string val;</pre>
+<pre class='cov'>       53:  247:    while (getline(in, key)) {</pre>
+<pre class='cov'>       52:  248:        if (!getline(in, val)) {</pre>
+<pre class='cov'>        1:  249:            return false;</pre>
+<pre class='na'>        -:  250:        }</pre>
+<pre class='cov'>       51:  251:        loaded.insert(key, val);</pre>
+<pre class='na'>        -:  252:    }</pre>
+<pre class='cov'>        1:  253:    swap(loaded);</pre>
+<pre class='cov'>        1:  254:    return true;</pre>
+<pre class='cov'>        4:  255:}</pre>
+<pre class='na'>        -:  256:</pre>
+<pre class='cov'>        1:  257:bool DoubleHashTable::saveBinary(const string&amp; fileName) const {</pre>
+<pre class='cov'>        1:  258:    ofstream out(fileName, ios::binary);</pre>
+<pre class='cov'>        1:  259:    if (!out) {</pre>
+<pre class='uncov'>    #####:  260:        return false;</pre>
+<pre class='na'>        -:  261:    }</pre>
+<pre class='cov'>        1:  262:    out.write("H", 1);</pre>
+<pre class='cov'>        1:  263:    uint32_t count = static_cast&lt;uint32_t&gt;(size);</pre>
+<pre class='cov'>        1:  264:    out.write(reinterpret_cast&lt;const char*&gt;(&amp;count), sizeof(count));</pre>
+<pre class='cov'>      198:  265:    for (int i = 0; i &lt; capacity; ++i) {</pre>
+<pre class='cov'>      197:  266:        if (states.get(i) == STATE_OCCUPIED) {</pre>
+<pre class='cov'>       51:  267:            string k = keys.get(i);</pre>
+<pre class='cov'>       51:  268:            string v = values.get(i);</pre>
+<pre class='cov'>       51:  269:            uint32_t kLen = static_cast&lt;uint32_t&gt;(k.size());</pre>
+<pre class='cov'>       51:  270:            uint32_t vLen = static_cast&lt;uint32_t&gt;(v.size());</pre>
+<pre class='cov'>       51:  271:            out.write(reinterpret_cast&lt;const char*&gt;(&amp;kLen), sizeof(kLen));</pre>
+<pre class='cov'>       51:  272:            if (kLen &gt; 0) {</pre>
+<pre class='cov'>       51:  273:                out.write(k.data(), static_cast&lt;streamsize&gt;(kLen));</pre>
+<pre class='na'>        -:  274:            }</pre>
+<pre class='cov'>       51:  275:            out.write(reinterpret_cast&lt;const char*&gt;(&amp;vLen), sizeof(vLen));</pre>
+<pre class='cov'>       51:  276:            if (vLen &gt; 0) {</pre>
+<pre class='cov'>       51:  277:                out.write(v.data(), static_cast&lt;streamsize&gt;(vLen));</pre>
+<pre class='na'>        -:  278:            }</pre>
+<pre class='cov'>       51:  279:        }</pre>
+<pre class='na'>        -:  280:    }</pre>
+<pre class='cov'>        1:  281:    return out.good();</pre>
+<pre class='cov'>        1:  282:}</pre>
+<pre class='na'>        -:  283:</pre>
+<pre class='cov'>        4:  284:bool DoubleHashTable::loadBinary(const string&amp; fileName) {</pre>
+<pre class='cov'>        4:  285:    ifstream in(fileName, ios::binary);</pre>
+<pre class='cov'>        4:  286:    if (!in) {</pre>
+<pre class='cov'>        1:  287:        return false;</pre>
+<pre class='na'>        -:  288:    }</pre>
+<pre class='cov'>        3:  289:    char type = 0;</pre>
+<pre class='cov'>        3:  290:    if (!in.read(&amp;type, 1) || type != 'H') {</pre>
+<pre class='cov'>        1:  291:        return false;</pre>
+<pre class='na'>        -:  292:    }</pre>
+<pre class='cov'>        2:  293:    uint32_t count = 0;</pre>
+<pre class='cov'>        2:  294:    if (!in.read(reinterpret_cast&lt;char*&gt;(&amp;count), sizeof(count))) {</pre>
+<pre class='uncov'>    #####:  295:        return false;</pre>
+<pre class='na'>        -:  296:    }</pre>
+<pre class='cov'>        2:  297:    DoubleHashTable loaded;</pre>
+<pre class='cov'>       53:  298:    for (uint32_t i = 0; i &lt; count; ++i) {</pre>
+<pre class='cov'>       52:  299:        uint32_t kLen = 0;</pre>
+<pre class='cov'>       52:  300:        if (!in.read(reinterpret_cast&lt;char*&gt;(&amp;kLen), sizeof(kLen))) {</pre>
+<pre class='cov'>       1*:  301:            return false;</pre>
+<pre class='na'>        -:  302:        }</pre>
+<pre class='cov'>      104:  303:        string k(static_cast&lt;size_t&gt;(kLen), '\0');</pre>
+<pre class='cov'>       52:  304:        if (kLen &gt; 0 &amp;&amp; !in.read(&amp;k[0], static_cast&lt;streamsize&gt;(kLen))) {</pre>
+<pre class='cov'>        1:  305:            return false;</pre>
+<pre class='na'>        -:  306:        }</pre>
+<pre class='cov'>       51:  307:        uint32_t vLen = 0;</pre>
+<pre class='cov'>       51:  308:        if (!in.read(reinterpret_cast&lt;char*&gt;(&amp;vLen), sizeof(vLen))) {</pre>
+<pre class='uncov'>    #####:  309:            return false;</pre>
+<pre class='na'>        -:  310:        }</pre>
+<pre class='cov'>      102:  311:        string v(static_cast&lt;size_t&gt;(vLen), '\0');</pre>
+<pre class='cov'>      51*:  312:        if (vLen &gt; 0 &amp;&amp; !in.read(&amp;v[0], static_cast&lt;streamsize&gt;(vLen))) {</pre>
+<pre class='uncov'>    #####:  313:            return false;</pre>
+<pre class='na'>        -:  314:        }</pre>
+<pre class='cov'>       51:  315:        loaded.insert(k, v);</pre>
+<pre class='cov'>      103:  316:    }</pre>
+<pre class='cov'>        1:  317:    swap(loaded);</pre>
+<pre class='cov'>        1:  318:    return true;</pre>
+<pre class='cov'>        4:  319:}</pre>
+</body></html>

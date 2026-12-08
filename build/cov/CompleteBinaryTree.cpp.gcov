@@ -1,0 +1,400 @@
+        -:    0:Source:CompleteBinaryTree.cpp
+        -:    1:#include "CompleteBinaryTree.h"
+        -:    2:#include <cstdint>
+        -:    3:#include <fstream>
+        -:    4:#include <iostream>
+        -:    5:
+        -:    6:using namespace std;
+        -:    7:
+        6:    8:CompleteBinaryTree::CompleteBinaryTree() : root(nullptr), nodeCount(0) {}
+        -:    9:
+        6:   10:CompleteBinaryTree::~CompleteBinaryTree() {
+        6:   11:    create();
+        6:   12:}
+        -:   13:
+       36:   14:void CompleteBinaryTree::clearNode(Node* node) {
+       36:   15:    if (!node) {
+       21:   16:        return;
+        -:   17:    }
+       15:   18:    clearNode(node->left);
+       15:   19:    clearNode(node->right);
+       15:   20:    delete node;
+        -:   21:}
+        -:   22:
+        6:   23:void CompleteBinaryTree::create() {
+        6:   24:    clearNode(root);
+        6:   25:    root = nullptr;
+        6:   26:    nodeCount = 0;
+        6:   27:}
+        -:   28:
+       11:   29:void CompleteBinaryTree::collectBFS(Node** queue) const {
+       11:   30:    if (!root) {
+    #####:   31:        return;
+        -:   32:    }
+       11:   33:    int front = 0;
+       11:   34:    int back = 0;
+       11:   35:    queue[back++] = root;
+       71:   36:    while (front < back) {
+       60:   37:        Node* cur = queue[front++];
+       60:   38:        if (cur->left) {
+       25:   39:            queue[back++] = cur->left;
+        -:   40:        }
+       60:   41:        if (cur->right) {
+       24:   42:            queue[back++] = cur->right;
+        -:   43:        }
+        -:   44:    }
+        -:   45:}
+        -:   46:
+       18:   47:void CompleteBinaryTree::insert(const string& value) {
+      18*:   48:    Node* newNode = new Node(value);
+       18:   49:    if (!root) {
+        4:   50:        root = newNode;
+        4:   51:        nodeCount = 1;
+        4:   52:        return;
+        -:   53:    }
+        -:   54:
+      14*:   55:    Node** queue = new Node*[static_cast<size_t>(nodeCount)];
+       14:   56:    int front = 0;
+       14:   57:    int back = 0;
+       14:   58:    queue[back++] = root;
+        -:   59:
+       24:   60:    while (front < back) {
+       24:   61:        Node* cur = queue[front++];
+       24:   62:        if (!cur->left) {
+        7:   63:            cur->left = newNode;
+        7:   64:            newNode->parent = cur;
+        7:   65:            break;
+        -:   66:        }
+       17:   67:        queue[back++] = cur->left;
+       17:   68:        if (!cur->right) {
+        7:   69:            cur->right = newNode;
+        7:   70:            newNode->parent = cur;
+        7:   71:            break;
+        -:   72:        }
+       10:   73:        queue[back++] = cur->right;
+        -:   74:    }
+        -:   75:
+       14:   76:    delete[] queue;
+       14:   77:    ++nodeCount;
+        -:   78:}
+        -:   79:
+        5:   80:bool CompleteBinaryTree::find(const string& value) const {
+        5:   81:    if (!root) {
+        1:   82:        return false;
+        -:   83:    }
+       4*:   84:    Node** queue = new Node*[static_cast<size_t>(nodeCount)];
+        4:   85:    collectBFS(queue);
+        4:   86:    bool found = false;
+       21:   87:    for (int i = 0; i < nodeCount; ++i) {
+       19:   88:        if (queue[i]->value == value) {
+        2:   89:            found = true;
+        2:   90:            break;
+        -:   91:        }
+        -:   92:    }
+        4:   93:    delete[] queue;
+        4:   94:    return found;
+        -:   95:}
+        -:   96:
+        5:   97:bool CompleteBinaryTree::remove(const string& value) {
+        5:   98:    if (!root) {
+        1:   99:        return false;
+        -:  100:    }
+        -:  101:
+       4*:  102:    Node** queue = new Node*[static_cast<size_t>(nodeCount)];
+        4:  103:    collectBFS(queue);
+        -:  104:
+        4:  105:    Node* target = nullptr;
+       14:  106:    for (int i = 0; i < nodeCount; ++i) {
+       13:  107:        if (queue[i]->value == value) {
+        3:  108:            target = queue[i];
+        3:  109:            break;
+        -:  110:        }
+        -:  111:    }
+        -:  112:
+        4:  113:    if (!target) {
+        1:  114:        delete[] queue;
+        1:  115:        return false;
+        -:  116:    }
+        -:  117:
+        3:  118:    if (nodeCount == 1) {
+        1:  119:        delete root;
+        1:  120:        root = nullptr;
+        1:  121:        nodeCount = 0;
+        1:  122:        delete[] queue;
+        1:  123:        return true;
+        -:  124:    }
+        -:  125:
+        2:  126:    Node* last = queue[nodeCount - 1];
+        2:  127:    target->value = last->value;
+        -:  128:
+        2:  129:    if (last->parent) {
+        2:  130:        if (last->parent->left == last) {
+        1:  131:            last->parent->left = nullptr;
+        -:  132:        } else {
+        1:  133:            last->parent->right = nullptr;
+        -:  134:        }
+        -:  135:    }
+        2:  136:    delete last;
+        2:  137:    --nodeCount;
+        2:  138:    delete[] queue;
+        2:  139:    return true;
+        -:  140:}
+        -:  141:
+        4:  142:bool CompleteBinaryTree::isComplete() const {
+        4:  143:    if (!root) {
+        1:  144:        return true;
+        -:  145:    }
+       3*:  146:    Node** queue = new Node*[static_cast<size_t>(nodeCount)];
+        3:  147:    int front = 0;
+        3:  148:    int back = 0;
+        3:  149:    queue[back++] = root;
+        3:  150:    bool seenNull = false;
+        3:  151:    bool ok = true;
+        -:  152:
+       20:  153:    while (front < back) {
+       17:  154:        Node* cur = queue[front++];
+       17:  155:        if (cur->left) {
+        7:  156:            if (seenNull) {
+    #####:  157:                ok = false;
+    #####:  158:                break;
+        -:  159:            }
+        7:  160:            queue[back++] = cur->left;
+        -:  161:        } else {
+       10:  162:            seenNull = true;
+        -:  163:        }
+       17:  164:        if (cur->right) {
+        7:  165:            if (seenNull) {
+    #####:  166:                ok = false;
+    #####:  167:                break;
+        -:  168:            }
+        7:  169:            queue[back++] = cur->right;
+        -:  170:        } else {
+       10:  171:            seenNull = true;
+        -:  172:        }
+        -:  173:    }
+        -:  174:
+        3:  175:    delete[] queue;
+        3:  176:    return ok;
+        -:  177:}
+        -:  178:
+       60:  179:void CompleteBinaryTree::collectInOrder(Node* node, string* out, int& idx) const {
+       60:  180:    if (!node) {
+       32:  181:        return;
+        -:  182:    }
+       28:  183:    collectInOrder(node->left, out, idx);
+       28:  184:    out[idx++] = node->value;
+       28:  185:    collectInOrder(node->right, out, idx);
+        -:  186:}
+        -:  187:
+        3:  188:string CompleteBinaryTree::findSuccessor(const string& value) const {
+        3:  189:    if (!root) {
+        2:  190:        return "NOT_FOUND";
+        -:  191:    }
+      16*:  192:    string* order = new string[static_cast<size_t>(nodeCount)];
+        2:  193:    int idx = 0;
+        2:  194:    collectInOrder(root, order, idx);
+        4:  195:    string res = "NOT_FOUND";
+        8:  196:    for (int i = 0; i + 1 < idx; ++i) {
+        7:  197:        if (order[i] == value) {
+        1:  198:            res = order[i + 1];
+        1:  199:            break;
+        -:  200:        }
+        -:  201:    }
+       18:  202:    delete[] order;
+        2:  203:    return res;
+        2:  204:}
+        -:  205:
+        3:  206:string CompleteBinaryTree::findPredecessor(const string& value) const {
+        3:  207:    if (!root) {
+        2:  208:        return "NOT_FOUND";
+        -:  209:    }
+      16*:  210:    string* order = new string[static_cast<size_t>(nodeCount)];
+        2:  211:    int idx = 0;
+        2:  212:    collectInOrder(root, order, idx);
+        4:  213:    string res = "NOT_FOUND";
+       10:  214:    for (int i = 1; i < idx; ++i) {
+        9:  215:        if (order[i] == value) {
+        1:  216:            res = order[i - 1];
+        1:  217:            break;
+        -:  218:        }
+        -:  219:    }
+       18:  220:    delete[] order;
+        2:  221:    return res;
+        2:  222:}
+        -:  223:
+        6:  224:int CompleteBinaryTree::getSize() const {
+        6:  225:    return nodeCount;
+        -:  226:}
+        -:  227:
+       11:  228:void CompleteBinaryTree::printPreOrderHelper(Node* node) const {
+       11:  229:    if (!node) {
+        6:  230:        return;
+        -:  231:    }
+        5:  232:    cout << node->value << " ";
+        5:  233:    printPreOrderHelper(node->left);
+        5:  234:    printPreOrderHelper(node->right);
+        -:  235:}
+        -:  236:
+       11:  237:void CompleteBinaryTree::printInOrderHelper(Node* node) const {
+       11:  238:    if (!node) {
+        6:  239:        return;
+        -:  240:    }
+        5:  241:    printInOrderHelper(node->left);
+        5:  242:    cout << node->value << " ";
+        5:  243:    printInOrderHelper(node->right);
+        -:  244:}
+        -:  245:
+       11:  246:void CompleteBinaryTree::printPostOrderHelper(Node* node) const {
+       11:  247:    if (!node) {
+        6:  248:        return;
+        -:  249:    }
+        5:  250:    printPostOrderHelper(node->left);
+        5:  251:    printPostOrderHelper(node->right);
+        5:  252:    cout << node->value << " ";
+        -:  253:}
+        -:  254:
+       11:  255:void CompleteBinaryTree::printTreeHelper(Node* node, int depth) const {
+       11:  256:    if (!node) {
+        6:  257:        return;
+        -:  258:    }
+        5:  259:    printTreeHelper(node->right, depth + 1);
+       11:  260:    for (int i = 0; i < depth; ++i) {
+        6:  261:        cout << "    ";
+        -:  262:    }
+        5:  263:    cout << node->value << endl;
+        5:  264:    printTreeHelper(node->left, depth + 1);
+        -:  265:}
+        -:  266:
+        1:  267:void CompleteBinaryTree::printPreOrder() const {
+        1:  268:    printPreOrderHelper(root);
+        1:  269:    cout << endl;
+        1:  270:}
+        -:  271:
+        1:  272:void CompleteBinaryTree::printInOrder() const {
+        1:  273:    printInOrderHelper(root);
+        1:  274:    cout << endl;
+        1:  275:}
+        -:  276:
+        1:  277:void CompleteBinaryTree::printPostOrder() const {
+        1:  278:    printPostOrderHelper(root);
+        1:  279:    cout << endl;
+        1:  280:}
+        -:  281:
+        2:  282:void CompleteBinaryTree::printBFS() const {
+        2:  283:    if (!root) {
+        1:  284:        cout << "[EMPTY TREE]" << endl;
+        1:  285:        return;
+        -:  286:    }
+       1*:  287:    Node** queue = new Node*[static_cast<size_t>(nodeCount)];
+        1:  288:    collectBFS(queue);
+        6:  289:    for (int i = 0; i < nodeCount; ++i) {
+        5:  290:        cout << queue[i]->value << " ";
+        -:  291:    }
+        1:  292:    cout << endl;
+        1:  293:    delete[] queue;
+        -:  294:}
+        -:  295:
+        2:  296:void CompleteBinaryTree::printTree() const {
+        2:  297:    if (!root) {
+        1:  298:        cout << "[EMPTY TREE]" << endl;
+        1:  299:        return;
+        -:  300:    }
+        1:  301:    printTreeHelper(root, 0);
+        -:  302:}
+        -:  303:
+        2:  304:void CompleteBinaryTree::swap(CompleteBinaryTree& other) {
+        2:  305:    Node* tmpRoot = root;
+        2:  306:    root = other.root;
+        2:  307:    other.root = tmpRoot;
+        -:  308:
+        2:  309:    int tmpCount = nodeCount;
+        2:  310:    nodeCount = other.nodeCount;
+        2:  311:    other.nodeCount = tmpCount;
+        2:  312:}
+        -:  313:
+        1:  314:bool CompleteBinaryTree::saveToFile(const string& fileName) const {
+        1:  315:    ofstream out(fileName);
+        1:  316:    if (!out) {
+    #####:  317:        return false;
+        -:  318:    }
+        1:  319:    out << "T\n";
+        1:  320:    if (root) {
+       1*:  321:        Node** queue = new Node*[static_cast<size_t>(nodeCount)];
+        1:  322:        collectBFS(queue);
+        6:  323:        for (int i = 0; i < nodeCount; ++i) {
+        5:  324:            out << queue[i]->value << "\n";
+        -:  325:        }
+        1:  326:        delete[] queue;
+        -:  327:    }
+        1:  328:    return out.good();
+        1:  329:}
+        -:  330:
+        3:  331:bool CompleteBinaryTree::loadFromFile(const string& fileName) {
+        3:  332:    ifstream in(fileName);
+        3:  333:    if (!in) {
+        1:  334:        return false;
+        -:  335:    }
+        2:  336:    string type;
+        2:  337:    if (!getline(in, type) || type != "T") {
+        1:  338:        return false;
+        -:  339:    }
+        1:  340:    CompleteBinaryTree loaded;
+        1:  341:    string line;
+        6:  342:    while (getline(in, line)) {
+        5:  343:        loaded.insert(line);
+        -:  344:    }
+        1:  345:    swap(loaded);
+        1:  346:    return true;
+        3:  347:}
+        -:  348:
+        1:  349:bool CompleteBinaryTree::saveBinary(const string& fileName) const {
+        1:  350:    ofstream out(fileName, ios::binary);
+        1:  351:    if (!out) {
+    #####:  352:        return false;
+        -:  353:    }
+        1:  354:    out.write("T", 1);
+        1:  355:    uint32_t count = static_cast<uint32_t>(nodeCount);
+        1:  356:    out.write(reinterpret_cast<const char*>(&count), sizeof(count));
+        1:  357:    if (root) {
+       1*:  358:        Node** queue = new Node*[static_cast<size_t>(nodeCount)];
+        1:  359:        collectBFS(queue);
+        6:  360:        for (int i = 0; i < nodeCount; ++i) {
+        5:  361:            uint32_t len = static_cast<uint32_t>(queue[i]->value.size());
+        5:  362:            out.write(reinterpret_cast<const char*>(&len), sizeof(len));
+        5:  363:            if (len > 0) {
+        5:  364:                out.write(queue[i]->value.data(), static_cast<streamsize>(len));
+        -:  365:            }
+        -:  366:        }
+        1:  367:        delete[] queue;
+        -:  368:    }
+        1:  369:    return out.good();
+        1:  370:}
+        -:  371:
+        4:  372:bool CompleteBinaryTree::loadBinary(const string& fileName) {
+        4:  373:    ifstream in(fileName, ios::binary);
+        4:  374:    if (!in) {
+        1:  375:        return false;
+        -:  376:    }
+        3:  377:    char type = 0;
+        3:  378:    if (!in.read(&type, 1) || type != 'T') {
+        1:  379:        return false;
+        -:  380:    }
+        2:  381:    uint32_t count = 0;
+        2:  382:    if (!in.read(reinterpret_cast<char*>(&count), sizeof(count))) {
+    #####:  383:        return false;
+        -:  384:    }
+        2:  385:    CompleteBinaryTree loaded;
+        7:  386:    for (uint32_t i = 0; i < count; ++i) {
+        6:  387:        uint32_t len = 0;
+        6:  388:        if (!in.read(reinterpret_cast<char*>(&len), sizeof(len))) {
+       1*:  389:            return false;
+        -:  390:        }
+       12:  391:        string item(static_cast<size_t>(len), '\0');
+        6:  392:        if (len > 0 && !in.read(&item[0], static_cast<streamsize>(len))) {
+        1:  393:            return false;
+        -:  394:        }
+        5:  395:        loaded.insert(item);
+        6:  396:    }
+        1:  397:    swap(loaded);
+        1:  398:    return true;
+        4:  399:}

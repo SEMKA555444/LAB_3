@@ -1,0 +1,164 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>stack.cpp</title><style>body{font-family:Consolas,monospace;font-size:13px;margin:20px;}.cov{background:#d4f8d4;}.uncov{background:#ffd6d6;}.na{color:#666;}pre{margin:0;padding:1px 6px;}</style></head><body><h2>stack.cpp</h2>
+<pre class='na'>        -:    1:#include "stack.h"</pre>
+<pre class='na'>        -:    2:#include &lt;cstdint&gt;</pre>
+<pre class='na'>        -:    3:#include &lt;fstream&gt;</pre>
+<pre class='na'>        -:    4:#include &lt;iostream&gt;</pre>
+<pre class='na'>        -:    5:</pre>
+<pre class='na'>        -:    6:using namespace std;</pre>
+<pre class='na'>        -:    7:</pre>
+<pre class='cov'>        5:    8:MyStack::MyStack() : data(nullptr), size(0), capacity(0) {}</pre>
+<pre class='na'>        -:    9:</pre>
+<pre class='cov'>        5:   10:MyStack::~MyStack() {</pre>
+<pre class='cov'>        5:   11:    create();</pre>
+<pre class='cov'>        5:   12:}</pre>
+<pre class='na'>        -:   13:</pre>
+<pre class='cov'>        5:   14:void MyStack::create() {</pre>
+<pre class='cov'>       29:   15:    delete[] data;</pre>
+<pre class='cov'>        5:   16:    data = nullptr;</pre>
+<pre class='cov'>        5:   17:    size = 0;</pre>
+<pre class='cov'>        5:   18:    capacity = 0;</pre>
+<pre class='cov'>        5:   19:}</pre>
+<pre class='na'>        -:   20:</pre>
+<pre class='cov'>        6:   21:void MyStack::resize() {</pre>
+<pre class='cov'>        6:   22:    int newCap = (capacity == 0) ? 4 : capacity * 2;</pre>
+<pre class='cov'>      42*:   23:    string* newData = new string[static_cast&lt;size_t&gt;(newCap)];</pre>
+<pre class='cov'>       18:   24:    for (int i = 0; i &lt; size; ++i) {</pre>
+<pre class='cov'>       12:   25:        newData[i] = data[i];</pre>
+<pre class='na'>        -:   26:    }</pre>
+<pre class='cov'>       18:   27:    delete[] data;</pre>
+<pre class='cov'>        6:   28:    data = newData;</pre>
+<pre class='cov'>        6:   29:    capacity = newCap;</pre>
+<pre class='cov'>        6:   30:}</pre>
+<pre class='na'>        -:   31:</pre>
+<pre class='cov'>       16:   32:void MyStack::push(const string&amp; val) {</pre>
+<pre class='cov'>       16:   33:    if (size &gt;= capacity) {</pre>
+<pre class='cov'>        6:   34:        resize();</pre>
+<pre class='na'>        -:   35:    }</pre>
+<pre class='cov'>       16:   36:    data[size++] = val;</pre>
+<pre class='cov'>       16:   37:}</pre>
+<pre class='na'>        -:   38:</pre>
+<pre class='cov'>        3:   39:string MyStack::pop() {</pre>
+<pre class='cov'>        3:   40:    if (size == 0) {</pre>
+<pre class='cov'>        2:   41:        return "EMPTY";</pre>
+<pre class='na'>        -:   42:    }</pre>
+<pre class='cov'>        2:   43:    return data[--size];</pre>
+<pre class='na'>        -:   44:}</pre>
+<pre class='na'>        -:   45:</pre>
+<pre class='cov'>        2:   46:string MyStack::peek() const {</pre>
+<pre class='cov'>        2:   47:    if (size == 0) {</pre>
+<pre class='cov'>        2:   48:        return "EMPTY";</pre>
+<pre class='na'>        -:   49:    }</pre>
+<pre class='cov'>        1:   50:    return data[size - 1];</pre>
+<pre class='na'>        -:   51:}</pre>
+<pre class='na'>        -:   52:</pre>
+<pre class='cov'>        1:   53:bool MyStack::empty() const {</pre>
+<pre class='cov'>        1:   54:    return size == 0;</pre>
+<pre class='na'>        -:   55:}</pre>
+<pre class='na'>        -:   56:</pre>
+<pre class='cov'>        2:   57:int MyStack::getSize() const {</pre>
+<pre class='cov'>        2:   58:    return size;</pre>
+<pre class='na'>        -:   59:}</pre>
+<pre class='na'>        -:   60:</pre>
+<pre class='cov'>        2:   61:void MyStack::print() const {</pre>
+<pre class='cov'>        2:   62:    if (size == 0) {</pre>
+<pre class='cov'>        1:   63:        cout &lt;&lt; "[EMPTY STACK]" &lt;&lt; endl;</pre>
+<pre class='cov'>        1:   64:        return;</pre>
+<pre class='na'>        -:   65:    }</pre>
+<pre class='cov'>        1:   66:    cout &lt;&lt; "[ ";</pre>
+<pre class='cov'>        6:   67:    for (int i = 0; i &lt; size; ++i) {</pre>
+<pre class='cov'>        5:   68:        cout &lt;&lt; data[i] &lt;&lt; " ";</pre>
+<pre class='na'>        -:   69:    }</pre>
+<pre class='cov'>        1:   70:    cout &lt;&lt; "] &lt;- top" &lt;&lt; endl;</pre>
+<pre class='na'>        -:   71:}</pre>
+<pre class='na'>        -:   72:</pre>
+<pre class='cov'>        2:   73:void MyStack::swap(MyStack&amp; other) {</pre>
+<pre class='cov'>        2:   74:    string* tmpData = data;</pre>
+<pre class='cov'>        2:   75:    data = other.data;</pre>
+<pre class='cov'>        2:   76:    other.data = tmpData;</pre>
+<pre class='na'>        -:   77:</pre>
+<pre class='cov'>        2:   78:    int tmpSize = size;</pre>
+<pre class='cov'>        2:   79:    size = other.size;</pre>
+<pre class='cov'>        2:   80:    other.size = tmpSize;</pre>
+<pre class='na'>        -:   81:</pre>
+<pre class='cov'>        2:   82:    int tmpCap = capacity;</pre>
+<pre class='cov'>        2:   83:    capacity = other.capacity;</pre>
+<pre class='cov'>        2:   84:    other.capacity = tmpCap;</pre>
+<pre class='cov'>        2:   85:}</pre>
+<pre class='na'>        -:   86:</pre>
+<pre class='cov'>        1:   87:bool MyStack::saveToFile(const string&amp; fileName) const {</pre>
+<pre class='cov'>        1:   88:    ofstream out(fileName);</pre>
+<pre class='cov'>        1:   89:    if (!out) {</pre>
+<pre class='uncov'>    #####:   90:        return false;</pre>
+<pre class='na'>        -:   91:    }</pre>
+<pre class='cov'>        1:   92:    out &lt;&lt; "S\n";</pre>
+<pre class='cov'>        6:   93:    for (int i = 0; i &lt; size; ++i) {</pre>
+<pre class='cov'>        5:   94:        out &lt;&lt; data[i] &lt;&lt; "\n";</pre>
+<pre class='na'>        -:   95:    }</pre>
+<pre class='cov'>        1:   96:    return out.good();</pre>
+<pre class='cov'>        1:   97:}</pre>
+<pre class='na'>        -:   98:</pre>
+<pre class='cov'>        2:   99:bool MyStack::loadFromFile(const string&amp; fileName) {</pre>
+<pre class='cov'>        2:  100:    ifstream in(fileName);</pre>
+<pre class='cov'>        2:  101:    if (!in) {</pre>
+<pre class='cov'>        1:  102:        return false;</pre>
+<pre class='na'>        -:  103:    }</pre>
+<pre class='cov'>        1:  104:    string type;</pre>
+<pre class='cov'>       1*:  105:    if (!getline(in, type) || type != "S") {</pre>
+<pre class='uncov'>    #####:  106:        return false;</pre>
+<pre class='na'>        -:  107:    }</pre>
+<pre class='cov'>        1:  108:    MyStack loaded;</pre>
+<pre class='cov'>        1:  109:    string line;</pre>
+<pre class='cov'>        6:  110:    while (getline(in, line)) {</pre>
+<pre class='cov'>        5:  111:        loaded.push(line);</pre>
+<pre class='na'>        -:  112:    }</pre>
+<pre class='cov'>        1:  113:    swap(loaded);</pre>
+<pre class='cov'>        1:  114:    return true;</pre>
+<pre class='cov'>        2:  115:}</pre>
+<pre class='na'>        -:  116:</pre>
+<pre class='cov'>        1:  117:bool MyStack::saveBinary(const string&amp; fileName) const {</pre>
+<pre class='cov'>        1:  118:    ofstream out(fileName, ios::binary);</pre>
+<pre class='cov'>        1:  119:    if (!out) {</pre>
+<pre class='uncov'>    #####:  120:        return false;</pre>
+<pre class='na'>        -:  121:    }</pre>
+<pre class='cov'>        1:  122:    out.write("S", 1);</pre>
+<pre class='cov'>        1:  123:    uint32_t count = static_cast&lt;uint32_t&gt;(size);</pre>
+<pre class='cov'>        1:  124:    out.write(reinterpret_cast&lt;const char*&gt;(&amp;count), sizeof(count));</pre>
+<pre class='cov'>        6:  125:    for (int i = 0; i &lt; size; ++i) {</pre>
+<pre class='cov'>        5:  126:        uint32_t len = static_cast&lt;uint32_t&gt;(data[i].size());</pre>
+<pre class='cov'>        5:  127:        out.write(reinterpret_cast&lt;const char*&gt;(&amp;len), sizeof(len));</pre>
+<pre class='cov'>        5:  128:        if (len &gt; 0) {</pre>
+<pre class='cov'>        5:  129:            out.write(data[i].data(), static_cast&lt;streamsize&gt;(len));</pre>
+<pre class='na'>        -:  130:        }</pre>
+<pre class='na'>        -:  131:    }</pre>
+<pre class='cov'>        1:  132:    return out.good();</pre>
+<pre class='cov'>        1:  133:}</pre>
+<pre class='na'>        -:  134:</pre>
+<pre class='cov'>        2:  135:bool MyStack::loadBinary(const string&amp; fileName) {</pre>
+<pre class='cov'>        2:  136:    ifstream in(fileName, ios::binary);</pre>
+<pre class='cov'>        2:  137:    if (!in) {</pre>
+<pre class='cov'>        1:  138:        return false;</pre>
+<pre class='na'>        -:  139:    }</pre>
+<pre class='cov'>        1:  140:    char type = 0;</pre>
+<pre class='cov'>       1*:  141:    if (!in.read(&amp;type, 1) || type != 'S') {</pre>
+<pre class='uncov'>    #####:  142:        return false;</pre>
+<pre class='na'>        -:  143:    }</pre>
+<pre class='cov'>        1:  144:    uint32_t count = 0;</pre>
+<pre class='cov'>        1:  145:    if (!in.read(reinterpret_cast&lt;char*&gt;(&amp;count), sizeof(count))) {</pre>
+<pre class='uncov'>    #####:  146:        return false;</pre>
+<pre class='na'>        -:  147:    }</pre>
+<pre class='cov'>        1:  148:    MyStack loaded;</pre>
+<pre class='cov'>        6:  149:    for (uint32_t i = 0; i &lt; count; ++i) {</pre>
+<pre class='cov'>        5:  150:        uint32_t len = 0;</pre>
+<pre class='cov'>        5:  151:        if (!in.read(reinterpret_cast&lt;char*&gt;(&amp;len), sizeof(len))) {</pre>
+<pre class='uncov'>    #####:  152:            return false;</pre>
+<pre class='na'>        -:  153:        }</pre>
+<pre class='cov'>       10:  154:        string item(static_cast&lt;size_t&gt;(len), '\0');</pre>
+<pre class='cov'>       5*:  155:        if (len &gt; 0 &amp;&amp; !in.read(&amp;item[0], static_cast&lt;streamsize&gt;(len))) {</pre>
+<pre class='uncov'>    #####:  156:            return false;</pre>
+<pre class='na'>        -:  157:        }</pre>
+<pre class='cov'>        5:  158:        loaded.push(item);</pre>
+<pre class='cov'>        5:  159:    }</pre>
+<pre class='cov'>        1:  160:    swap(loaded);</pre>
+<pre class='cov'>        1:  161:    return true;</pre>
+<pre class='cov'>        2:  162:}</pre>
+</body></html>

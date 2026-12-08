@@ -1,0 +1,320 @@
+        -:    0:Source:DoubleHashTable.cpp
+        -:    1:#include "DoubleHashTable.h"
+        -:    2:#include <cstdint>
+        -:    3:#include <fstream>
+        -:    4:#include <iostream>
+        -:    5:
+        -:    6:using namespace std;
+        -:    7:
+        -:    8:namespace {
+        -:    9:const string STATE_EMPTY = "0";
+        -:   10:const string STATE_OCCUPIED = "1";
+        -:   11:const string STATE_DELETED = "2";
+        -:   12:
+       14:   13:bool isPrime(int n) {
+       14:   14:    if (n < 2) {
+    #####:   15:        return false;
+        -:   16:    }
+       85:   17:    for (int i = 2; i * i <= n; ++i) {
+       75:   18:        if (n % i == 0) {
+        4:   19:            return false;
+        -:   20:        }
+        -:   21:    }
+       10:   22:    return true;
+        -:   23:}
+        -:   24:
+       10:   25:int nextPrime(int n) {
+      10*:   26:    int candidate = (n <= 2) ? 2 : (n % 2 == 0 ? n + 1 : n);
+       14:   27:    while (!isPrime(candidate)) {
+        4:   28:        candidate += 2;
+        -:   29:    }
+       10:   30:    return candidate;
+        -:   31:}
+        -:   32:
+      456:   33:uint32_t hashPrimary(const string& key, uint32_t mod) {
+      456:   34:    uint32_t h = 2166136261u;
+     2659:   35:    for (char ch : key) {
+     1747:   36:        h ^= static_cast<unsigned char>(ch);
+     1747:   37:        h *= 16777619u;
+        -:   38:    }
+      456:   39:    return h % mod;
+        -:   40:}
+        -:   41:
+      456:   42:uint32_t hashSecondary(const string& key, uint32_t mod) {
+      456:   43:    uint32_t h = 5381u;
+     2659:   44:    for (char ch : key) {
+     1747:   45:        h = h * 33u + static_cast<unsigned char>(ch);
+        -:   46:    }
+      456:   47:    return 1u + (h % (mod - 1u));
+        -:   48:}
+        -:   49:} // namespace
+        -:   50:
+        7:   51:DoubleHashTable::DoubleHashTable() : capacity(0), size(0), deletedCount(0) {
+        7:   52:    initBuckets(11);
+        7:   53:}
+        -:   54:
+        7:   55:DoubleHashTable::~DoubleHashTable() {
+        7:   56:    keys.create();
+        7:   57:    values.create();
+        7:   58:    states.create();
+        7:   59:}
+        -:   60:
+       18:   61:void DoubleHashTable::initBuckets(int newCap) {
+       18:   62:    keys.create();
+       18:   63:    values.create();
+       18:   64:    states.create();
+       18:   65:    capacity = newCap;
+       18:   66:    size = 0;
+       18:   67:    deletedCount = 0;
+      804:   68:    for (int i = 0; i < capacity; ++i) {
+     1572:   69:        keys.push_back("");
+     1572:   70:        values.push_back("");
+      786:   71:        states.push_back(STATE_EMPTY);
+        -:   72:    }
+       18:   73:}
+        -:   74:
+        1:   75:void DoubleHashTable::create() {
+        1:   76:    initBuckets(11);
+        1:   77:}
+        -:   78:
+       10:   79:void DoubleHashTable::rehash(int newCap) {
+       10:   80:    MyArray oldKeys;
+       10:   81:    MyArray oldValues;
+       10:   82:    MyArray oldStates;
+       10:   83:    oldKeys.swap(keys);
+       10:   84:    oldValues.swap(values);
+       10:   85:    oldStates.swap(states);
+       10:   86:    int oldCap = capacity;
+        -:   87:
+       10:   88:    initBuckets(nextPrime(newCap));
+      350:   89:    for (int i = 0; i < oldCap; ++i) {
+      340:   90:        if (oldStates.get(i) == STATE_OCCUPIED) {
+      232:   91:            insert(oldKeys.get(i), oldValues.get(i));
+        -:   92:        }
+        -:   93:    }
+       10:   94:}
+        -:   95:
+       40:   96:int DoubleHashTable::findSlot(const string& key) const {
+       40:   97:    uint32_t mod = static_cast<uint32_t>(capacity);
+       40:   98:    uint32_t h1 = hashPrimary(key, mod);
+       40:   99:    uint32_t h2 = hashSecondary(key, mod);
+        -:  100:
+       44:  101:    for (int step = 0; step < capacity; ++step) {
+       44:  102:        uint64_t pos = (static_cast<uint64_t>(h1) +
+       44:  103:                        static_cast<uint64_t>(step) * static_cast<uint64_t>(h2)) %
+       44:  104:                       mod;
+       44:  105:        int idx = static_cast<int>(pos);
+       44:  106:        const string st = states.get(idx);
+       44:  107:        if (st == STATE_EMPTY) {
+        4:  108:            return -1;
+        -:  109:        }
+       40:  110:        if (st == STATE_OCCUPIED && keys.get(idx) == key) {
+       36:  111:            return idx;
+        -:  112:        }
+       44:  113:    }
+    #####:  114:    return -1;
+        -:  115:}
+        -:  116:
+      416:  117:void DoubleHashTable::insert(const string& key, const string& value) {
+      416:  118:    if ((size + deletedCount + 1) * 10 >= capacity * 7) {
+       10:  119:        rehash(capacity * 2);
+        -:  120:    }
+        -:  121:
+      416:  122:    uint32_t mod = static_cast<uint32_t>(capacity);
+      416:  123:    uint32_t h1 = hashPrimary(key, mod);
+      416:  124:    uint32_t h2 = hashSecondary(key, mod);
+      416:  125:    int firstDeleted = -1;
+        -:  126:
+      593:  127:    for (int step = 0; step < capacity; ++step) {
+      593:  128:        uint64_t pos = (static_cast<uint64_t>(h1) +
+      593:  129:                        static_cast<uint64_t>(step) * static_cast<uint64_t>(h2)) %
+      593:  130:                       mod;
+      593:  131:        int idx = static_cast<int>(pos);
+      593:  132:        const string st = states.get(idx);
+        -:  133:
+      593:  134:        if (st == STATE_EMPTY) {
+      415:  135:            int target = (firstDeleted != -1) ? firstDeleted : idx;
+      415:  136:            if (firstDeleted != -1) {
+        1:  137:                --deletedCount;
+        -:  138:            }
+      415:  139:            keys.set(target, key);
+      415:  140:            values.set(target, value);
+      415:  141:            states.set(target, STATE_OCCUPIED);
+      415:  142:            ++size;
+      415:  143:            return;
+        -:  144:        }
+      178:  145:        if (st == STATE_DELETED && firstDeleted == -1) {
+        1:  146:            firstDeleted = idx;
+      177:  147:        } else if (st == STATE_OCCUPIED && keys.get(idx) == key) {
+        1:  148:            values.set(idx, value);
+        1:  149:            return;
+        -:  150:        }
+      593:  151:    }
+        -:  152:
+    #####:  153:    if (firstDeleted != -1) {
+    #####:  154:        --deletedCount;
+    #####:  155:        keys.set(firstDeleted, key);
+    #####:  156:        values.set(firstDeleted, value);
+    #####:  157:        states.set(firstDeleted, STATE_OCCUPIED);
+    #####:  158:        ++size;
+        -:  159:    }
+        -:  160:}
+        -:  161:
+        7:  162:string DoubleHashTable::get(const string& key) const {
+        7:  163:    int idx = findSlot(key);
+        7:  164:    if (idx == -1) {
+        4:  165:        return "NOT_FOUND";
+        -:  166:    }
+        5:  167:    return values.get(idx);
+        -:  168:}
+        -:  169:
+        2:  170:bool DoubleHashTable::contains(const string& key) const {
+        2:  171:    return findSlot(key) != -1;
+        -:  172:}
+        -:  173:
+       31:  174:bool DoubleHashTable::remove(const string& key) {
+       31:  175:    int idx = findSlot(key);
+       31:  176:    if (idx == -1) {
+        1:  177:        return false;
+        -:  178:    }
+       60:  179:    keys.set(idx, "");
+       60:  180:    values.set(idx, "");
+       30:  181:    states.set(idx, STATE_DELETED);
+       30:  182:    --size;
+       30:  183:    ++deletedCount;
+       30:  184:    return true;
+        -:  185:}
+        -:  186:
+        6:  187:int DoubleHashTable::getSize() const {
+        6:  188:    return size;
+        -:  189:}
+        -:  190:
+        2:  191:void DoubleHashTable::print() const {
+        2:  192:    if (size == 0) {
+        1:  193:        cout << "[EMPTY DOUBLE HASH TABLE]" << endl;
+        1:  194:        return;
+        -:  195:    }
+      198:  196:    for (int i = 0; i < capacity; ++i) {
+      197:  197:        if (states.get(i) == STATE_OCCUPIED) {
+       51:  198:            cout << "[" << i << "] " << keys.get(i) << " => " << values.get(i) << endl;
+        -:  199:        }
+        -:  200:    }
+        -:  201:}
+        -:  202:
+        2:  203:void DoubleHashTable::swap(DoubleHashTable& other) {
+        2:  204:    keys.swap(other.keys);
+        2:  205:    values.swap(other.values);
+        2:  206:    states.swap(other.states);
+        -:  207:
+        2:  208:    int tmpCap = capacity;
+        2:  209:    capacity = other.capacity;
+        2:  210:    other.capacity = tmpCap;
+        -:  211:
+        2:  212:    int tmpSize = size;
+        2:  213:    size = other.size;
+        2:  214:    other.size = tmpSize;
+        -:  215:
+        2:  216:    int tmpDel = deletedCount;
+        2:  217:    deletedCount = other.deletedCount;
+        2:  218:    other.deletedCount = tmpDel;
+        2:  219:}
+        -:  220:
+        1:  221:bool DoubleHashTable::saveToFile(const string& fileName) const {
+        1:  222:    ofstream out(fileName);
+        1:  223:    if (!out) {
+    #####:  224:        return false;
+        -:  225:    }
+        1:  226:    out << "H\n";
+      198:  227:    for (int i = 0; i < capacity; ++i) {
+      197:  228:        if (states.get(i) == STATE_OCCUPIED) {
+       51:  229:            out << keys.get(i) << "\n" << values.get(i) << "\n";
+        -:  230:        }
+        -:  231:    }
+        1:  232:    return out.good();
+        1:  233:}
+        -:  234:
+        4:  235:bool DoubleHashTable::loadFromFile(const string& fileName) {
+        4:  236:    ifstream in(fileName);
+        4:  237:    if (!in) {
+        1:  238:        return false;
+        -:  239:    }
+        3:  240:    string type;
+        3:  241:    if (!getline(in, type) || type != "H") {
+        1:  242:        return false;
+        -:  243:    }
+        2:  244:    DoubleHashTable loaded;
+        2:  245:    string key;
+        2:  246:    string val;
+       53:  247:    while (getline(in, key)) {
+       52:  248:        if (!getline(in, val)) {
+        1:  249:            return false;
+        -:  250:        }
+       51:  251:        loaded.insert(key, val);
+        -:  252:    }
+        1:  253:    swap(loaded);
+        1:  254:    return true;
+        4:  255:}
+        -:  256:
+        1:  257:bool DoubleHashTable::saveBinary(const string& fileName) const {
+        1:  258:    ofstream out(fileName, ios::binary);
+        1:  259:    if (!out) {
+    #####:  260:        return false;
+        -:  261:    }
+        1:  262:    out.write("H", 1);
+        1:  263:    uint32_t count = static_cast<uint32_t>(size);
+        1:  264:    out.write(reinterpret_cast<const char*>(&count), sizeof(count));
+      198:  265:    for (int i = 0; i < capacity; ++i) {
+      197:  266:        if (states.get(i) == STATE_OCCUPIED) {
+       51:  267:            string k = keys.get(i);
+       51:  268:            string v = values.get(i);
+       51:  269:            uint32_t kLen = static_cast<uint32_t>(k.size());
+       51:  270:            uint32_t vLen = static_cast<uint32_t>(v.size());
+       51:  271:            out.write(reinterpret_cast<const char*>(&kLen), sizeof(kLen));
+       51:  272:            if (kLen > 0) {
+       51:  273:                out.write(k.data(), static_cast<streamsize>(kLen));
+        -:  274:            }
+       51:  275:            out.write(reinterpret_cast<const char*>(&vLen), sizeof(vLen));
+       51:  276:            if (vLen > 0) {
+       51:  277:                out.write(v.data(), static_cast<streamsize>(vLen));
+        -:  278:            }
+       51:  279:        }
+        -:  280:    }
+        1:  281:    return out.good();
+        1:  282:}
+        -:  283:
+        4:  284:bool DoubleHashTable::loadBinary(const string& fileName) {
+        4:  285:    ifstream in(fileName, ios::binary);
+        4:  286:    if (!in) {
+        1:  287:        return false;
+        -:  288:    }
+        3:  289:    char type = 0;
+        3:  290:    if (!in.read(&type, 1) || type != 'H') {
+        1:  291:        return false;
+        -:  292:    }
+        2:  293:    uint32_t count = 0;
+        2:  294:    if (!in.read(reinterpret_cast<char*>(&count), sizeof(count))) {
+    #####:  295:        return false;
+        -:  296:    }
+        2:  297:    DoubleHashTable loaded;
+       53:  298:    for (uint32_t i = 0; i < count; ++i) {
+       52:  299:        uint32_t kLen = 0;
+       52:  300:        if (!in.read(reinterpret_cast<char*>(&kLen), sizeof(kLen))) {
+       1*:  301:            return false;
+        -:  302:        }
+      104:  303:        string k(static_cast<size_t>(kLen), '\0');
+       52:  304:        if (kLen > 0 && !in.read(&k[0], static_cast<streamsize>(kLen))) {
+        1:  305:            return false;
+        -:  306:        }
+       51:  307:        uint32_t vLen = 0;
+       51:  308:        if (!in.read(reinterpret_cast<char*>(&vLen), sizeof(vLen))) {
+    #####:  309:            return false;
+        -:  310:        }
+      102:  311:        string v(static_cast<size_t>(vLen), '\0');
+      51*:  312:        if (vLen > 0 && !in.read(&v[0], static_cast<streamsize>(vLen))) {
+    #####:  313:            return false;
+        -:  314:        }
+       51:  315:        loaded.insert(k, v);
+      103:  316:    }
+        1:  317:    swap(loaded);
+        1:  318:    return true;
+        4:  319:}

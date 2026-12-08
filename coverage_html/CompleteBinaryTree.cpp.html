@@ -1,0 +1,401 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>CompleteBinaryTree.cpp</title><style>body{font-family:Consolas,monospace;font-size:13px;margin:20px;}.cov{background:#d4f8d4;}.uncov{background:#ffd6d6;}.na{color:#666;}pre{margin:0;padding:1px 6px;}</style></head><body><h2>CompleteBinaryTree.cpp</h2>
+<pre class='na'>        -:    1:#include "CompleteBinaryTree.h"</pre>
+<pre class='na'>        -:    2:#include &lt;cstdint&gt;</pre>
+<pre class='na'>        -:    3:#include &lt;fstream&gt;</pre>
+<pre class='na'>        -:    4:#include &lt;iostream&gt;</pre>
+<pre class='na'>        -:    5:</pre>
+<pre class='na'>        -:    6:using namespace std;</pre>
+<pre class='na'>        -:    7:</pre>
+<pre class='cov'>        6:    8:CompleteBinaryTree::CompleteBinaryTree() : root(nullptr), nodeCount(0) {}</pre>
+<pre class='na'>        -:    9:</pre>
+<pre class='cov'>        6:   10:CompleteBinaryTree::~CompleteBinaryTree() {</pre>
+<pre class='cov'>        6:   11:    create();</pre>
+<pre class='cov'>        6:   12:}</pre>
+<pre class='na'>        -:   13:</pre>
+<pre class='cov'>       36:   14:void CompleteBinaryTree::clearNode(Node* node) {</pre>
+<pre class='cov'>       36:   15:    if (!node) {</pre>
+<pre class='cov'>       21:   16:        return;</pre>
+<pre class='na'>        -:   17:    }</pre>
+<pre class='cov'>       15:   18:    clearNode(node-&gt;left);</pre>
+<pre class='cov'>       15:   19:    clearNode(node-&gt;right);</pre>
+<pre class='cov'>       15:   20:    delete node;</pre>
+<pre class='na'>        -:   21:}</pre>
+<pre class='na'>        -:   22:</pre>
+<pre class='cov'>        6:   23:void CompleteBinaryTree::create() {</pre>
+<pre class='cov'>        6:   24:    clearNode(root);</pre>
+<pre class='cov'>        6:   25:    root = nullptr;</pre>
+<pre class='cov'>        6:   26:    nodeCount = 0;</pre>
+<pre class='cov'>        6:   27:}</pre>
+<pre class='na'>        -:   28:</pre>
+<pre class='cov'>       11:   29:void CompleteBinaryTree::collectBFS(Node** queue) const {</pre>
+<pre class='cov'>       11:   30:    if (!root) {</pre>
+<pre class='uncov'>    #####:   31:        return;</pre>
+<pre class='na'>        -:   32:    }</pre>
+<pre class='cov'>       11:   33:    int front = 0;</pre>
+<pre class='cov'>       11:   34:    int back = 0;</pre>
+<pre class='cov'>       11:   35:    queue[back++] = root;</pre>
+<pre class='cov'>       71:   36:    while (front &lt; back) {</pre>
+<pre class='cov'>       60:   37:        Node* cur = queue[front++];</pre>
+<pre class='cov'>       60:   38:        if (cur-&gt;left) {</pre>
+<pre class='cov'>       25:   39:            queue[back++] = cur-&gt;left;</pre>
+<pre class='na'>        -:   40:        }</pre>
+<pre class='cov'>       60:   41:        if (cur-&gt;right) {</pre>
+<pre class='cov'>       24:   42:            queue[back++] = cur-&gt;right;</pre>
+<pre class='na'>        -:   43:        }</pre>
+<pre class='na'>        -:   44:    }</pre>
+<pre class='na'>        -:   45:}</pre>
+<pre class='na'>        -:   46:</pre>
+<pre class='cov'>       18:   47:void CompleteBinaryTree::insert(const string&amp; value) {</pre>
+<pre class='cov'>      18*:   48:    Node* newNode = new Node(value);</pre>
+<pre class='cov'>       18:   49:    if (!root) {</pre>
+<pre class='cov'>        4:   50:        root = newNode;</pre>
+<pre class='cov'>        4:   51:        nodeCount = 1;</pre>
+<pre class='cov'>        4:   52:        return;</pre>
+<pre class='na'>        -:   53:    }</pre>
+<pre class='na'>        -:   54:</pre>
+<pre class='cov'>      14*:   55:    Node** queue = new Node*[static_cast&lt;size_t&gt;(nodeCount)];</pre>
+<pre class='cov'>       14:   56:    int front = 0;</pre>
+<pre class='cov'>       14:   57:    int back = 0;</pre>
+<pre class='cov'>       14:   58:    queue[back++] = root;</pre>
+<pre class='na'>        -:   59:</pre>
+<pre class='cov'>       24:   60:    while (front &lt; back) {</pre>
+<pre class='cov'>       24:   61:        Node* cur = queue[front++];</pre>
+<pre class='cov'>       24:   62:        if (!cur-&gt;left) {</pre>
+<pre class='cov'>        7:   63:            cur-&gt;left = newNode;</pre>
+<pre class='cov'>        7:   64:            newNode-&gt;parent = cur;</pre>
+<pre class='cov'>        7:   65:            break;</pre>
+<pre class='na'>        -:   66:        }</pre>
+<pre class='cov'>       17:   67:        queue[back++] = cur-&gt;left;</pre>
+<pre class='cov'>       17:   68:        if (!cur-&gt;right) {</pre>
+<pre class='cov'>        7:   69:            cur-&gt;right = newNode;</pre>
+<pre class='cov'>        7:   70:            newNode-&gt;parent = cur;</pre>
+<pre class='cov'>        7:   71:            break;</pre>
+<pre class='na'>        -:   72:        }</pre>
+<pre class='cov'>       10:   73:        queue[back++] = cur-&gt;right;</pre>
+<pre class='na'>        -:   74:    }</pre>
+<pre class='na'>        -:   75:</pre>
+<pre class='cov'>       14:   76:    delete[] queue;</pre>
+<pre class='cov'>       14:   77:    ++nodeCount;</pre>
+<pre class='na'>        -:   78:}</pre>
+<pre class='na'>        -:   79:</pre>
+<pre class='cov'>        5:   80:bool CompleteBinaryTree::find(const string&amp; value) const {</pre>
+<pre class='cov'>        5:   81:    if (!root) {</pre>
+<pre class='cov'>        1:   82:        return false;</pre>
+<pre class='na'>        -:   83:    }</pre>
+<pre class='cov'>       4*:   84:    Node** queue = new Node*[static_cast&lt;size_t&gt;(nodeCount)];</pre>
+<pre class='cov'>        4:   85:    collectBFS(queue);</pre>
+<pre class='cov'>        4:   86:    bool found = false;</pre>
+<pre class='cov'>       21:   87:    for (int i = 0; i &lt; nodeCount; ++i) {</pre>
+<pre class='cov'>       19:   88:        if (queue[i]-&gt;value == value) {</pre>
+<pre class='cov'>        2:   89:            found = true;</pre>
+<pre class='cov'>        2:   90:            break;</pre>
+<pre class='na'>        -:   91:        }</pre>
+<pre class='na'>        -:   92:    }</pre>
+<pre class='cov'>        4:   93:    delete[] queue;</pre>
+<pre class='cov'>        4:   94:    return found;</pre>
+<pre class='na'>        -:   95:}</pre>
+<pre class='na'>        -:   96:</pre>
+<pre class='cov'>        5:   97:bool CompleteBinaryTree::remove(const string&amp; value) {</pre>
+<pre class='cov'>        5:   98:    if (!root) {</pre>
+<pre class='cov'>        1:   99:        return false;</pre>
+<pre class='na'>        -:  100:    }</pre>
+<pre class='na'>        -:  101:</pre>
+<pre class='cov'>       4*:  102:    Node** queue = new Node*[static_cast&lt;size_t&gt;(nodeCount)];</pre>
+<pre class='cov'>        4:  103:    collectBFS(queue);</pre>
+<pre class='na'>        -:  104:</pre>
+<pre class='cov'>        4:  105:    Node* target = nullptr;</pre>
+<pre class='cov'>       14:  106:    for (int i = 0; i &lt; nodeCount; ++i) {</pre>
+<pre class='cov'>       13:  107:        if (queue[i]-&gt;value == value) {</pre>
+<pre class='cov'>        3:  108:            target = queue[i];</pre>
+<pre class='cov'>        3:  109:            break;</pre>
+<pre class='na'>        -:  110:        }</pre>
+<pre class='na'>        -:  111:    }</pre>
+<pre class='na'>        -:  112:</pre>
+<pre class='cov'>        4:  113:    if (!target) {</pre>
+<pre class='cov'>        1:  114:        delete[] queue;</pre>
+<pre class='cov'>        1:  115:        return false;</pre>
+<pre class='na'>        -:  116:    }</pre>
+<pre class='na'>        -:  117:</pre>
+<pre class='cov'>        3:  118:    if (nodeCount == 1) {</pre>
+<pre class='cov'>        1:  119:        delete root;</pre>
+<pre class='cov'>        1:  120:        root = nullptr;</pre>
+<pre class='cov'>        1:  121:        nodeCount = 0;</pre>
+<pre class='cov'>        1:  122:        delete[] queue;</pre>
+<pre class='cov'>        1:  123:        return true;</pre>
+<pre class='na'>        -:  124:    }</pre>
+<pre class='na'>        -:  125:</pre>
+<pre class='cov'>        2:  126:    Node* last = queue[nodeCount - 1];</pre>
+<pre class='cov'>        2:  127:    target-&gt;value = last-&gt;value;</pre>
+<pre class='na'>        -:  128:</pre>
+<pre class='cov'>        2:  129:    if (last-&gt;parent) {</pre>
+<pre class='cov'>        2:  130:        if (last-&gt;parent-&gt;left == last) {</pre>
+<pre class='cov'>        1:  131:            last-&gt;parent-&gt;left = nullptr;</pre>
+<pre class='na'>        -:  132:        } else {</pre>
+<pre class='cov'>        1:  133:            last-&gt;parent-&gt;right = nullptr;</pre>
+<pre class='na'>        -:  134:        }</pre>
+<pre class='na'>        -:  135:    }</pre>
+<pre class='cov'>        2:  136:    delete last;</pre>
+<pre class='cov'>        2:  137:    --nodeCount;</pre>
+<pre class='cov'>        2:  138:    delete[] queue;</pre>
+<pre class='cov'>        2:  139:    return true;</pre>
+<pre class='na'>        -:  140:}</pre>
+<pre class='na'>        -:  141:</pre>
+<pre class='cov'>        4:  142:bool CompleteBinaryTree::isComplete() const {</pre>
+<pre class='cov'>        4:  143:    if (!root) {</pre>
+<pre class='cov'>        1:  144:        return true;</pre>
+<pre class='na'>        -:  145:    }</pre>
+<pre class='cov'>       3*:  146:    Node** queue = new Node*[static_cast&lt;size_t&gt;(nodeCount)];</pre>
+<pre class='cov'>        3:  147:    int front = 0;</pre>
+<pre class='cov'>        3:  148:    int back = 0;</pre>
+<pre class='cov'>        3:  149:    queue[back++] = root;</pre>
+<pre class='cov'>        3:  150:    bool seenNull = false;</pre>
+<pre class='cov'>        3:  151:    bool ok = true;</pre>
+<pre class='na'>        -:  152:</pre>
+<pre class='cov'>       20:  153:    while (front &lt; back) {</pre>
+<pre class='cov'>       17:  154:        Node* cur = queue[front++];</pre>
+<pre class='cov'>       17:  155:        if (cur-&gt;left) {</pre>
+<pre class='cov'>        7:  156:            if (seenNull) {</pre>
+<pre class='uncov'>    #####:  157:                ok = false;</pre>
+<pre class='uncov'>    #####:  158:                break;</pre>
+<pre class='na'>        -:  159:            }</pre>
+<pre class='cov'>        7:  160:            queue[back++] = cur-&gt;left;</pre>
+<pre class='na'>        -:  161:        } else {</pre>
+<pre class='cov'>       10:  162:            seenNull = true;</pre>
+<pre class='na'>        -:  163:        }</pre>
+<pre class='cov'>       17:  164:        if (cur-&gt;right) {</pre>
+<pre class='cov'>        7:  165:            if (seenNull) {</pre>
+<pre class='uncov'>    #####:  166:                ok = false;</pre>
+<pre class='uncov'>    #####:  167:                break;</pre>
+<pre class='na'>        -:  168:            }</pre>
+<pre class='cov'>        7:  169:            queue[back++] = cur-&gt;right;</pre>
+<pre class='na'>        -:  170:        } else {</pre>
+<pre class='cov'>       10:  171:            seenNull = true;</pre>
+<pre class='na'>        -:  172:        }</pre>
+<pre class='na'>        -:  173:    }</pre>
+<pre class='na'>        -:  174:</pre>
+<pre class='cov'>        3:  175:    delete[] queue;</pre>
+<pre class='cov'>        3:  176:    return ok;</pre>
+<pre class='na'>        -:  177:}</pre>
+<pre class='na'>        -:  178:</pre>
+<pre class='cov'>       60:  179:void CompleteBinaryTree::collectInOrder(Node* node, string* out, int&amp; idx) const {</pre>
+<pre class='cov'>       60:  180:    if (!node) {</pre>
+<pre class='cov'>       32:  181:        return;</pre>
+<pre class='na'>        -:  182:    }</pre>
+<pre class='cov'>       28:  183:    collectInOrder(node-&gt;left, out, idx);</pre>
+<pre class='cov'>       28:  184:    out[idx++] = node-&gt;value;</pre>
+<pre class='cov'>       28:  185:    collectInOrder(node-&gt;right, out, idx);</pre>
+<pre class='na'>        -:  186:}</pre>
+<pre class='na'>        -:  187:</pre>
+<pre class='cov'>        3:  188:string CompleteBinaryTree::findSuccessor(const string&amp; value) const {</pre>
+<pre class='cov'>        3:  189:    if (!root) {</pre>
+<pre class='cov'>        2:  190:        return "NOT_FOUND";</pre>
+<pre class='na'>        -:  191:    }</pre>
+<pre class='cov'>      16*:  192:    string* order = new string[static_cast&lt;size_t&gt;(nodeCount)];</pre>
+<pre class='cov'>        2:  193:    int idx = 0;</pre>
+<pre class='cov'>        2:  194:    collectInOrder(root, order, idx);</pre>
+<pre class='cov'>        4:  195:    string res = "NOT_FOUND";</pre>
+<pre class='cov'>        8:  196:    for (int i = 0; i + 1 &lt; idx; ++i) {</pre>
+<pre class='cov'>        7:  197:        if (order[i] == value) {</pre>
+<pre class='cov'>        1:  198:            res = order[i + 1];</pre>
+<pre class='cov'>        1:  199:            break;</pre>
+<pre class='na'>        -:  200:        }</pre>
+<pre class='na'>        -:  201:    }</pre>
+<pre class='cov'>       18:  202:    delete[] order;</pre>
+<pre class='cov'>        2:  203:    return res;</pre>
+<pre class='cov'>        2:  204:}</pre>
+<pre class='na'>        -:  205:</pre>
+<pre class='cov'>        3:  206:string CompleteBinaryTree::findPredecessor(const string&amp; value) const {</pre>
+<pre class='cov'>        3:  207:    if (!root) {</pre>
+<pre class='cov'>        2:  208:        return "NOT_FOUND";</pre>
+<pre class='na'>        -:  209:    }</pre>
+<pre class='cov'>      16*:  210:    string* order = new string[static_cast&lt;size_t&gt;(nodeCount)];</pre>
+<pre class='cov'>        2:  211:    int idx = 0;</pre>
+<pre class='cov'>        2:  212:    collectInOrder(root, order, idx);</pre>
+<pre class='cov'>        4:  213:    string res = "NOT_FOUND";</pre>
+<pre class='cov'>       10:  214:    for (int i = 1; i &lt; idx; ++i) {</pre>
+<pre class='cov'>        9:  215:        if (order[i] == value) {</pre>
+<pre class='cov'>        1:  216:            res = order[i - 1];</pre>
+<pre class='cov'>        1:  217:            break;</pre>
+<pre class='na'>        -:  218:        }</pre>
+<pre class='na'>        -:  219:    }</pre>
+<pre class='cov'>       18:  220:    delete[] order;</pre>
+<pre class='cov'>        2:  221:    return res;</pre>
+<pre class='cov'>        2:  222:}</pre>
+<pre class='na'>        -:  223:</pre>
+<pre class='cov'>        6:  224:int CompleteBinaryTree::getSize() const {</pre>
+<pre class='cov'>        6:  225:    return nodeCount;</pre>
+<pre class='na'>        -:  226:}</pre>
+<pre class='na'>        -:  227:</pre>
+<pre class='cov'>       11:  228:void CompleteBinaryTree::printPreOrderHelper(Node* node) const {</pre>
+<pre class='cov'>       11:  229:    if (!node) {</pre>
+<pre class='cov'>        6:  230:        return;</pre>
+<pre class='na'>        -:  231:    }</pre>
+<pre class='cov'>        5:  232:    cout &lt;&lt; node-&gt;value &lt;&lt; " ";</pre>
+<pre class='cov'>        5:  233:    printPreOrderHelper(node-&gt;left);</pre>
+<pre class='cov'>        5:  234:    printPreOrderHelper(node-&gt;right);</pre>
+<pre class='na'>        -:  235:}</pre>
+<pre class='na'>        -:  236:</pre>
+<pre class='cov'>       11:  237:void CompleteBinaryTree::printInOrderHelper(Node* node) const {</pre>
+<pre class='cov'>       11:  238:    if (!node) {</pre>
+<pre class='cov'>        6:  239:        return;</pre>
+<pre class='na'>        -:  240:    }</pre>
+<pre class='cov'>        5:  241:    printInOrderHelper(node-&gt;left);</pre>
+<pre class='cov'>        5:  242:    cout &lt;&lt; node-&gt;value &lt;&lt; " ";</pre>
+<pre class='cov'>        5:  243:    printInOrderHelper(node-&gt;right);</pre>
+<pre class='na'>        -:  244:}</pre>
+<pre class='na'>        -:  245:</pre>
+<pre class='cov'>       11:  246:void CompleteBinaryTree::printPostOrderHelper(Node* node) const {</pre>
+<pre class='cov'>       11:  247:    if (!node) {</pre>
+<pre class='cov'>        6:  248:        return;</pre>
+<pre class='na'>        -:  249:    }</pre>
+<pre class='cov'>        5:  250:    printPostOrderHelper(node-&gt;left);</pre>
+<pre class='cov'>        5:  251:    printPostOrderHelper(node-&gt;right);</pre>
+<pre class='cov'>        5:  252:    cout &lt;&lt; node-&gt;value &lt;&lt; " ";</pre>
+<pre class='na'>        -:  253:}</pre>
+<pre class='na'>        -:  254:</pre>
+<pre class='cov'>       11:  255:void CompleteBinaryTree::printTreeHelper(Node* node, int depth) const {</pre>
+<pre class='cov'>       11:  256:    if (!node) {</pre>
+<pre class='cov'>        6:  257:        return;</pre>
+<pre class='na'>        -:  258:    }</pre>
+<pre class='cov'>        5:  259:    printTreeHelper(node-&gt;right, depth + 1);</pre>
+<pre class='cov'>       11:  260:    for (int i = 0; i &lt; depth; ++i) {</pre>
+<pre class='cov'>        6:  261:        cout &lt;&lt; "    ";</pre>
+<pre class='na'>        -:  262:    }</pre>
+<pre class='cov'>        5:  263:    cout &lt;&lt; node-&gt;value &lt;&lt; endl;</pre>
+<pre class='cov'>        5:  264:    printTreeHelper(node-&gt;left, depth + 1);</pre>
+<pre class='na'>        -:  265:}</pre>
+<pre class='na'>        -:  266:</pre>
+<pre class='cov'>        1:  267:void CompleteBinaryTree::printPreOrder() const {</pre>
+<pre class='cov'>        1:  268:    printPreOrderHelper(root);</pre>
+<pre class='cov'>        1:  269:    cout &lt;&lt; endl;</pre>
+<pre class='cov'>        1:  270:}</pre>
+<pre class='na'>        -:  271:</pre>
+<pre class='cov'>        1:  272:void CompleteBinaryTree::printInOrder() const {</pre>
+<pre class='cov'>        1:  273:    printInOrderHelper(root);</pre>
+<pre class='cov'>        1:  274:    cout &lt;&lt; endl;</pre>
+<pre class='cov'>        1:  275:}</pre>
+<pre class='na'>        -:  276:</pre>
+<pre class='cov'>        1:  277:void CompleteBinaryTree::printPostOrder() const {</pre>
+<pre class='cov'>        1:  278:    printPostOrderHelper(root);</pre>
+<pre class='cov'>        1:  279:    cout &lt;&lt; endl;</pre>
+<pre class='cov'>        1:  280:}</pre>
+<pre class='na'>        -:  281:</pre>
+<pre class='cov'>        2:  282:void CompleteBinaryTree::printBFS() const {</pre>
+<pre class='cov'>        2:  283:    if (!root) {</pre>
+<pre class='cov'>        1:  284:        cout &lt;&lt; "[EMPTY TREE]" &lt;&lt; endl;</pre>
+<pre class='cov'>        1:  285:        return;</pre>
+<pre class='na'>        -:  286:    }</pre>
+<pre class='cov'>       1*:  287:    Node** queue = new Node*[static_cast&lt;size_t&gt;(nodeCount)];</pre>
+<pre class='cov'>        1:  288:    collectBFS(queue);</pre>
+<pre class='cov'>        6:  289:    for (int i = 0; i &lt; nodeCount; ++i) {</pre>
+<pre class='cov'>        5:  290:        cout &lt;&lt; queue[i]-&gt;value &lt;&lt; " ";</pre>
+<pre class='na'>        -:  291:    }</pre>
+<pre class='cov'>        1:  292:    cout &lt;&lt; endl;</pre>
+<pre class='cov'>        1:  293:    delete[] queue;</pre>
+<pre class='na'>        -:  294:}</pre>
+<pre class='na'>        -:  295:</pre>
+<pre class='cov'>        2:  296:void CompleteBinaryTree::printTree() const {</pre>
+<pre class='cov'>        2:  297:    if (!root) {</pre>
+<pre class='cov'>        1:  298:        cout &lt;&lt; "[EMPTY TREE]" &lt;&lt; endl;</pre>
+<pre class='cov'>        1:  299:        return;</pre>
+<pre class='na'>        -:  300:    }</pre>
+<pre class='cov'>        1:  301:    printTreeHelper(root, 0);</pre>
+<pre class='na'>        -:  302:}</pre>
+<pre class='na'>        -:  303:</pre>
+<pre class='cov'>        2:  304:void CompleteBinaryTree::swap(CompleteBinaryTree&amp; other) {</pre>
+<pre class='cov'>        2:  305:    Node* tmpRoot = root;</pre>
+<pre class='cov'>        2:  306:    root = other.root;</pre>
+<pre class='cov'>        2:  307:    other.root = tmpRoot;</pre>
+<pre class='na'>        -:  308:</pre>
+<pre class='cov'>        2:  309:    int tmpCount = nodeCount;</pre>
+<pre class='cov'>        2:  310:    nodeCount = other.nodeCount;</pre>
+<pre class='cov'>        2:  311:    other.nodeCount = tmpCount;</pre>
+<pre class='cov'>        2:  312:}</pre>
+<pre class='na'>        -:  313:</pre>
+<pre class='cov'>        1:  314:bool CompleteBinaryTree::saveToFile(const string&amp; fileName) const {</pre>
+<pre class='cov'>        1:  315:    ofstream out(fileName);</pre>
+<pre class='cov'>        1:  316:    if (!out) {</pre>
+<pre class='uncov'>    #####:  317:        return false;</pre>
+<pre class='na'>        -:  318:    }</pre>
+<pre class='cov'>        1:  319:    out &lt;&lt; "T\n";</pre>
+<pre class='cov'>        1:  320:    if (root) {</pre>
+<pre class='cov'>       1*:  321:        Node** queue = new Node*[static_cast&lt;size_t&gt;(nodeCount)];</pre>
+<pre class='cov'>        1:  322:        collectBFS(queue);</pre>
+<pre class='cov'>        6:  323:        for (int i = 0; i &lt; nodeCount; ++i) {</pre>
+<pre class='cov'>        5:  324:            out &lt;&lt; queue[i]-&gt;value &lt;&lt; "\n";</pre>
+<pre class='na'>        -:  325:        }</pre>
+<pre class='cov'>        1:  326:        delete[] queue;</pre>
+<pre class='na'>        -:  327:    }</pre>
+<pre class='cov'>        1:  328:    return out.good();</pre>
+<pre class='cov'>        1:  329:}</pre>
+<pre class='na'>        -:  330:</pre>
+<pre class='cov'>        3:  331:bool CompleteBinaryTree::loadFromFile(const string&amp; fileName) {</pre>
+<pre class='cov'>        3:  332:    ifstream in(fileName);</pre>
+<pre class='cov'>        3:  333:    if (!in) {</pre>
+<pre class='cov'>        1:  334:        return false;</pre>
+<pre class='na'>        -:  335:    }</pre>
+<pre class='cov'>        2:  336:    string type;</pre>
+<pre class='cov'>        2:  337:    if (!getline(in, type) || type != "T") {</pre>
+<pre class='cov'>        1:  338:        return false;</pre>
+<pre class='na'>        -:  339:    }</pre>
+<pre class='cov'>        1:  340:    CompleteBinaryTree loaded;</pre>
+<pre class='cov'>        1:  341:    string line;</pre>
+<pre class='cov'>        6:  342:    while (getline(in, line)) {</pre>
+<pre class='cov'>        5:  343:        loaded.insert(line);</pre>
+<pre class='na'>        -:  344:    }</pre>
+<pre class='cov'>        1:  345:    swap(loaded);</pre>
+<pre class='cov'>        1:  346:    return true;</pre>
+<pre class='cov'>        3:  347:}</pre>
+<pre class='na'>        -:  348:</pre>
+<pre class='cov'>        1:  349:bool CompleteBinaryTree::saveBinary(const string&amp; fileName) const {</pre>
+<pre class='cov'>        1:  350:    ofstream out(fileName, ios::binary);</pre>
+<pre class='cov'>        1:  351:    if (!out) {</pre>
+<pre class='uncov'>    #####:  352:        return false;</pre>
+<pre class='na'>        -:  353:    }</pre>
+<pre class='cov'>        1:  354:    out.write("T", 1);</pre>
+<pre class='cov'>        1:  355:    uint32_t count = static_cast&lt;uint32_t&gt;(nodeCount);</pre>
+<pre class='cov'>        1:  356:    out.write(reinterpret_cast&lt;const char*&gt;(&amp;count), sizeof(count));</pre>
+<pre class='cov'>        1:  357:    if (root) {</pre>
+<pre class='cov'>       1*:  358:        Node** queue = new Node*[static_cast&lt;size_t&gt;(nodeCount)];</pre>
+<pre class='cov'>        1:  359:        collectBFS(queue);</pre>
+<pre class='cov'>        6:  360:        for (int i = 0; i &lt; nodeCount; ++i) {</pre>
+<pre class='cov'>        5:  361:            uint32_t len = static_cast&lt;uint32_t&gt;(queue[i]-&gt;value.size());</pre>
+<pre class='cov'>        5:  362:            out.write(reinterpret_cast&lt;const char*&gt;(&amp;len), sizeof(len));</pre>
+<pre class='cov'>        5:  363:            if (len &gt; 0) {</pre>
+<pre class='cov'>        5:  364:                out.write(queue[i]-&gt;value.data(), static_cast&lt;streamsize&gt;(len));</pre>
+<pre class='na'>        -:  365:            }</pre>
+<pre class='na'>        -:  366:        }</pre>
+<pre class='cov'>        1:  367:        delete[] queue;</pre>
+<pre class='na'>        -:  368:    }</pre>
+<pre class='cov'>        1:  369:    return out.good();</pre>
+<pre class='cov'>        1:  370:}</pre>
+<pre class='na'>        -:  371:</pre>
+<pre class='cov'>        4:  372:bool CompleteBinaryTree::loadBinary(const string&amp; fileName) {</pre>
+<pre class='cov'>        4:  373:    ifstream in(fileName, ios::binary);</pre>
+<pre class='cov'>        4:  374:    if (!in) {</pre>
+<pre class='cov'>        1:  375:        return false;</pre>
+<pre class='na'>        -:  376:    }</pre>
+<pre class='cov'>        3:  377:    char type = 0;</pre>
+<pre class='cov'>        3:  378:    if (!in.read(&amp;type, 1) || type != 'T') {</pre>
+<pre class='cov'>        1:  379:        return false;</pre>
+<pre class='na'>        -:  380:    }</pre>
+<pre class='cov'>        2:  381:    uint32_t count = 0;</pre>
+<pre class='cov'>        2:  382:    if (!in.read(reinterpret_cast&lt;char*&gt;(&amp;count), sizeof(count))) {</pre>
+<pre class='uncov'>    #####:  383:        return false;</pre>
+<pre class='na'>        -:  384:    }</pre>
+<pre class='cov'>        2:  385:    CompleteBinaryTree loaded;</pre>
+<pre class='cov'>        7:  386:    for (uint32_t i = 0; i &lt; count; ++i) {</pre>
+<pre class='cov'>        6:  387:        uint32_t len = 0;</pre>
+<pre class='cov'>        6:  388:        if (!in.read(reinterpret_cast&lt;char*&gt;(&amp;len), sizeof(len))) {</pre>
+<pre class='cov'>       1*:  389:            return false;</pre>
+<pre class='na'>        -:  390:        }</pre>
+<pre class='cov'>       12:  391:        string item(static_cast&lt;size_t&gt;(len), '\0');</pre>
+<pre class='cov'>        6:  392:        if (len &gt; 0 &amp;&amp; !in.read(&amp;item[0], static_cast&lt;streamsize&gt;(len))) {</pre>
+<pre class='cov'>        1:  393:            return false;</pre>
+<pre class='na'>        -:  394:        }</pre>
+<pre class='cov'>        5:  395:        loaded.insert(item);</pre>
+<pre class='cov'>        6:  396:    }</pre>
+<pre class='cov'>        1:  397:    swap(loaded);</pre>
+<pre class='cov'>        1:  398:    return true;</pre>
+<pre class='cov'>        4:  399:}</pre>
+</body></html>
