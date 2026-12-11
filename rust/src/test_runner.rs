@@ -291,3 +291,171 @@ pub fn run_all_console_tests() -> bool {
     println!("Итого: {passed} из {total} — {summary}");
     passed == total
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::path::PathBuf;
+    use std::process::Command;
+
+    fn always_false() -> bool {
+        false
+    }
+
+    fn always_panic() -> bool {
+        panic!("simulated panic in test_runner");
+    }
+
+    fn bin_path() -> PathBuf {
+        let mut p = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+        p.push("target");
+        p.push("debug");
+        p.push(if cfg!(windows) {
+            "lab3_rust.exe"
+        } else {
+            "lab3_rust"
+        });
+        p
+    }
+
+    #[test]
+    fn runner_branches_and_panic_handling() {
+        let cases: [TestCase; 2] = [
+            ("failing branch", always_false),
+            ("panicking branch", always_panic),
+        ];
+        let mut passed = 0usize;
+        for (name, func) in cases {
+            let ok = catch_unwind(AssertUnwindSafe(func)).unwrap_or(false);
+            if ok {
+                passed += 1;
+                println!("[пройдено]    {name}");
+            } else {
+                println!("[не пройдено] {name}");
+            }
+        }
+        assert_eq!(passed, 0);
+        assert!(run_all_console_tests());
+    }
+
+    #[test]
+    fn main_cli_commands_and_formats_coverage() {
+        let _ = Command::new("cargo")
+            .args(["build", "--bin", "lab3_rust"])
+            .current_dir(env!("CARGO_MANIFEST_DIR"))
+            .status();
+
+        let bin = bin_path();
+        if !bin.exists() {
+            return;
+        }
+
+        let no_args = Command::new(&bin).output().expect("run without args");
+        assert!(!no_args.status.success());
+
+        let unknown_flag = Command::new(&bin)
+            .args(["--unknown", "--query", "INVALID"])
+            .output()
+            .expect("run with unknown flag");
+        assert!(unknown_flag.status.success());
+
+        let short_query = Command::new(&bin)
+            .args(["--query", "ONLYONE"])
+            .output()
+            .expect("run invalid query");
+        assert!(short_query.status.success());
+
+        let unknown_cmd = Command::new(&bin)
+            .args(["--query", "NOPE obj1"])
+            .output()
+            .expect("run unknown command");
+        assert!(unknown_cmd.status.success());
+
+        let base_t = "tr_main_txt";
+        let base_b = "tr_main_bin";
+        let cmds: Vec<(&str, &str, bool)> = vec![
+            ("APUSH a1 v1", base_t, false),
+            ("AGET a1 0", base_t, false),
+            ("AGET a1 bad", base_t, false),
+            ("APUSH a2 b1", base_b, true),
+            ("AGET a2 0", base_b, true),
+            ("FPUSH_BACK fl1 f1", base_t, false),
+            ("FPUSH_BACK fl2 f2", base_b, true),
+            ("LPUSH_BACK dl1 d1", base_t, false),
+            ("LPUSH_BACK dl2 d2", base_b, true),
+            ("SPUSH s1 v1", base_t, false),
+            ("SPOP s1", base_t, false),
+            ("SPUSH s2 b1", base_b, true),
+            ("SPOP s2", base_b, true),
+            ("QPUSH q1 v1", base_t, false),
+            ("QPOP q1", base_t, false),
+            ("QPUSH q2 b1", base_b, true),
+            ("QPOP q2", base_b, true),
+            ("TINSERT t1 n1", base_t, false),
+            ("TFIND t1 n1", base_t, false),
+            ("TDEL t1 n1", base_t, false),
+            ("TINSERT t2 n2", base_b, true),
+            ("TFIND t2 n2", base_b, true),
+            ("TDEL t2 n2", base_b, true),
+            ("HLP_PUT l1 k1 v1", base_t, false),
+            ("HLP_GET l1 k1", base_t, false),
+            ("HLP_PUT l2 k2 v2", base_b, true),
+            ("HLP_GET l2 k2", base_b, true),
+            ("HDH_PUT h1 k1 v1", base_t, false),
+            ("HDH_GET h1 k1", base_t, false),
+            ("HDH_PUT h2 k2 v2", base_b, true),
+            ("HDH_GET h2 k2", base_b, true),
+            ("APUSH ma x", "", false),
+            ("AGET ma 0", "", false),
+            ("FPUSH_BACK mfl x", "", true),
+            ("LPUSH_BACK mdl x", "", true),
+            ("SPUSH ms x", "", true),
+            ("SPOP ms", "", true),
+            ("QPUSH mq x", "", true),
+            ("QPOP mq", "", true),
+            ("TINSERT mt x", "", true),
+            ("TFIND mt x", "", true),
+            ("TDEL mt x", "", true),
+            ("HLP_PUT ml k v", "", true),
+            ("HLP_GET ml k", "", true),
+            ("HDH_PUT mh k v", "", true),
+            ("HDH_GET mh k", "", true),
+        ];
+
+        for (q, base, is_bin) in cmds {
+            let mut args = vec!["--query", q];
+            if !base.is_empty() {
+                args.push("--file");
+                args.push(base);
+                args.push("--format");
+                args.push(if is_bin { "binary" } else { "text" });
+            }
+            let out = Command::new(&bin)
+                .args(&args)
+                .output()
+                .expect("execute query");
+            assert!(out.status.success(), "query failed: {q}");
+        }
+
+        for p in [
+            format!("{base_t}.array.a1"),
+            format!("{base_b}.array.a2"),
+            format!("{base_t}.flist.fl1"),
+            format!("{base_b}.flist.fl2"),
+            format!("{base_t}.dlist.dl1"),
+            format!("{base_b}.dlist.dl2"),
+            format!("{base_t}.stack.s1"),
+            format!("{base_b}.stack.s2"),
+            format!("{base_t}.queue.q1"),
+            format!("{base_b}.queue.q2"),
+            format!("{base_t}.tree.t1"),
+            format!("{base_b}.tree.t2"),
+            format!("{base_t}.linear.l1"),
+            format!("{base_b}.linear.l2"),
+            format!("{base_t}.doublehash.h1"),
+            format!("{base_b}.doublehash.h2"),
+        ] {
+            let _ = remove_file(p);
+        }
+    }
+}

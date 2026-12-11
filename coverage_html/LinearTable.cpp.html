@@ -33,7 +33,7 @@
 <pre class='na'>        -:   32:</pre>
 <pre class='cov'>      339:   33:uint32_t computeHash(const string&amp; key, uint32_t mod) {</pre>
 <pre class='cov'>      339:   34:    uint32_t h = 2166136261u;</pre>
-<pre class='cov'>     2307:   35:    for (char ch : key) {</pre>
+<pre class='cov'>     1968:   35:    for (char ch : key) {</pre>
 <pre class='cov'>     1629:   36:        h ^= static_cast&lt;unsigned char&gt;(ch);</pre>
 <pre class='cov'>     1629:   37:        h *= 16777619u;</pre>
 <pre class='na'>        -:   38:    }</pre>
@@ -284,7 +284,7 @@
 <pre class='cov'>       42:  283:        if (!in.read(reinterpret_cast&lt;char*&gt;(&amp;kLen), sizeof(kLen))) {</pre>
 <pre class='cov'>       1*:  284:            return false;</pre>
 <pre class='na'>        -:  285:        }</pre>
-<pre class='cov'>       84:  286:        string k(static_cast&lt;size_t&gt;(kLen), '\0');</pre>
+<pre class='cov'>       42:  286:        string k(static_cast&lt;size_t&gt;(kLen), '\0');</pre>
 <pre class='cov'>       42:  287:        if (kLen &gt; 0 &amp;&amp; !in.read(&amp;k[0], static_cast&lt;streamsize&gt;(kLen))) {</pre>
 <pre class='cov'>        1:  288:            return false;</pre>
 <pre class='na'>        -:  289:        }</pre>
@@ -292,12 +292,12 @@
 <pre class='cov'>       41:  291:        if (!in.read(reinterpret_cast&lt;char*&gt;(&amp;vLen), sizeof(vLen))) {</pre>
 <pre class='uncov'>    #####:  292:            return false;</pre>
 <pre class='na'>        -:  293:        }</pre>
-<pre class='cov'>       82:  294:        string v(static_cast&lt;size_t&gt;(vLen), '\0');</pre>
+<pre class='cov'>       41:  294:        string v(static_cast&lt;size_t&gt;(vLen), '\0');</pre>
 <pre class='cov'>      41*:  295:        if (vLen &gt; 0 &amp;&amp; !in.read(&amp;v[0], static_cast&lt;streamsize&gt;(vLen))) {</pre>
 <pre class='uncov'>    #####:  296:            return false;</pre>
 <pre class='na'>        -:  297:        }</pre>
 <pre class='cov'>       41:  298:        loaded.insert(k, v);</pre>
-<pre class='cov'>       83:  299:    }</pre>
+<pre class='cov'>       42:  299:    }</pre>
 <pre class='cov'>        1:  300:    swap(loaded);</pre>
 <pre class='cov'>        1:  301:    return true;</pre>
 <pre class='cov'>        4:  302:}</pre>

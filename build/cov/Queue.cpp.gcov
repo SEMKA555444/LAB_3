@@ -170,7 +170,7 @@
         9:  169:        if (!in.read(reinterpret_cast<char*>(&len), sizeof(len))) {
     #####:  170:            return false;
         -:  171:        }
-       18:  172:        string item(static_cast<size_t>(len), '\0');
+        9:  172:        string item(static_cast<size_t>(len), '\0');
        9*:  173:        if (len > 0 && !in.read(&item[0], static_cast<streamsize>(len))) {
     #####:  174:            return false;
         -:  175:        }

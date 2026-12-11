@@ -5,6 +5,9 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+find_package(GTest REQUIRED)
+include(GoogleTest)
+
 set(COMMON_SOURCES
     array.cpp
     linkedList.cpp
@@ -20,6 +23,8 @@ add_executable(lab3 main.cpp ${COMMON_SOURCES})
 add_executable(tests_main tests/tests_main.cpp ${COMMON_SOURCES})
 add_executable(benchmark_app benchmark.cpp ${COMMON_SOURCES})
 
+target_link_libraries(tests_main PRIVATE GTest::gtest_main)
+
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     set(STRICT_FLAGS -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion)
     target_compile_options(lab3 PRIVATE ${STRICT_FLAGS})
@@ -28,4 +33,4 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
 endif()
 
 enable_testing()
-add_test(NAME UnitTests COMMAND tests_main)
+gtest_discover_tests(tests_main)

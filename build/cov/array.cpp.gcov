@@ -174,7 +174,7 @@
         4:  173:        if (!in.read(reinterpret_cast<char*>(&len), sizeof(len))) {
        1*:  174:            return false;
         -:  175:        }
-        8:  176:        string item(static_cast<size_t>(len), '\0');
+        4:  176:        string item(static_cast<size_t>(len), '\0');
         4:  177:        if (len > 0 && !in.read(&item[0], static_cast<streamsize>(len))) {
         1:  178:            return false;
         -:  179:        }

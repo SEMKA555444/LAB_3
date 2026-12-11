@@ -33,7 +33,7 @@
         -:   32:
       339:   33:uint32_t computeHash(const string& key, uint32_t mod) {
       339:   34:    uint32_t h = 2166136261u;
-     2307:   35:    for (char ch : key) {
+     1968:   35:    for (char ch : key) {
      1629:   36:        h ^= static_cast<unsigned char>(ch);
      1629:   37:        h *= 16777619u;
         -:   38:    }
@@ -284,7 +284,7 @@
        42:  283:        if (!in.read(reinterpret_cast<char*>(&kLen), sizeof(kLen))) {
        1*:  284:            return false;
         -:  285:        }
-       84:  286:        string k(static_cast<size_t>(kLen), '\0');
+       42:  286:        string k(static_cast<size_t>(kLen), '\0');
        42:  287:        if (kLen > 0 && !in.read(&k[0], static_cast<streamsize>(kLen))) {
         1:  288:            return false;
         -:  289:        }
@@ -292,12 +292,12 @@
        41:  291:        if (!in.read(reinterpret_cast<char*>(&vLen), sizeof(vLen))) {
     #####:  292:            return false;
         -:  293:        }
-       82:  294:        string v(static_cast<size_t>(vLen), '\0');
+       41:  294:        string v(static_cast<size_t>(vLen), '\0');
       41*:  295:        if (vLen > 0 && !in.read(&v[0], static_cast<streamsize>(vLen))) {
     #####:  296:            return false;
         -:  297:        }
        41:  298:        loaded.insert(k, v);
-       83:  299:    }
+       42:  299:    }
         1:  300:    swap(loaded);
         1:  301:    return true;
         4:  302:}

@@ -20,14 +20,14 @@
         -:   19:    }
         7:   20:}
         -:   21:
-        3:   22:void ForwardList::push_front(const string& val) {
-       3*:   23:    Node* newNode = new Node(val);
-        3:   24:    newNode->next = head;
-        3:   25:    head = newNode;
-        3:   26:}
+        4:   22:void ForwardList::push_front(const string& val) {
+        4:   23:    Node* newNode = new Node(val);
+        4:   24:    newNode->next = head;
+        4:   25:    head = newNode;
+        4:   26:}
         -:   27:
        13:   28:void ForwardList::push_back(const string& val) {
-      13*:   29:    Node* newNode = new Node(val);
+       13:   29:    Node* newNode = new Node(val);
        13:   30:    if (!head) {
         5:   31:        head = newNode;
         5:   32:        return;
@@ -47,7 +47,7 @@
         3:   46:    if (!cur) {
         2:   47:        return;
         -:   48:    }
-       1*:   49:    Node* newNode = new Node(val);
+        1:   49:    Node* newNode = new Node(val);
         1:   50:    newNode->next = cur->next;
         1:   51:    cur->next = newNode;
         -:   52:}
@@ -67,38 +67,38 @@
         2:   66:    if (!cur->next) {
         1:   67:        return;
         -:   68:    }
-       1*:   69:    Node* newNode = new Node(val);
+        1:   69:    Node* newNode = new Node(val);
         1:   70:    newNode->next = cur->next;
         1:   71:    cur->next = newNode;
         -:   72:}
         -:   73:
-        4:   74:void ForwardList::remove(const string& val) {
-        4:   75:    if (!head) {
+        3:   74:void ForwardList::remove(const string& val) {
+        3:   75:    if (!head) {
         1:   76:        return;
         -:   77:    }
-        3:   78:    if (head->value == val) {
+        2:   78:    if (head->value == val) {
         1:   79:        pop_front();
         1:   80:        return;
         -:   81:    }
-        2:   82:    Node* cur = head;
-        3:   83:    while (cur->next && cur->next->value != val) {
+        1:   82:    Node* cur = head;
+        2:   83:    while (cur->next && cur->next->value != val) {
         1:   84:        cur = cur->next;
         -:   85:    }
-        2:   86:    if (!cur->next) {
+        1:   86:    if (!cur->next) {
         1:   87:        return;
         -:   88:    }
-        1:   89:    Node* tmp = cur->next;
-        1:   90:    cur->next = tmp->next;
-        1:   91:    delete tmp;
+    #####:   89:    Node* tmp = cur->next;
+    #####:   90:    cur->next = tmp->next;
+    #####:   91:    delete tmp;
         -:   92:}
         -:   93:
         5:   94:void ForwardList::pop_front() {
         5:   95:    if (!head) {
-        2:   96:        return;
+        1:   96:        return;
         -:   97:    }
-        3:   98:    Node* tmp = head;
-        3:   99:    head = head->next;
-        3:  100:    delete tmp;
+        4:   98:    Node* tmp = head;
+        4:   99:    head = head->next;
+        4:  100:    delete tmp;
         -:  101:}
         -:  102:
         3:  103:void ForwardList::pop_back() {
@@ -106,22 +106,22 @@
         1:  105:        return;
         -:  106:    }
         2:  107:    if (!head->next) {
-        2:  108:        delete head;
-        2:  109:        head = nullptr;
-        2:  110:        return;
+        1:  108:        delete head;
+        1:  109:        head = nullptr;
+        1:  110:        return;
         -:  111:    }
-    #####:  112:    Node* cur = head;
-    #####:  113:    while (cur->next->next) {
+        1:  112:    Node* cur = head;
+        1:  113:    while (cur->next->next) {
     #####:  114:        cur = cur->next;
         -:  115:    }
-    #####:  116:    delete cur->next;
-    #####:  117:    cur->next = nullptr;
+        1:  116:    delete cur->next;
+        1:  117:    cur->next = nullptr;
         -:  118:}
         -:  119:
         2:  120:void ForwardList::remove_after(const string& target) {
         2:  121:    Node* cur = head;
-        4:  122:    while (cur && cur->value != target) {
-        2:  123:        cur = cur->next;
+        5:  122:    while (cur && cur->value != target) {
+        3:  123:        cur = cur->next;
         -:  124:    }
         2:  125:    if (cur && cur->next) {
         1:  126:        Node* tmp = cur->next;
@@ -130,34 +130,34 @@
         -:  129:    }
         2:  130:}
         -:  131:
-        4:  132:void ForwardList::remove_before(const string& target) {
-        4:  133:    if (!head || !head->next || head->value == target) {
-        1:  134:        return;
+        5:  132:void ForwardList::remove_before(const string& target) {
+        5:  133:    if (!head || !head->next || head->value == target) {
+        2:  134:        return;
         -:  135:    }
         3:  136:    if (head->next->value == target) {
-        2:  137:        pop_front();
-        2:  138:        return;
+        1:  137:        pop_front();
+        1:  138:        return;
         -:  139:    }
-        1:  140:    Node* prev = head;
-        2:  141:    while (prev->next->next && prev->next->next->value != target) {
+        2:  140:    Node* prev = head;
+        3:  141:    while (prev->next->next && prev->next->next->value != target) {
         1:  142:        prev = prev->next;
         -:  143:    }
-        1:  144:    if (prev->next->next) {
-    #####:  145:        Node* tmp = prev->next;
-    #####:  146:        prev->next = tmp->next;
-    #####:  147:        delete tmp;
+        2:  144:    if (prev->next->next) {
+        1:  145:        Node* tmp = prev->next;
+        1:  146:        prev->next = tmp->next;
+        1:  147:        delete tmp;
         -:  148:    }
         -:  149:}
         -:  150:
-        2:  151:bool ForwardList::find(const string& val) const {
-        2:  152:    Node* cur = head;
-        3:  153:    while (cur) {
-        2:  154:        if (cur->value == val) {
-        1:  155:            return true;
+       14:  151:bool ForwardList::find(const string& val) const {
+       14:  152:    Node* cur = head;
+       37:  153:    while (cur) {
+       27:  154:        if (cur->value == val) {
+        4:  155:            return true;
         -:  156:        }
-        1:  157:        cur = cur->next;
+       23:  157:        cur = cur->next;
         -:  158:    }
-        1:  159:    return false;
+       10:  159:    return false;
         -:  160:}
         -:  161:
         2:  162:void ForwardList::print() const {
@@ -174,19 +174,19 @@
         1:  173:    cout << endl;
         -:  174:}
         -:  175:
-        3:  176:string ForwardList::get_first() const {
-        8:  177:    return head ? head->value : "EMPTY";
+       13:  176:string ForwardList::get_first() const {
+       23:  177:    return head ? head->value : "EMPTY";
         -:  178:}
         -:  179:
-        3:  180:string ForwardList::get_last() const {
-        3:  181:    if (!head) {
-        2:  182:        return "EMPTY";
+       12:  180:string ForwardList::get_last() const {
+       12:  181:    if (!head) {
+       10:  182:        return "EMPTY";
         -:  183:    }
-        2:  184:    Node* cur = head;
-        5:  185:    while (cur->next) {
-        3:  186:        cur = cur->next;
+        7:  184:    Node* cur = head;
+       19:  185:    while (cur->next) {
+       12:  186:        cur = cur->next;
         -:  187:    }
-        2:  188:    return cur->value;
+        7:  188:    return cur->value;
         -:  189:}
         -:  190:
         2:  191:void ForwardList::swap(ForwardList& other) {
@@ -267,7 +267,7 @@
         4:  266:        if (!in.read(reinterpret_cast<char*>(&len), sizeof(len))) {
        1*:  267:            return false;
         -:  268:        }
-        8:  269:        string item(static_cast<size_t>(len), '\0');
+        4:  269:        string item(static_cast<size_t>(len), '\0');
         4:  270:        if (len > 0 && !in.read(&item[0], static_cast<streamsize>(len))) {
         1:  271:            return false;
         -:  272:        }

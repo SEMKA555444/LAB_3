@@ -20,14 +20,14 @@
 <pre class='na'>        -:   19:    }</pre>
 <pre class='cov'>        7:   20:}</pre>
 <pre class='na'>        -:   21:</pre>
-<pre class='cov'>        3:   22:void ForwardList::push_front(const string&amp; val) {</pre>
-<pre class='cov'>       3*:   23:    Node* newNode = new Node(val);</pre>
-<pre class='cov'>        3:   24:    newNode-&gt;next = head;</pre>
-<pre class='cov'>        3:   25:    head = newNode;</pre>
-<pre class='cov'>        3:   26:}</pre>
+<pre class='cov'>        4:   22:void ForwardList::push_front(const string&amp; val) {</pre>
+<pre class='cov'>        4:   23:    Node* newNode = new Node(val);</pre>
+<pre class='cov'>        4:   24:    newNode-&gt;next = head;</pre>
+<pre class='cov'>        4:   25:    head = newNode;</pre>
+<pre class='cov'>        4:   26:}</pre>
 <pre class='na'>        -:   27:</pre>
 <pre class='cov'>       13:   28:void ForwardList::push_back(const string&amp; val) {</pre>
-<pre class='cov'>      13*:   29:    Node* newNode = new Node(val);</pre>
+<pre class='cov'>       13:   29:    Node* newNode = new Node(val);</pre>
 <pre class='cov'>       13:   30:    if (!head) {</pre>
 <pre class='cov'>        5:   31:        head = newNode;</pre>
 <pre class='cov'>        5:   32:        return;</pre>
@@ -47,7 +47,7 @@
 <pre class='cov'>        3:   46:    if (!cur) {</pre>
 <pre class='cov'>        2:   47:        return;</pre>
 <pre class='na'>        -:   48:    }</pre>
-<pre class='cov'>       1*:   49:    Node* newNode = new Node(val);</pre>
+<pre class='cov'>        1:   49:    Node* newNode = new Node(val);</pre>
 <pre class='cov'>        1:   50:    newNode-&gt;next = cur-&gt;next;</pre>
 <pre class='cov'>        1:   51:    cur-&gt;next = newNode;</pre>
 <pre class='na'>        -:   52:}</pre>
@@ -67,38 +67,38 @@
 <pre class='cov'>        2:   66:    if (!cur-&gt;next) {</pre>
 <pre class='cov'>        1:   67:        return;</pre>
 <pre class='na'>        -:   68:    }</pre>
-<pre class='cov'>       1*:   69:    Node* newNode = new Node(val);</pre>
+<pre class='cov'>        1:   69:    Node* newNode = new Node(val);</pre>
 <pre class='cov'>        1:   70:    newNode-&gt;next = cur-&gt;next;</pre>
 <pre class='cov'>        1:   71:    cur-&gt;next = newNode;</pre>
 <pre class='na'>        -:   72:}</pre>
 <pre class='na'>        -:   73:</pre>
-<pre class='cov'>        4:   74:void ForwardList::remove(const string&amp; val) {</pre>
-<pre class='cov'>        4:   75:    if (!head) {</pre>
+<pre class='cov'>        3:   74:void ForwardList::remove(const string&amp; val) {</pre>
+<pre class='cov'>        3:   75:    if (!head) {</pre>
 <pre class='cov'>        1:   76:        return;</pre>
 <pre class='na'>        -:   77:    }</pre>
-<pre class='cov'>        3:   78:    if (head-&gt;value == val) {</pre>
+<pre class='cov'>        2:   78:    if (head-&gt;value == val) {</pre>
 <pre class='cov'>        1:   79:        pop_front();</pre>
 <pre class='cov'>        1:   80:        return;</pre>
 <pre class='na'>        -:   81:    }</pre>
-<pre class='cov'>        2:   82:    Node* cur = head;</pre>
-<pre class='cov'>        3:   83:    while (cur-&gt;next &amp;&amp; cur-&gt;next-&gt;value != val) {</pre>
+<pre class='cov'>        1:   82:    Node* cur = head;</pre>
+<pre class='cov'>        2:   83:    while (cur-&gt;next &amp;&amp; cur-&gt;next-&gt;value != val) {</pre>
 <pre class='cov'>        1:   84:        cur = cur-&gt;next;</pre>
 <pre class='na'>        -:   85:    }</pre>
-<pre class='cov'>        2:   86:    if (!cur-&gt;next) {</pre>
+<pre class='cov'>        1:   86:    if (!cur-&gt;next) {</pre>
 <pre class='cov'>        1:   87:        return;</pre>
 <pre class='na'>        -:   88:    }</pre>
-<pre class='cov'>        1:   89:    Node* tmp = cur-&gt;next;</pre>
-<pre class='cov'>        1:   90:    cur-&gt;next = tmp-&gt;next;</pre>
-<pre class='cov'>        1:   91:    delete tmp;</pre>
+<pre class='uncov'>    #####:   89:    Node* tmp = cur-&gt;next;</pre>
+<pre class='uncov'>    #####:   90:    cur-&gt;next = tmp-&gt;next;</pre>
+<pre class='uncov'>    #####:   91:    delete tmp;</pre>
 <pre class='na'>        -:   92:}</pre>
 <pre class='na'>        -:   93:</pre>
 <pre class='cov'>        5:   94:void ForwardList::pop_front() {</pre>
 <pre class='cov'>        5:   95:    if (!head) {</pre>
-<pre class='cov'>        2:   96:        return;</pre>
+<pre class='cov'>        1:   96:        return;</pre>
 <pre class='na'>        -:   97:    }</pre>
-<pre class='cov'>        3:   98:    Node* tmp = head;</pre>
-<pre class='cov'>        3:   99:    head = head-&gt;next;</pre>
-<pre class='cov'>        3:  100:    delete tmp;</pre>
+<pre class='cov'>        4:   98:    Node* tmp = head;</pre>
+<pre class='cov'>        4:   99:    head = head-&gt;next;</pre>
+<pre class='cov'>        4:  100:    delete tmp;</pre>
 <pre class='na'>        -:  101:}</pre>
 <pre class='na'>        -:  102:</pre>
 <pre class='cov'>        3:  103:void ForwardList::pop_back() {</pre>
@@ -106,22 +106,22 @@
 <pre class='cov'>        1:  105:        return;</pre>
 <pre class='na'>        -:  106:    }</pre>
 <pre class='cov'>        2:  107:    if (!head-&gt;next) {</pre>
-<pre class='cov'>        2:  108:        delete head;</pre>
-<pre class='cov'>        2:  109:        head = nullptr;</pre>
-<pre class='cov'>        2:  110:        return;</pre>
+<pre class='cov'>        1:  108:        delete head;</pre>
+<pre class='cov'>        1:  109:        head = nullptr;</pre>
+<pre class='cov'>        1:  110:        return;</pre>
 <pre class='na'>        -:  111:    }</pre>
-<pre class='uncov'>    #####:  112:    Node* cur = head;</pre>
-<pre class='uncov'>    #####:  113:    while (cur-&gt;next-&gt;next) {</pre>
+<pre class='cov'>        1:  112:    Node* cur = head;</pre>
+<pre class='cov'>        1:  113:    while (cur-&gt;next-&gt;next) {</pre>
 <pre class='uncov'>    #####:  114:        cur = cur-&gt;next;</pre>
 <pre class='na'>        -:  115:    }</pre>
-<pre class='uncov'>    #####:  116:    delete cur-&gt;next;</pre>
-<pre class='uncov'>    #####:  117:    cur-&gt;next = nullptr;</pre>
+<pre class='cov'>        1:  116:    delete cur-&gt;next;</pre>
+<pre class='cov'>        1:  117:    cur-&gt;next = nullptr;</pre>
 <pre class='na'>        -:  118:}</pre>
 <pre class='na'>        -:  119:</pre>
 <pre class='cov'>        2:  120:void ForwardList::remove_after(const string&amp; target) {</pre>
 <pre class='cov'>        2:  121:    Node* cur = head;</pre>
-<pre class='cov'>        4:  122:    while (cur &amp;&amp; cur-&gt;value != target) {</pre>
-<pre class='cov'>        2:  123:        cur = cur-&gt;next;</pre>
+<pre class='cov'>        5:  122:    while (cur &amp;&amp; cur-&gt;value != target) {</pre>
+<pre class='cov'>        3:  123:        cur = cur-&gt;next;</pre>
 <pre class='na'>        -:  124:    }</pre>
 <pre class='cov'>        2:  125:    if (cur &amp;&amp; cur-&gt;next) {</pre>
 <pre class='cov'>        1:  126:        Node* tmp = cur-&gt;next;</pre>
@@ -130,34 +130,34 @@
 <pre class='na'>        -:  129:    }</pre>
 <pre class='cov'>        2:  130:}</pre>
 <pre class='na'>        -:  131:</pre>
-<pre class='cov'>        4:  132:void ForwardList::remove_before(const string&amp; target) {</pre>
-<pre class='cov'>        4:  133:    if (!head || !head-&gt;next || head-&gt;value == target) {</pre>
-<pre class='cov'>        1:  134:        return;</pre>
+<pre class='cov'>        5:  132:void ForwardList::remove_before(const string&amp; target) {</pre>
+<pre class='cov'>        5:  133:    if (!head || !head-&gt;next || head-&gt;value == target) {</pre>
+<pre class='cov'>        2:  134:        return;</pre>
 <pre class='na'>        -:  135:    }</pre>
 <pre class='cov'>        3:  136:    if (head-&gt;next-&gt;value == target) {</pre>
-<pre class='cov'>        2:  137:        pop_front();</pre>
-<pre class='cov'>        2:  138:        return;</pre>
+<pre class='cov'>        1:  137:        pop_front();</pre>
+<pre class='cov'>        1:  138:        return;</pre>
 <pre class='na'>        -:  139:    }</pre>
-<pre class='cov'>        1:  140:    Node* prev = head;</pre>
-<pre class='cov'>        2:  141:    while (prev-&gt;next-&gt;next &amp;&amp; prev-&gt;next-&gt;next-&gt;value != target) {</pre>
+<pre class='cov'>        2:  140:    Node* prev = head;</pre>
+<pre class='cov'>        3:  141:    while (prev-&gt;next-&gt;next &amp;&amp; prev-&gt;next-&gt;next-&gt;value != target) {</pre>
 <pre class='cov'>        1:  142:        prev = prev-&gt;next;</pre>
 <pre class='na'>        -:  143:    }</pre>
-<pre class='cov'>        1:  144:    if (prev-&gt;next-&gt;next) {</pre>
-<pre class='uncov'>    #####:  145:        Node* tmp = prev-&gt;next;</pre>
-<pre class='uncov'>    #####:  146:        prev-&gt;next = tmp-&gt;next;</pre>
-<pre class='uncov'>    #####:  147:        delete tmp;</pre>
+<pre class='cov'>        2:  144:    if (prev-&gt;next-&gt;next) {</pre>
+<pre class='cov'>        1:  145:        Node* tmp = prev-&gt;next;</pre>
+<pre class='cov'>        1:  146:        prev-&gt;next = tmp-&gt;next;</pre>
+<pre class='cov'>        1:  147:        delete tmp;</pre>
 <pre class='na'>        -:  148:    }</pre>
 <pre class='na'>        -:  149:}</pre>
 <pre class='na'>        -:  150:</pre>
-<pre class='cov'>        2:  151:bool ForwardList::find(const string&amp; val) const {</pre>
-<pre class='cov'>        2:  152:    Node* cur = head;</pre>
-<pre class='cov'>        3:  153:    while (cur) {</pre>
-<pre class='cov'>        2:  154:        if (cur-&gt;value == val) {</pre>
-<pre class='cov'>        1:  155:            return true;</pre>
+<pre class='cov'>       14:  151:bool ForwardList::find(const string&amp; val) const {</pre>
+<pre class='cov'>       14:  152:    Node* cur = head;</pre>
+<pre class='cov'>       37:  153:    while (cur) {</pre>
+<pre class='cov'>       27:  154:        if (cur-&gt;value == val) {</pre>
+<pre class='cov'>        4:  155:            return true;</pre>
 <pre class='na'>        -:  156:        }</pre>
-<pre class='cov'>        1:  157:        cur = cur-&gt;next;</pre>
+<pre class='cov'>       23:  157:        cur = cur-&gt;next;</pre>
 <pre class='na'>        -:  158:    }</pre>
-<pre class='cov'>        1:  159:    return false;</pre>
+<pre class='cov'>       10:  159:    return false;</pre>
 <pre class='na'>        -:  160:}</pre>
 <pre class='na'>        -:  161:</pre>
 <pre class='cov'>        2:  162:void ForwardList::print() const {</pre>
@@ -174,19 +174,19 @@
 <pre class='cov'>        1:  173:    cout &lt;&lt; endl;</pre>
 <pre class='na'>        -:  174:}</pre>
 <pre class='na'>        -:  175:</pre>
-<pre class='cov'>        3:  176:string ForwardList::get_first() const {</pre>
-<pre class='cov'>        8:  177:    return head ? head-&gt;value : "EMPTY";</pre>
+<pre class='cov'>       13:  176:string ForwardList::get_first() const {</pre>
+<pre class='cov'>       23:  177:    return head ? head-&gt;value : "EMPTY";</pre>
 <pre class='na'>        -:  178:}</pre>
 <pre class='na'>        -:  179:</pre>
-<pre class='cov'>        3:  180:string ForwardList::get_last() const {</pre>
-<pre class='cov'>        3:  181:    if (!head) {</pre>
-<pre class='cov'>        2:  182:        return "EMPTY";</pre>
+<pre class='cov'>       12:  180:string ForwardList::get_last() const {</pre>
+<pre class='cov'>       12:  181:    if (!head) {</pre>
+<pre class='cov'>       10:  182:        return "EMPTY";</pre>
 <pre class='na'>        -:  183:    }</pre>
-<pre class='cov'>        2:  184:    Node* cur = head;</pre>
-<pre class='cov'>        5:  185:    while (cur-&gt;next) {</pre>
-<pre class='cov'>        3:  186:        cur = cur-&gt;next;</pre>
+<pre class='cov'>        7:  184:    Node* cur = head;</pre>
+<pre class='cov'>       19:  185:    while (cur-&gt;next) {</pre>
+<pre class='cov'>       12:  186:        cur = cur-&gt;next;</pre>
 <pre class='na'>        -:  187:    }</pre>
-<pre class='cov'>        2:  188:    return cur-&gt;value;</pre>
+<pre class='cov'>        7:  188:    return cur-&gt;value;</pre>
 <pre class='na'>        -:  189:}</pre>
 <pre class='na'>        -:  190:</pre>
 <pre class='cov'>        2:  191:void ForwardList::swap(ForwardList&amp; other) {</pre>
@@ -267,7 +267,7 @@
 <pre class='cov'>        4:  266:        if (!in.read(reinterpret_cast&lt;char*&gt;(&amp;len), sizeof(len))) {</pre>
 <pre class='cov'>       1*:  267:            return false;</pre>
 <pre class='na'>        -:  268:        }</pre>
-<pre class='cov'>        8:  269:        string item(static_cast&lt;size_t&gt;(len), '\0');</pre>
+<pre class='cov'>        4:  269:        string item(static_cast&lt;size_t&gt;(len), '\0');</pre>
 <pre class='cov'>        4:  270:        if (len &gt; 0 &amp;&amp; !in.read(&amp;item[0], static_cast&lt;streamsize&gt;(len))) {</pre>
 <pre class='cov'>        1:  271:            return false;</pre>
 <pre class='na'>        -:  272:        }</pre>

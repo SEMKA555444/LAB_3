@@ -46,7 +46,7 @@
 <pre class='na'>        -:   45:}</pre>
 <pre class='na'>        -:   46:</pre>
 <pre class='cov'>       18:   47:void CompleteBinaryTree::insert(const string&amp; value) {</pre>
-<pre class='cov'>      18*:   48:    Node* newNode = new Node(value);</pre>
+<pre class='cov'>       18:   48:    Node* newNode = new Node(value);</pre>
 <pre class='cov'>       18:   49:    if (!root) {</pre>
 <pre class='cov'>        4:   50:        root = newNode;</pre>
 <pre class='cov'>        4:   51:        nodeCount = 1;</pre>
@@ -193,7 +193,7 @@
 <pre class='cov'>      16*:  192:    string* order = new string[static_cast&lt;size_t&gt;(nodeCount)];</pre>
 <pre class='cov'>        2:  193:    int idx = 0;</pre>
 <pre class='cov'>        2:  194:    collectInOrder(root, order, idx);</pre>
-<pre class='cov'>        4:  195:    string res = "NOT_FOUND";</pre>
+<pre class='cov'>        2:  195:    string res = "NOT_FOUND";</pre>
 <pre class='cov'>        8:  196:    for (int i = 0; i + 1 &lt; idx; ++i) {</pre>
 <pre class='cov'>        7:  197:        if (order[i] == value) {</pre>
 <pre class='cov'>        1:  198:            res = order[i + 1];</pre>
@@ -211,7 +211,7 @@
 <pre class='cov'>      16*:  210:    string* order = new string[static_cast&lt;size_t&gt;(nodeCount)];</pre>
 <pre class='cov'>        2:  211:    int idx = 0;</pre>
 <pre class='cov'>        2:  212:    collectInOrder(root, order, idx);</pre>
-<pre class='cov'>        4:  213:    string res = "NOT_FOUND";</pre>
+<pre class='cov'>        2:  213:    string res = "NOT_FOUND";</pre>
 <pre class='cov'>       10:  214:    for (int i = 1; i &lt; idx; ++i) {</pre>
 <pre class='cov'>        9:  215:        if (order[i] == value) {</pre>
 <pre class='cov'>        1:  216:            res = order[i - 1];</pre>
@@ -389,7 +389,7 @@
 <pre class='cov'>        6:  388:        if (!in.read(reinterpret_cast&lt;char*&gt;(&amp;len), sizeof(len))) {</pre>
 <pre class='cov'>       1*:  389:            return false;</pre>
 <pre class='na'>        -:  390:        }</pre>
-<pre class='cov'>       12:  391:        string item(static_cast&lt;size_t&gt;(len), '\0');</pre>
+<pre class='cov'>        6:  391:        string item(static_cast&lt;size_t&gt;(len), '\0');</pre>
 <pre class='cov'>        6:  392:        if (len &gt; 0 &amp;&amp; !in.read(&amp;item[0], static_cast&lt;streamsize&gt;(len))) {</pre>
 <pre class='cov'>        1:  393:            return false;</pre>
 <pre class='na'>        -:  394:        }</pre>

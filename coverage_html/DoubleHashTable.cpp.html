@@ -33,7 +33,7 @@
 <pre class='na'>        -:   32:</pre>
 <pre class='cov'>      456:   33:uint32_t hashPrimary(const string&amp; key, uint32_t mod) {</pre>
 <pre class='cov'>      456:   34:    uint32_t h = 2166136261u;</pre>
-<pre class='cov'>     2659:   35:    for (char ch : key) {</pre>
+<pre class='cov'>     2203:   35:    for (char ch : key) {</pre>
 <pre class='cov'>     1747:   36:        h ^= static_cast&lt;unsigned char&gt;(ch);</pre>
 <pre class='cov'>     1747:   37:        h *= 16777619u;</pre>
 <pre class='na'>        -:   38:    }</pre>
@@ -42,7 +42,7 @@
 <pre class='na'>        -:   41:</pre>
 <pre class='cov'>      456:   42:uint32_t hashSecondary(const string&amp; key, uint32_t mod) {</pre>
 <pre class='cov'>      456:   43:    uint32_t h = 5381u;</pre>
-<pre class='cov'>     2659:   44:    for (char ch : key) {</pre>
+<pre class='cov'>     2203:   44:    for (char ch : key) {</pre>
 <pre class='cov'>     1747:   45:        h = h * 33u + static_cast&lt;unsigned char&gt;(ch);</pre>
 <pre class='na'>        -:   46:    }</pre>
 <pre class='cov'>      456:   47:    return 1u + (h % (mod - 1u));</pre>
@@ -301,7 +301,7 @@
 <pre class='cov'>       52:  300:        if (!in.read(reinterpret_cast&lt;char*&gt;(&amp;kLen), sizeof(kLen))) {</pre>
 <pre class='cov'>       1*:  301:            return false;</pre>
 <pre class='na'>        -:  302:        }</pre>
-<pre class='cov'>      104:  303:        string k(static_cast&lt;size_t&gt;(kLen), '\0');</pre>
+<pre class='cov'>       52:  303:        string k(static_cast&lt;size_t&gt;(kLen), '\0');</pre>
 <pre class='cov'>       52:  304:        if (kLen &gt; 0 &amp;&amp; !in.read(&amp;k[0], static_cast&lt;streamsize&gt;(kLen))) {</pre>
 <pre class='cov'>        1:  305:            return false;</pre>
 <pre class='na'>        -:  306:        }</pre>
@@ -309,12 +309,12 @@
 <pre class='cov'>       51:  308:        if (!in.read(reinterpret_cast&lt;char*&gt;(&amp;vLen), sizeof(vLen))) {</pre>
 <pre class='uncov'>    #####:  309:            return false;</pre>
 <pre class='na'>        -:  310:        }</pre>
-<pre class='cov'>      102:  311:        string v(static_cast&lt;size_t&gt;(vLen), '\0');</pre>
+<pre class='cov'>       51:  311:        string v(static_cast&lt;size_t&gt;(vLen), '\0');</pre>
 <pre class='cov'>      51*:  312:        if (vLen &gt; 0 &amp;&amp; !in.read(&amp;v[0], static_cast&lt;streamsize&gt;(vLen))) {</pre>
 <pre class='uncov'>    #####:  313:            return false;</pre>
 <pre class='na'>        -:  314:        }</pre>
 <pre class='cov'>       51:  315:        loaded.insert(k, v);</pre>
-<pre class='cov'>      103:  316:    }</pre>
+<pre class='cov'>       52:  316:    }</pre>
 <pre class='cov'>        1:  317:    swap(loaded);</pre>
 <pre class='cov'>        1:  318:    return true;</pre>
 <pre class='cov'>        4:  319:}</pre>

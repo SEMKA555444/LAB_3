@@ -152,7 +152,7 @@
         5:  151:        if (!in.read(reinterpret_cast<char*>(&len), sizeof(len))) {
     #####:  152:            return false;
         -:  153:        }
-       10:  154:        string item(static_cast<size_t>(len), '\0');
+        5:  154:        string item(static_cast<size_t>(len), '\0');
        5*:  155:        if (len > 0 && !in.read(&item[0], static_cast<streamsize>(len))) {
     #####:  156:            return false;
         -:  157:        }

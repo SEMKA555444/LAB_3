@@ -1,0 +1,185 @@
+        -:    0:Source:array.cpp
+        -:    1:#include "array.h"
+        -:    2:#include <cstdint>
+        -:    3:#include <fstream>
+        -:    4:#include <iostream>
+        -:    5:
+        -:    6:using namespace std;
+        -:    7:
+      107:    8:MyArray::MyArray() : data(nullptr), size(0), capacity(0) {}
+        -:    9:
+      107:   10:MyArray::~MyArray() {
+      107:   11:    create();
+      107:   12:}
+        -:   13:
+      254:   14:void MyArray::create() {
+     5854:   15:    delete[] data;
+      254:   16:    data = nullptr;
+      254:   17:    size = 0;
+      254:   18:    capacity = 0;
+      254:   19:}
+        -:   20:
+     4147:   21:void MyArray::ensureCapacity(int minCapacity) {
+     4147:   22:    if (capacity >= minCapacity) {
+     3705:   23:        return;
+        -:   24:    }
+      442:   25:    int newCap = (capacity == 0) ? 4 : capacity * 2;
+      442:   26:    while (newCap < minCapacity) {
+    #####:   27:        newCap *= 2;
+        -:   28:    }
+   11202*:   29:    string* newData = new string[static_cast<size_t>(newCap)];
+     5602:   30:    for (int i = 0; i < size; ++i) {
+     5160:   31:        newData[i] = data[i];
+        -:   32:    }
+     5602:   33:    delete[] data;
+      442:   34:    data = newData;
+      442:   35:    capacity = newCap;
+        -:   36:}
+        -:   37:
+     4145:   38:void MyArray::push_back(const string& value) {
+     4145:   39:    ensureCapacity(size + 1);
+     4145:   40:    data[size++] = value;
+     4145:   41:}
+        -:   42:
+        4:   43:void MyArray::insert_at(int index, const string& value) {
+        4:   44:    if (index < 0 || index > size) {
+        2:   45:        return;
+        -:   46:    }
+        2:   47:    ensureCapacity(size + 1);
+       18:   48:    for (int i = size; i > index; --i) {
+       16:   49:        data[i] = data[i - 1];
+        -:   50:    }
+        2:   51:    data[index] = value;
+        2:   52:    ++size;
+        -:   53:}
+        -:   54:
+        2:   55:void MyArray::remove_at(int index) {
+        2:   56:    if (index < 0 || index >= size) {
+        1:   57:        return;
+        -:   58:    }
+       12:   59:    for (int i = index; i < size - 1; ++i) {
+       11:   60:        data[i] = data[i + 1];
+        -:   61:    }
+        1:   62:    --size;
+        -:   63:}
+        -:   64:
+     4354:   65:string MyArray::get(int index) const {
+     4354:   66:    if (index < 0 || index >= size) {
+        4:   67:        return "ERROR: Index out of bounds";
+        -:   68:    }
+     4352:   69:    return data[index];
+        -:   70:}
+        -:   71:
+     2323:   72:void MyArray::set(int index, const string& value) {
+     2323:   73:    if (index < 0 || index >= size) {
+        1:   74:        return;
+        -:   75:    }
+     2322:   76:    data[index] = value;
+        -:   77:}
+        -:   78:
+        6:   79:int MyArray::length() const {
+        6:   80:    return size;
+        -:   81:}
+        -:   82:
+        2:   83:void MyArray::print() const {
+        2:   84:    if (size == 0) {
+        1:   85:        cout << "[EMPTY]" << endl;
+        1:   86:        return;
+        -:   87:    }
+        1:   88:    cout << "[ ";
+       12:   89:    for (int i = 0; i < size; ++i) {
+       11:   90:        cout << data[i] << " ";
+        -:   91:    }
+        1:   92:    cout << "]" << endl;
+        -:   93:}
+        -:   94:
+       72:   95:void MyArray::swap(MyArray& other) {
+       72:   96:    string* tmpData = data;
+       72:   97:    data = other.data;
+       72:   98:    other.data = tmpData;
+        -:   99:
+       72:  100:    int tmpSize = size;
+       72:  101:    size = other.size;
+       72:  102:    other.size = tmpSize;
+        -:  103:
+       72:  104:    int tmpCap = capacity;
+       72:  105:    capacity = other.capacity;
+       72:  106:    other.capacity = tmpCap;
+       72:  107:}
+        -:  108:
+        1:  109:bool MyArray::saveToFile(const string& fileName) const {
+        1:  110:    ofstream out(fileName);
+        1:  111:    if (!out) {
+    #####:  112:        return false;
+        -:  113:    }
+        1:  114:    out << "A\n";
+        4:  115:    for (int i = 0; i < size; ++i) {
+        3:  116:        out << data[i] << "\n";
+        -:  117:    }
+        1:  118:    return out.good();
+        1:  119:}
+        -:  120:
+        3:  121:bool MyArray::loadFromFile(const string& fileName) {
+        3:  122:    ifstream in(fileName);
+        3:  123:    if (!in) {
+        1:  124:        return false;
+        -:  125:    }
+        2:  126:    string type;
+        2:  127:    if (!getline(in, type) || type != "A") {
+        1:  128:        return false;
+        -:  129:    }
+        1:  130:    MyArray loaded;
+        1:  131:    string line;
+        4:  132:    while (getline(in, line)) {
+        3:  133:        loaded.push_back(line);
+        -:  134:    }
+        1:  135:    swap(loaded);
+        1:  136:    return true;
+        3:  137:}
+        -:  138:
+        1:  139:bool MyArray::saveBinary(const string& fileName) const {
+        1:  140:    ofstream out(fileName, ios::binary);
+        1:  141:    if (!out) {
+    #####:  142:        return false;
+        -:  143:    }
+        1:  144:    out.write("A", 1);
+        1:  145:    uint32_t count = static_cast<uint32_t>(size);
+        1:  146:    out.write(reinterpret_cast<const char*>(&count), sizeof(count));
+        4:  147:    for (int i = 0; i < size; ++i) {
+        3:  148:        uint32_t len = static_cast<uint32_t>(data[i].size());
+        3:  149:        out.write(reinterpret_cast<const char*>(&len), sizeof(len));
+        3:  150:        if (len > 0) {
+        2:  151:            out.write(data[i].data(), static_cast<streamsize>(len));
+        -:  152:        }
+        -:  153:    }
+        1:  154:    return out.good();
+        1:  155:}
+        -:  156:
+        5:  157:bool MyArray::loadBinary(const string& fileName) {
+        5:  158:    ifstream in(fileName, ios::binary);
+        5:  159:    if (!in) {
+        1:  160:        return false;
+        -:  161:    }
+        4:  162:    char type = 0;
+        4:  163:    if (!in.read(&type, 1) || type != 'A') {
+        1:  164:        return false;
+        -:  165:    }
+        3:  166:    uint32_t count = 0;
+        3:  167:    if (!in.read(reinterpret_cast<char*>(&count), sizeof(count))) {
+        1:  168:        return false;
+        -:  169:    }
+        2:  170:    MyArray loaded;
+        5:  171:    for (uint32_t i = 0; i < count; ++i) {
+        4:  172:        uint32_t len = 0;
+        4:  173:        if (!in.read(reinterpret_cast<char*>(&len), sizeof(len))) {
+       1*:  174:            return false;
+        -:  175:        }
+        4:  176:        string item(static_cast<size_t>(len), '\0');
+        4:  177:        if (len > 0 && !in.read(&item[0], static_cast<streamsize>(len))) {
+        1:  178:            return false;
+        -:  179:        }
+        3:  180:        loaded.push_back(item);
+        4:  181:    }
+        1:  182:    swap(loaded);
+        1:  183:    return true;
+        5:  184:}

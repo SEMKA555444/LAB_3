@@ -1,0 +1,290 @@
+        -:    0:Source:doublyList.cpp
+        -:    1:#include "doublyList.h"
+        -:    2:#include <cstdint>
+        -:    3:#include <fstream>
+        -:    4:#include <iostream>
+        -:    5:
+        -:    6:using namespace std;
+        -:    7:
+        6:    8:DoubleList::DoubleList() : head(nullptr), tail(nullptr) {}
+        -:    9:
+        6:   10:DoubleList::~DoubleList() {
+        6:   11:    create();
+        6:   12:}
+        -:   13:
+        6:   14:void DoubleList::create() {
+       18:   15:    while (head) {
+        6:   16:        Node* tmp = head;
+        6:   17:        head = head->next;
+        6:   18:        delete tmp;
+        -:   19:    }
+        6:   20:    tail = nullptr;
+        6:   21:}
+        -:   22:
+        2:   23:void DoubleList::push_front(const string& val) {
+        2:   24:    Node* newNode = new Node(val);
+        2:   25:    if (!head) {
+        1:   26:        head = tail = newNode;
+        1:   27:        return;
+        -:   28:    }
+        1:   29:    newNode->next = head;
+        1:   30:    head->prev = newNode;
+        1:   31:    head = newNode;
+        -:   32:}
+        -:   33:
+       10:   34:void DoubleList::push_back(const string& val) {
+       10:   35:    Node* newNode = new Node(val);
+       10:   36:    if (!tail) {
+        6:   37:        head = tail = newNode;
+        6:   38:        return;
+        -:   39:    }
+        4:   40:    newNode->prev = tail;
+        4:   41:    tail->next = newNode;
+        4:   42:    tail = newNode;
+        -:   43:}
+        -:   44:
+        2:   45:void DoubleList::insert_after(const string& target, const string& val) {
+        2:   46:    Node* cur = head;
+        6:   47:    while (cur && cur->value != target) {
+        4:   48:        cur = cur->next;
+        -:   49:    }
+        2:   50:    if (!cur) {
+        1:   51:        return;
+        -:   52:    }
+        1:   53:    Node* newNode = new Node(val);
+        1:   54:    newNode->next = cur->next;
+        1:   55:    newNode->prev = cur;
+        1:   56:    if (cur->next) {
+    #####:   57:        cur->next->prev = newNode;
+        -:   58:    } else {
+        1:   59:        tail = newNode;
+        -:   60:    }
+        1:   61:    cur->next = newNode;
+        -:   62:}
+        -:   63:
+        3:   64:void DoubleList::insert_before(const string& target, const string& val) {
+        3:   65:    Node* cur = head;
+       11:   66:    while (cur && cur->value != target) {
+        8:   67:        cur = cur->next;
+        -:   68:    }
+        3:   69:    if (!cur) {
+        1:   70:        return;
+        -:   71:    }
+        2:   72:    Node* newNode = new Node(val);
+        2:   73:    newNode->prev = cur->prev;
+        2:   74:    newNode->next = cur;
+        2:   75:    if (cur->prev) {
+        1:   76:        cur->prev->next = newNode;
+        -:   77:    } else {
+        1:   78:        head = newNode;
+        -:   79:    }
+        2:   80:    cur->prev = newNode;
+        -:   81:}
+        -:   82:
+        4:   83:void DoubleList::remove(const string& val) {
+        4:   84:    Node* cur = head;
+        5:   85:    while (cur) {
+        3:   86:        if (cur->value == val) {
+        2:   87:            if (cur->prev) {
+    #####:   88:                cur->prev->next = cur->next;
+        -:   89:            } else {
+        2:   90:                head = cur->next;
+        -:   91:            }
+        2:   92:            if (cur->next) {
+        1:   93:                cur->next->prev = cur->prev;
+        -:   94:            } else {
+        1:   95:                tail = cur->prev;
+        -:   96:            }
+        2:   97:            delete cur;
+        2:   98:            return;
+        -:   99:        }
+        1:  100:        cur = cur->next;
+        -:  101:    }
+        -:  102:}
+        -:  103:
+        3:  104:void DoubleList::pop_front() {
+        3:  105:    if (!head) {
+        1:  106:        return;
+        -:  107:    }
+        2:  108:    Node* tmp = head;
+        2:  109:    head = head->next;
+        2:  110:    if (head) {
+        1:  111:        head->prev = nullptr;
+        -:  112:    } else {
+        1:  113:        tail = nullptr;
+        -:  114:    }
+        2:  115:    delete tmp;
+        -:  116:}
+        -:  117:
+        3:  118:void DoubleList::pop_back() {
+        3:  119:    if (!tail) {
+        1:  120:        return;
+        -:  121:    }
+        2:  122:    Node* tmp = tail;
+        2:  123:    tail = tail->prev;
+        2:  124:    if (tail) {
+    #####:  125:        tail->next = nullptr;
+        -:  126:    } else {
+        2:  127:        head = nullptr;
+        -:  128:    }
+        2:  129:    delete tmp;
+        -:  130:}
+        -:  131:
+        3:  132:void DoubleList::remove_after(const string& target) {
+        3:  133:    Node* cur = head;
+        7:  134:    while (cur && cur->value != target) {
+        4:  135:        cur = cur->next;
+        -:  136:    }
+        3:  137:    if (cur && cur->next) {
+        2:  138:        Node* tmp = cur->next;
+        2:  139:        cur->next = tmp->next;
+        2:  140:        if (tmp->next) {
+        1:  141:            tmp->next->prev = cur;
+        -:  142:        } else {
+        1:  143:            tail = cur;
+        -:  144:        }
+        2:  145:        delete tmp;
+        -:  146:    }
+        3:  147:}
+        -:  148:
+        3:  149:void DoubleList::remove_before(const string& target) {
+        3:  150:    Node* cur = head;
+        5:  151:    while (cur && cur->value != target) {
+        2:  152:        cur = cur->next;
+        -:  153:    }
+        3:  154:    if (cur && cur->prev) {
+        1:  155:        Node* tmp = cur->prev;
+        1:  156:        cur->prev = tmp->prev;
+        1:  157:        if (tmp->prev) {
+        1:  158:            tmp->prev->next = cur;
+        -:  159:        } else {
+    #####:  160:            head = cur;
+        -:  161:        }
+        1:  162:        delete tmp;
+        -:  163:    }
+        3:  164:}
+        -:  165:
+       14:  166:bool DoubleList::find(const string& val) const {
+       14:  167:    Node* cur = head;
+       37:  168:    while (cur) {
+       27:  169:        if (cur->value == val) {
+        4:  170:            return true;
+        -:  171:        }
+       23:  172:        cur = cur->next;
+        -:  173:    }
+       10:  174:    return false;
+        -:  175:}
+        -:  176:
+        2:  177:void DoubleList::print() const {
+        2:  178:    if (!head) {
+        1:  179:        cout << "-> EMPTY" << endl;
+        1:  180:        return;
+        -:  181:    }
+        1:  182:    cout << "-> ";
+        1:  183:    Node* cur = head;
+        3:  184:    while (cur) {
+        2:  185:        cout << cur->value << " ";
+        2:  186:        cur = cur->next;
+        -:  187:    }
+        1:  188:    cout << endl;
+        -:  189:}
+        -:  190:
+       11:  191:string DoubleList::get_first() const {
+       21:  192:    return head ? head->value : "EMPTY";
+        -:  193:}
+        -:  194:
+       12:  195:string DoubleList::get_last() const {
+       22:  196:    return tail ? tail->value : "EMPTY";
+        -:  197:}
+        -:  198:
+        2:  199:void DoubleList::swap(DoubleList& other) {
+        2:  200:    Node* tmpHead = head;
+        2:  201:    head = other.head;
+        2:  202:    other.head = tmpHead;
+        -:  203:
+        2:  204:    Node* tmpTail = tail;
+        2:  205:    tail = other.tail;
+        2:  206:    other.tail = tmpTail;
+        2:  207:}
+        -:  208:
+        1:  209:bool DoubleList::saveToFile(const string& fileName) const {
+        1:  210:    ofstream out(fileName);
+        1:  211:    if (!out) {
+    #####:  212:        return false;
+        -:  213:    }
+        1:  214:    out << "D\n";
+        1:  215:    Node* cur = head;
+        3:  216:    while (cur) {
+        2:  217:        out << cur->value << "\n";
+        2:  218:        cur = cur->next;
+        -:  219:    }
+        1:  220:    return out.good();
+        1:  221:}
+        -:  222:
+        3:  223:bool DoubleList::loadFromFile(const string& fileName) {
+        3:  224:    ifstream in(fileName);
+        3:  225:    if (!in) {
+        1:  226:        return false;
+        -:  227:    }
+        2:  228:    string type;
+        2:  229:    if (!getline(in, type) || type != "D") {
+        1:  230:        return false;
+        -:  231:    }
+        1:  232:    DoubleList loaded;
+        1:  233:    string line;
+        3:  234:    while (getline(in, line)) {
+        2:  235:        loaded.push_back(line);
+        -:  236:    }
+        1:  237:    swap(loaded);
+        1:  238:    return true;
+        3:  239:}
+        -:  240:
+        1:  241:bool DoubleList::saveBinary(const string& fileName) const {
+        1:  242:    ofstream out(fileName, ios::binary);
+        1:  243:    if (!out) {
+    #####:  244:        return false;
+        -:  245:    }
+        1:  246:    out.write("D", 1);
+        1:  247:    uint32_t count = 0;
+        3:  248:    for (Node* cur = head; cur; cur = cur->next) {
+        2:  249:        ++count;
+        -:  250:    }
+        1:  251:    out.write(reinterpret_cast<const char*>(&count), sizeof(count));
+        3:  252:    for (Node* cur = head; cur; cur = cur->next) {
+        2:  253:        uint32_t len = static_cast<uint32_t>(cur->value.size());
+        2:  254:        out.write(reinterpret_cast<const char*>(&len), sizeof(len));
+        2:  255:        if (len > 0) {
+        2:  256:            out.write(cur->value.data(), static_cast<streamsize>(len));
+        -:  257:        }
+        -:  258:    }
+        1:  259:    return out.good();
+        1:  260:}
+        -:  261:
+        4:  262:bool DoubleList::loadBinary(const string& fileName) {
+        4:  263:    ifstream in(fileName, ios::binary);
+        4:  264:    if (!in) {
+        1:  265:        return false;
+        -:  266:    }
+        3:  267:    char type = 0;
+        3:  268:    if (!in.read(&type, 1) || type != 'D') {
+        1:  269:        return false;
+        -:  270:    }
+        2:  271:    uint32_t count = 0;
+        2:  272:    if (!in.read(reinterpret_cast<char*>(&count), sizeof(count))) {
+    #####:  273:        return false;
+        -:  274:    }
+        2:  275:    DoubleList loaded;
+        4:  276:    for (uint32_t i = 0; i < count; ++i) {
+        3:  277:        uint32_t len = 0;
+        3:  278:        if (!in.read(reinterpret_cast<char*>(&len), sizeof(len))) {
+       1*:  279:            return false;
+        -:  280:        }
+        3:  281:        string item(static_cast<size_t>(len), '\0');
+        3:  282:        if (len > 0 && !in.read(&item[0], static_cast<streamsize>(len))) {
+        1:  283:            return false;
+        -:  284:        }
+        2:  285:        loaded.push_back(item);
+        3:  286:    }
+        1:  287:    swap(loaded);
+        1:  288:    return true;
+        4:  289:}

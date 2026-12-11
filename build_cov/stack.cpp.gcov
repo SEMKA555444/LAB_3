@@ -1,0 +1,163 @@
+        -:    0:Source:stack.cpp
+        -:    1:#include "stack.h"
+        -:    2:#include <cstdint>
+        -:    3:#include <fstream>
+        -:    4:#include <iostream>
+        -:    5:
+        -:    6:using namespace std;
+        -:    7:
+        5:    8:MyStack::MyStack() : data(nullptr), size(0), capacity(0) {}
+        -:    9:
+        5:   10:MyStack::~MyStack() {
+        5:   11:    create();
+        5:   12:}
+        -:   13:
+        5:   14:void MyStack::create() {
+       29:   15:    delete[] data;
+        5:   16:    data = nullptr;
+        5:   17:    size = 0;
+        5:   18:    capacity = 0;
+        5:   19:}
+        -:   20:
+        6:   21:void MyStack::resize() {
+        6:   22:    int newCap = (capacity == 0) ? 4 : capacity * 2;
+      42*:   23:    string* newData = new string[static_cast<size_t>(newCap)];
+       18:   24:    for (int i = 0; i < size; ++i) {
+       12:   25:        newData[i] = data[i];
+        -:   26:    }
+       18:   27:    delete[] data;
+        6:   28:    data = newData;
+        6:   29:    capacity = newCap;
+        6:   30:}
+        -:   31:
+       16:   32:void MyStack::push(const string& val) {
+       16:   33:    if (size >= capacity) {
+        6:   34:        resize();
+        -:   35:    }
+       16:   36:    data[size++] = val;
+       16:   37:}
+        -:   38:
+        3:   39:string MyStack::pop() {
+        3:   40:    if (size == 0) {
+        2:   41:        return "EMPTY";
+        -:   42:    }
+        2:   43:    return data[--size];
+        -:   44:}
+        -:   45:
+        2:   46:string MyStack::peek() const {
+        2:   47:    if (size == 0) {
+        2:   48:        return "EMPTY";
+        -:   49:    }
+        1:   50:    return data[size - 1];
+        -:   51:}
+        -:   52:
+        1:   53:bool MyStack::empty() const {
+        1:   54:    return size == 0;
+        -:   55:}
+        -:   56:
+        2:   57:int MyStack::getSize() const {
+        2:   58:    return size;
+        -:   59:}
+        -:   60:
+        2:   61:void MyStack::print() const {
+        2:   62:    if (size == 0) {
+        1:   63:        cout << "[EMPTY STACK]" << endl;
+        1:   64:        return;
+        -:   65:    }
+        1:   66:    cout << "[ ";
+        6:   67:    for (int i = 0; i < size; ++i) {
+        5:   68:        cout << data[i] << " ";
+        -:   69:    }
+        1:   70:    cout << "] <- top" << endl;
+        -:   71:}
+        -:   72:
+        2:   73:void MyStack::swap(MyStack& other) {
+        2:   74:    string* tmpData = data;
+        2:   75:    data = other.data;
+        2:   76:    other.data = tmpData;
+        -:   77:
+        2:   78:    int tmpSize = size;
+        2:   79:    size = other.size;
+        2:   80:    other.size = tmpSize;
+        -:   81:
+        2:   82:    int tmpCap = capacity;
+        2:   83:    capacity = other.capacity;
+        2:   84:    other.capacity = tmpCap;
+        2:   85:}
+        -:   86:
+        1:   87:bool MyStack::saveToFile(const string& fileName) const {
+        1:   88:    ofstream out(fileName);
+        1:   89:    if (!out) {
+    #####:   90:        return false;
+        -:   91:    }
+        1:   92:    out << "S\n";
+        6:   93:    for (int i = 0; i < size; ++i) {
+        5:   94:        out << data[i] << "\n";
+        -:   95:    }
+        1:   96:    return out.good();
+        1:   97:}
+        -:   98:
+        2:   99:bool MyStack::loadFromFile(const string& fileName) {
+        2:  100:    ifstream in(fileName);
+        2:  101:    if (!in) {
+        1:  102:        return false;
+        -:  103:    }
+        1:  104:    string type;
+       1*:  105:    if (!getline(in, type) || type != "S") {
+    #####:  106:        return false;
+        -:  107:    }
+        1:  108:    MyStack loaded;
+        1:  109:    string line;
+        6:  110:    while (getline(in, line)) {
+        5:  111:        loaded.push(line);
+        -:  112:    }
+        1:  113:    swap(loaded);
+        1:  114:    return true;
+        2:  115:}
+        -:  116:
+        1:  117:bool MyStack::saveBinary(const string& fileName) const {
+        1:  118:    ofstream out(fileName, ios::binary);
+        1:  119:    if (!out) {
+    #####:  120:        return false;
+        -:  121:    }
+        1:  122:    out.write("S", 1);
+        1:  123:    uint32_t count = static_cast<uint32_t>(size);
+        1:  124:    out.write(reinterpret_cast<const char*>(&count), sizeof(count));
+        6:  125:    for (int i = 0; i < size; ++i) {
+        5:  126:        uint32_t len = static_cast<uint32_t>(data[i].size());
+        5:  127:        out.write(reinterpret_cast<const char*>(&len), sizeof(len));
+        5:  128:        if (len > 0) {
+        5:  129:            out.write(data[i].data(), static_cast<streamsize>(len));
+        -:  130:        }
+        -:  131:    }
+        1:  132:    return out.good();
+        1:  133:}
+        -:  134:
+        2:  135:bool MyStack::loadBinary(const string& fileName) {
+        2:  136:    ifstream in(fileName, ios::binary);
+        2:  137:    if (!in) {
+        1:  138:        return false;
+        -:  139:    }
+        1:  140:    char type = 0;
+       1*:  141:    if (!in.read(&type, 1) || type != 'S') {
+    #####:  142:        return false;
+        -:  143:    }
+        1:  144:    uint32_t count = 0;
+        1:  145:    if (!in.read(reinterpret_cast<char*>(&count), sizeof(count))) {
+    #####:  146:        return false;
+        -:  147:    }
+        1:  148:    MyStack loaded;
+        6:  149:    for (uint32_t i = 0; i < count; ++i) {
+        5:  150:        uint32_t len = 0;
+        5:  151:        if (!in.read(reinterpret_cast<char*>(&len), sizeof(len))) {
+    #####:  152:            return false;
+        -:  153:        }
+        5:  154:        string item(static_cast<size_t>(len), '\0');
+       5*:  155:        if (len > 0 && !in.read(&item[0], static_cast<streamsize>(len))) {
+    #####:  156:            return false;
+        -:  157:        }
+        5:  158:        loaded.push(item);
+        5:  159:    }
+        1:  160:    swap(loaded);
+        1:  161:    return true;
+        2:  162:}

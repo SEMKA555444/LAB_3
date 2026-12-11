@@ -33,7 +33,7 @@
         -:   32:
       456:   33:uint32_t hashPrimary(const string& key, uint32_t mod) {
       456:   34:    uint32_t h = 2166136261u;
-     2659:   35:    for (char ch : key) {
+     2203:   35:    for (char ch : key) {
      1747:   36:        h ^= static_cast<unsigned char>(ch);
      1747:   37:        h *= 16777619u;
         -:   38:    }
@@ -42,7 +42,7 @@
         -:   41:
       456:   42:uint32_t hashSecondary(const string& key, uint32_t mod) {
       456:   43:    uint32_t h = 5381u;
-     2659:   44:    for (char ch : key) {
+     2203:   44:    for (char ch : key) {
      1747:   45:        h = h * 33u + static_cast<unsigned char>(ch);
         -:   46:    }
       456:   47:    return 1u + (h % (mod - 1u));
@@ -301,7 +301,7 @@
        52:  300:        if (!in.read(reinterpret_cast<char*>(&kLen), sizeof(kLen))) {
        1*:  301:            return false;
         -:  302:        }
-      104:  303:        string k(static_cast<size_t>(kLen), '\0');
+       52:  303:        string k(static_cast<size_t>(kLen), '\0');
        52:  304:        if (kLen > 0 && !in.read(&k[0], static_cast<streamsize>(kLen))) {
         1:  305:            return false;
         -:  306:        }
@@ -309,12 +309,12 @@
        51:  308:        if (!in.read(reinterpret_cast<char*>(&vLen), sizeof(vLen))) {
     #####:  309:            return false;
         -:  310:        }
-      102:  311:        string v(static_cast<size_t>(vLen), '\0');
+       51:  311:        string v(static_cast<size_t>(vLen), '\0');
       51*:  312:        if (vLen > 0 && !in.read(&v[0], static_cast<streamsize>(vLen))) {
     #####:  313:            return false;
         -:  314:        }
        51:  315:        loaded.insert(k, v);
-      103:  316:    }
+       52:  316:    }
         1:  317:    swap(loaded);
         1:  318:    return true;
         4:  319:}
